@@ -203,6 +203,10 @@ are handled the same way everywhere.
 album index. In `yarn dev` drafts show with a "Draft" badge so they can be previewed. Delete the
 line to publish. The five placeholder reviews (lorem ipsum) are drafts.
 
+To edit a post with a live preview, run `yarn dev` and open `/__editor` (add `?post=<slug>` to
+pick one). It saves straight to the `.md` file as you type and reloads the real page beside it.
+It only runs on the dev server. Posts with raw HTML (old Spotify embeds) open as markdown.
+
 ### New Music Friday posts
 The first block is the Spotify playlist embed; the homepage picks up the newest one. Each album
 pick is a cover image followed directly by a heading, then an optional tasting-notes line:
