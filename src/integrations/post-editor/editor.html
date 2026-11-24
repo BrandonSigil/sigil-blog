@@ -6,7 +6,7 @@
 <title>Sigil Editor</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@toast-ui/editor@3.2.2/dist/toastui-editor.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@toast-ui/editor@3.2.2/dist/toastui-editor.css" />
 <style>
 	:root {
 		--green: #1a7f4b;
@@ -103,6 +103,9 @@
 	.pane-preview { min-width: 0; background: var(--soft); }
 	iframe#preview { width: 100%; height: 100%; border: 0; background: #fff; display: block; }
 	body.dragging iframe { pointer-events: none; }
+	body.raw-html .toastui-editor-mode-switch { display: none !important; }
+	.html-note { display: none; padding: 8px 16px; font-size: 13px; color: var(--gray); background: var(--soft); border-bottom: 1px solid var(--line); }
+	body.raw-html .html-note { display: block; }
 </style>
 </head>
 <body>
@@ -120,13 +123,14 @@
 			<label>Title <input id="title" /></label>
 			<label>Description <textarea id="description" rows="2"></textarea></label>
 		</div>
+		<div class="html-note">This post has embeds or other HTML, so it opens as markdown to keep them safe.</div>
 		<div id="editor"></div>
 	</section>
 	<div class="divider" id="divider" role="separator" aria-orientation="vertical"></div>
 	<section class="pane-preview"><iframe id="preview" title="Page preview"></iframe></section>
 </main>
 
-<script src="https://cdn.jsdelivr.net/npm/@toast-ui/editor@3.2.2/dist/toastui-editor-all.min.js"></script>
+<script src="https://uicdn.toast.com/editor/3.2.2/toastui-editor-all.min.js"></script>
 <script>
 const ROOT = '%%ROOT%%';
 const ASSETS_REL = '](../../assets/';
@@ -138,6 +142,7 @@ const iframe = $('preview');
 
 let slug = new URLSearchParams(location.search).get('post') || '';
 let frontmatter = '';
+let gap = '\n';
 let loading = false;
 let dirty = false;
 let saveTimer = null;
@@ -148,27 +153,12 @@ function setStatus(text, kind = '') {
 	statusEl.className = 'status ' + kind;
 }
 
-// Keep Spotify embeds and other iframes intact through the rich-text editor.
-const keepIframe = {
-	htmlBlock: {
-		iframe(node) {
-			return [
-				{ type: 'openTag', tagName: 'iframe', outerNewLine: true, attributes: node.attrs },
-				{ type: 'html', content: node.childrenHTML ?? '' },
-				{ type: 'closeTag', tagName: 'iframe', outerNewLine: true },
-			];
-		},
-	},
-};
-
 const editor = new toastui.Editor({
 	el: $('editor'),
 	height: '100%',
 	initialEditType: 'wysiwyg',
 	previewStyle: 'tab',
 	usageStatistics: false,
-	customHTMLRenderer: keepIframe,
-	customHTMLSanitizer: (html) => html,
 	toolbarItems: [
 		['heading', 'bold', 'italic', 'strike'],
 		['hr', 'quote'],
@@ -179,8 +169,8 @@ const editor = new toastui.Editor({
 
 // ---- Markdown in and out ----
 function splitFile(text) {
-	const m = text.match(/^---\n([\s\S]*?)\n---\n?/);
-	return m ? { fm: m[1], body: text.slice(m[0].length) } : { fm: '', body: text };
+	const m = text.match(/^---\n([\s\S]*?)\n---\n(\n*)/);
+	return m ? { fm: m[1], gap: m[2], body: text.slice(m[0].length) } : { fm: '', gap: '', body: text };
 }
 
 function fmValue(fm, key) {
@@ -201,18 +191,32 @@ function toEditor(body) {
 	return body.split(ASSETS_REL).join(ASSETS_DEV);
 }
 
+// The rich-text editor writes *italics*, * bullets and *** rules. Put them back in the
+// house style (_italics_, - bullets, ---) so saves don't churn every line.
 function fromEditor(md) {
+	md = md.split(ASSETS_DEV).join(ASSETS_REL);
+	if (!editor.isWysiwygMode()) return md;
 	return md
-		.split(ASSETS_DEV).join(ASSETS_REL)
 		.replace(/^\*\*\*$/gm, '---')
+		.replace(/^(\s*)\* /gm, '$1- ')
+		.replace(/(?<![*\w])\*(?![*\s])([^*\n]+?)(?<!\s)\*(?![*\w])/g, '_$1_')
 		.replace(/\n{3,}/g, '\n\n')
 		.trimEnd() + '\n';
 }
 
+// Raw HTML (old Spotify embeds, <br>) doesn't survive the rich-text view, so those posts
+// open in the markdown view with the switch hidden.
+function hasHtml(body) {
+	return /<[a-zA-Z][^>]*>/.test(body);
+}
+
+let loaded = { title: '', description: '' };
+
 function buildFile() {
-	let fm = fmSet(frontmatter, 'title', $('title').value);
-	fm = fmSet(fm, 'description', $('description').value);
-	return `---\n${fm}\n---\n\n${fromEditor(editor.getMarkdown())}`;
+	let fm = frontmatter;
+	if ($('title').value !== loaded.title) fm = fmSet(fm, 'title', $('title').value);
+	if ($('description').value !== loaded.description) fm = fmSet(fm, 'description', $('description').value);
+	return `---\n${fm}\n---\n${gap}${fromEditor(editor.getMarkdown())}`;
 }
 
 // ---- Loading and saving ----
@@ -232,11 +236,16 @@ async function openPost(next) {
 	history.replaceState(null, '', `?post=${slug}`);
 	setStatus('Loading…');
 	const { text } = await fetch(`/__editor/api/post?slug=${slug}`).then((r) => r.json());
-	const { fm, body } = splitFile(text);
+	const { fm, gap: blank, body } = splitFile(text);
 	frontmatter = fm;
+	gap = blank;
 	loading = true;
-	$('title').value = fmValue(fm, 'title');
-	$('description').value = fmValue(fm, 'description');
+	loaded = { title: fmValue(fm, 'title'), description: fmValue(fm, 'description') };
+	$('title').value = loaded.title;
+	$('description').value = loaded.description;
+	const rawHtml = hasHtml(body);
+	document.body.classList.toggle('raw-html', rawHtml);
+	editor.changeMode(rawHtml ? 'markdown' : 'wysiwyg', true);
 	editor.setMarkdown(toEditor(body), false);
 	editor.moveCursorTo?.(0, 0);
 	loading = false;
@@ -330,9 +339,15 @@ function follow() {
 	lastHeading = heading;
 	try {
 		const doc = iframe.contentDocument;
-		const target = [...doc.querySelectorAll('h2')].find((h) => h.textContent.trim() === heading);
+		// NMF pages show the album name on its own, so "Artist - Album" also matches "Album".
+		const h2s = [...doc.querySelectorAll('h2')];
+		const target =
+			h2s.find((h) => h.textContent.trim() === heading) ??
+			h2s.find((h) => h.textContent.trim() && heading.endsWith(' - ' + h.textContent.trim()));
 		if (target) {
-			target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+			const block = target.closest('article') ?? target;
+			const win = iframe.contentWindow;
+			win.scrollTo({ top: block.getBoundingClientRect().top + win.scrollY - 72, behavior: 'smooth' });
 			savedScroll = null;
 		}
 	} catch {}
