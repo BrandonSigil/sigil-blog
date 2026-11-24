@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sigil Editor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@toast-ui/editor@3.2.2/dist/toastui-editor.min.css" />
+<style>
+	:root {
+		--green: #1a7f4b;
+		--green-dark: #145f38;
+		--ink: #111;
+		--gray: #666;
+		--line: #e5e5e5;
+		--soft: #f5f5f5;
+	}
+	* { box-sizing: border-box; }
+	html, body { height: 100%; margin: 0; }
+	body {
+		display: grid;
+		grid-template-rows: auto 1fr;
+		background: #fff;
+		color: var(--ink);
+		font: 15px/1.5 'Google Sans', system-ui, sans-serif;
+	}
+	header {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+		padding: 10px 16px;
+		border-bottom: 1px solid var(--line);
+	}
+	.brand {
+		font: 700 18px 'Space Grotesk', sans-serif;
+		letter-spacing: -0.02em;
+		color: var(--green);
+		white-space: nowrap;
+	}
+	select {
+		min-width: 0;
+		max-width: 420px;
+		flex: 1;
+		font: inherit;
+		padding: 6px 10px;
+		border: 1px solid var(--line);
+		border-radius: 8px;
+		background: #fff;
+	}
+	.status { color: var(--gray); white-space: nowrap; font-size: 14px; }
+	.status.dirty { color: #a15c00; }
+	.status.error { color: #b3261e; }
+	.spacer { flex: 1; }
+	header label { display: flex; align-items: center; gap: 6px; color: var(--gray); font-size: 14px; white-space: nowrap; }
+	header a {
+		color: var(--green);
+		text-decoration: none;
+		font-weight: 500;
+		white-space: nowrap;
+	}
+	header a:hover { color: var(--green-dark); text-decoration: underline; }
+
+	main {
+		display: grid;
+		grid-template-columns: var(--left, 50%) 6px 1fr;
+		min-height: 0;
+	}
+	.pane-edit {
+		display: flex;
+		flex-direction: column;
+		min-height: 0;
+		min-width: 0;
+	}
+	.meta {
+		display: grid;
+		gap: 8px;
+		padding: 14px 16px 12px;
+		border-bottom: 1px solid var(--line);
+	}
+	.meta label { display: grid; gap: 2px; font-size: 12px; font-weight: 500; color: var(--gray); text-transform: uppercase; letter-spacing: 0.04em; }
+	.meta input, .meta textarea {
+		font: inherit;
+		font-size: 15px;
+		text-transform: none;
+		letter-spacing: 0;
+		color: var(--ink);
+		padding: 6px 8px;
+		border: 1px solid var(--line);
+		border-radius: 6px;
+		resize: vertical;
+	}
+	.meta input { font: 700 17px 'Space Grotesk', sans-serif; letter-spacing: -0.01em; }
+	.meta input:focus, .meta textarea:focus, select:focus { outline: 2px solid var(--green); outline-offset: -1px; }
+	#editor { flex: 1; min-height: 0; }
+	.toastui-editor-defaultUI { border: 0; border-radius: 0; }
+	.toastui-editor-contents { font-family: 'Google Sans', system-ui, sans-serif; font-size: 16px; }
+	.toastui-editor-contents h2 { font-family: 'Space Grotesk', sans-serif; color: var(--green); border-bottom: 0; }
+	.toastui-editor-contents img { max-width: 220px; border-radius: 4px; }
+
+	.divider { background: var(--line); cursor: col-resize; }
+	.divider:hover, .divider.dragging { background: var(--green); }
+	.pane-preview { min-width: 0; background: var(--soft); }
+	iframe#preview { width: 100%; height: 100%; border: 0; background: #fff; display: block; }
+	body.dragging iframe { pointer-events: none; }
+</style>
+</head>
+<body>
+<header>
+	<span class="brand">Sigil Editor</span>
+	<select id="post" aria-label="Post"></select>
+	<span class="status" id="status">Loading…</span>
+	<span class="spacer"></span>
+	<label><input type="checkbox" id="follow" checked /> Follow cursor</label>
+	<a id="open" href="#" target="_blank" rel="noopener">Open page ↗</a>
+</header>
+<main>
+	<section class="pane-edit">
+		<div class="meta">
+			<label>Title <input id="title" /></label>
+			<label>Description <textarea id="description" rows="2"></textarea></label>
+		</div>
+		<div id="editor"></div>
+	</section>
+	<div class="divider" id="divider" role="separator" aria-orientation="vertical"></div>
+	<section class="pane-preview"><iframe id="preview" title="Page preview"></iframe></section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@toast-ui/editor@3.2.2/dist/toastui-editor-all.min.js"></script>
+<script>
+const ROOT = '%%ROOT%%';
+const ASSETS_REL = '](../../assets/';
+const ASSETS_DEV = `](/@fs${ROOT}/src/assets/`;
+
+const $ = (id) => document.getElementById(id);
+const statusEl = $('status');
+const iframe = $('preview');
+
+let slug = new URLSearchParams(location.search).get('post') || '';
+let frontmatter = '';
+let loading = false;
+let dirty = false;
+let saveTimer = null;
+let savedScroll = null;
+
+function setStatus(text, kind = '') {
+	statusEl.textContent = text;
+	statusEl.className = 'status ' + kind;
+}
+
+// Keep Spotify embeds and other iframes intact through the rich-text editor.
+const keepIframe = {
+	htmlBlock: {
+		iframe(node) {
+			return [
+				{ type: 'openTag', tagName: 'iframe', outerNewLine: true, attributes: node.attrs },
+				{ type: 'html', content: node.childrenHTML ?? '' },
+				{ type: 'closeTag', tagName: 'iframe', outerNewLine: true },
+			];
+		},
+	},
+};
+
+const editor = new toastui.Editor({
+	el: $('editor'),
+	height: '100%',
+	initialEditType: 'wysiwyg',
+	previewStyle: 'tab',
+	usageStatistics: false,
+	customHTMLRenderer: keepIframe,
+	customHTMLSanitizer: (html) => html,
+	toolbarItems: [
+		['heading', 'bold', 'italic', 'strike'],
+		['hr', 'quote'],
+		['ul', 'ol'],
+		['link', 'image'],
+	],
+});
+
+// ---- Markdown in and out ----
+function splitFile(text) {
+	const m = text.match(/^---\n([\s\S]*?)\n---\n?/);
+	return m ? { fm: m[1], body: text.slice(m[0].length) } : { fm: '', body: text };
+}
+
+function fmValue(fm, key) {
+	const line = fm.match(new RegExp(`^${key}:\\s*(.*)$`, 'm'));
+	if (!line) return '';
+	const raw = line[1].trim();
+	if (raw.startsWith('"')) { try { return JSON.parse(raw); } catch {} }
+	return raw.replace(/^'(.*)'$/, '$1');
+}
+
+function fmSet(fm, key, value) {
+	const line = `${key}: ${JSON.stringify(value)}`;
+	const re = new RegExp(`^${key}:.*$`, 'm');
+	return re.test(fm) ? fm.replace(re, line) : `${fm}\n${line}`;
+}
+
+function toEditor(body) {
+	return body.split(ASSETS_REL).join(ASSETS_DEV);
+}
+
+function fromEditor(md) {
+	return md
+		.split(ASSETS_DEV).join(ASSETS_REL)
+		.replace(/^\*\*\*$/gm, '---')
+		.replace(/\n{3,}/g, '\n\n')
+		.trimEnd() + '\n';
+}
+
+function buildFile() {
+	let fm = fmSet(frontmatter, 'title', $('title').value);
+	fm = fmSet(fm, 'description', $('description').value);
+	return `---\n${fm}\n---\n\n${fromEditor(editor.getMarkdown())}`;
+}
+
+// ---- Loading and saving ----
+async function loadPosts() {
+	const posts = await fetch('/__editor/api/posts').then((r) => r.json());
+	const usable = posts.filter((p) => /^[a-z0-9-]+$/.test(p.slug));
+	$('post').innerHTML = usable
+		.map((p) => `<option value="${p.slug}">${p.draft ? 'Draft · ' : ''}${p.title.replace(/</g, '&lt;')}</option>`)
+		.join('');
+	if (!slug || !usable.some((p) => p.slug === slug)) slug = (usable.find((p) => p.draft) ?? usable[0]).slug;
+	$('post').value = slug;
+}
+
+async function openPost(next) {
+	if (dirty) await save();
+	slug = next;
+	history.replaceState(null, '', `?post=${slug}`);
+	setStatus('Loading…');
+	const { text } = await fetch(`/__editor/api/post?slug=${slug}`).then((r) => r.json());
+	const { fm, body } = splitFile(text);
+	frontmatter = fm;
+	loading = true;
+	$('title').value = fmValue(fm, 'title');
+	$('description').value = fmValue(fm, 'description');
+	editor.setMarkdown(toEditor(body), false);
+	editor.moveCursorTo?.(0, 0);
+	loading = false;
+	dirty = false;
+	savedScroll = null;
+	$('open').href = `/blog/${slug}`;
+	iframe.src = `/blog/${slug}`;
+	setStatus('Saved');
+}
+
+function markDirty() {
+	if (loading) return;
+	dirty = true;
+	setStatus('Unsaved', 'dirty');
+	clearTimeout(saveTimer);
+	saveTimer = setTimeout(save, 900);
+}
+
+async function save() {
+	clearTimeout(saveTimer);
+	if (!dirty) return;
+	dirty = false;
+	setStatus('Saving…');
+	try {
+		savedScroll = iframe.contentWindow?.scrollY ?? null;
+	} catch {}
+	try {
+		const res = await fetch(`/__editor/api/post?slug=${slug}`, {
+			method: 'PUT',
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify({ text: buildFile() }),
+		});
+		if (!res.ok) throw new Error((await res.json()).error);
+		setStatus('Saved ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }));
+		refreshPreview();
+	} catch (err) {
+		dirty = true;
+		setStatus('Save failed: ' + err.message, 'error');
+	}
+}
+
+// The dev server rebuilds the page after a save. Reload once it has, and keep the scroll spot.
+let refreshTimer = null;
+function refreshPreview() {
+	clearTimeout(refreshTimer);
+	refreshTimer = setTimeout(() => {
+		try { iframe.contentWindow.location.reload(); } catch { iframe.src = iframe.src; }
+	}, 350);
+}
+
+iframe.addEventListener('load', () => {
+	if (savedScroll == null) return;
+	const y = savedScroll;
+	try { iframe.contentWindow.scrollTo(0, y); } catch {}
+});
+
+editor.on('change', markDirty);
+$('title').addEventListener('input', markDirty);
+$('description').addEventListener('input', markDirty);
+$('post').addEventListener('change', (e) => openPost(e.target.value));
+
+document.addEventListener('keydown', (e) => {
+	if ((e.metaKey || e.ctrlKey) && e.key === 's') {
+		e.preventDefault();
+		dirty = true;
+		save();
+	}
+});
+window.addEventListener('beforeunload', (e) => {
+	if (dirty) { e.preventDefault(); e.returnValue = ''; }
+});
+
+// ---- Follow cursor: scroll the preview to the album being edited ----
+function currentHeading() {
+	const sel = window.getSelection();
+	let node = sel?.anchorNode;
+	const pm = document.querySelector('.toastui-editor-ww-container .ProseMirror');
+	if (!node || !pm || !pm.contains(node)) return null;
+	while (node && node.parentNode !== pm) node = node.parentNode;
+	for (let el = node; el; el = el.previousElementSibling) {
+		if (el.tagName === 'H2') return el.textContent.trim();
+	}
+	return null;
+}
+
+let lastHeading = null;
+function follow() {
+	if (!$('follow').checked) return;
+	const heading = currentHeading();
+	if (!heading || heading === lastHeading) return;
+	lastHeading = heading;
+	try {
+		const doc = iframe.contentDocument;
+		const target = [...doc.querySelectorAll('h2')].find((h) => h.textContent.trim() === heading);
+		if (target) {
+			target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+			savedScroll = null;
+		}
+	} catch {}
+}
+document.addEventListener('selectionchange', () => requestAnimationFrame(follow));
+iframe.addEventListener('load', () => { lastHeading = null; });
+
+// ---- Draggable divider ----
+const divider = $('divider');
+divider.addEventListener('pointerdown', (e) => {
+	divider.setPointerCapture(e.pointerId);
+	divider.classList.add('dragging');
+	document.body.classList.add('dragging');
+});
+divider.addEventListener('pointermove', (e) => {
+	if (!divider.hasPointerCapture(e.pointerId)) return;
+	const pct = Math.min(80, Math.max(25, (e.clientX / window.innerWidth) * 100));
+	document.querySelector('main').style.setProperty('--left', pct + '%');
+});
+divider.addEventListener('pointerup', (e) => {
+	divider.releasePointerCapture(e.pointerId);
+	divider.classList.remove('dragging');
+	document.body.classList.remove('dragging');
+});
+
+loadPosts().then(() => openPost(slug)).catch((err) => setStatus('Could not load posts: ' + err.message, 'error'));
+</script>
+</body>
+</html>
