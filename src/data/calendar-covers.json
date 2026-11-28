@@ -182,6 +182,10 @@
 			"source": "deezer",
 			"tried": "2026-11-22"
 		},
+		"arxx-sossexyorsad": {
+			"status": "missing",
+			"tried": "2026-11-28"
+		},
 		"asia-indigo": {
 			"status": "found",
 			"source": "deezer",
@@ -1432,6 +1436,11 @@
 			"status": "missing",
 			"tried": "2026-11-22"
 		},
+		"illumishade-unholyghosts": {
+			"status": "found",
+			"source": "itunes",
+			"tried": "2026-11-28"
+		},
 		"imminence-axismundi": {
 			"status": "found",
 			"source": "deezer",
@@ -1974,6 +1983,11 @@
 			"source": "deezer",
 			"tried": "2026-11-22"
 		},
+		"manntra-wildhunt": {
+			"status": "found",
+			"source": "itunes",
+			"tried": "2026-11-28"
+		},
 		"manwithamission-circus": {
 			"status": "missing",
 			"tried": "2026-11-22"
@@ -2284,6 +2298,10 @@
 			"source": "deezer",
 			"tried": "2026-11-22"
 		},
+		"oceansatealaska-purge": {
+			"status": "missing",
+			"tried": "2026-11-28"
+		},
 		"odette-blink": {
 			"status": "found",
 			"source": "deezer",
@@ -2472,6 +2490,10 @@
 			"status": "found",
 			"source": "deezer",
 			"tried": "2026-11-22"
+		},
+		"project86-omniptiii": {
+			"status": "missing",
+			"tried": "2026-11-28"
 		},
 		"prong-prong": {
 			"status": "found",
@@ -2870,6 +2892,10 @@
 			"source": "deezer",
 			"tried": "2026-11-22"
 		},
+		"southarcade-welcome2therealworld": {
+			"status": "missing",
+			"tried": "2026-11-28"
+		},
 		"spanishlovesongs-futurenausea": {
 			"status": "found",
 			"source": "deezer",
@@ -3161,6 +3187,14 @@
 			"source": "itunes",
 			"tried": "2026-11-22"
 		},
+		"twentyonepilots-supercyclelive": {
+			"status": "missing",
+			"tried": "2026-11-28"
+		},
+		"twilightsad-inhospitablehospital": {
+			"status": "missing",
+			"tried": "2026-11-28"
+		},
 		"twinatlantic-separationfromtheanimals": {
 			"status": "found",
 			"source": "deezer",
@@ -3194,6 +3228,11 @@
 		"ulrikaspacek-fieldtotheleft": {
 			"status": "missing",
 			"tried": "2026-11-22"
+		},
+		"ulver-neverlandii": {
+			"status": "found",
+			"source": "itunes",
+			"tried": "2026-11-28"
 		},
 		"vacations-pursuitofanything": {
 			"status": "found",
@@ -3339,6 +3378,11 @@
 			"status": "found",
 			"source": "itunes",
 			"tried": "2026-11-22"
+		},
+		"xentrix-alliedwiththeenemy": {
+			"status": "found",
+			"source": "deezer",
+			"tried": "2026-11-28"
 		},
 		"xiaojun-heysomebody": {
 			"status": "found",

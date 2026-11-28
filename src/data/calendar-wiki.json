@@ -2493,6 +2493,16 @@
 			]
 		},
 		{
+			"artist": "Xentrix",
+			"title": "Allied with the Enemy",
+			"releaseDate": "2026-10-30",
+			"genre": "",
+			"label": "Listenable Records",
+			"outlets": [
+				"MetalStorm"
+			]
+		},
+		{
 			"artist": "Yello",
 			"title": "Time Lab",
 			"releaseDate": "2026-10-30",
@@ -4384,6 +4394,16 @@
 			]
 		},
 		{
+			"artist": "The Twilight Sad",
+			"title": "Inhospitable/Hospital",
+			"releaseDate": "2026-12-04",
+			"genre": "",
+			"label": "Rock Action",
+			"outlets": [
+				"XS Noize"
+			]
+		},
+		{
 			"artist": "Æther Realm",
 			"title": "Season of Bloodshed",
 			"releaseDate": "2026-12-11",
@@ -4464,6 +4484,16 @@
 			]
 		},
 		{
+			"artist": "Twenty One Pilots",
+			"title": "Supercycle (Live)",
+			"releaseDate": "2026-12-11",
+			"genre": "",
+			"label": "Atlantic",
+			"outlets": [
+				"idobi Network"
+			]
+		},
+		{
 			"artist": "Warpaint",
 			"title": "Artifact",
 			"releaseDate": "2026-12-11",
@@ -4494,6 +4524,16 @@
 			]
 		},
 		{
+			"artist": "South Arcade",
+			"title": "Welcome 2 the Real World",
+			"releaseDate": "2026-12-18",
+			"genre": "",
+			"label": "BKM, Atlantic",
+			"outlets": [
+				"Kerrang!"
+			]
+		},
+		{
 			"artist": "Vybz Kartel",
 			"title": "The Sun",
 			"releaseDate": "2026-12-18",
@@ -4511,6 +4551,26 @@
 			"label": "Sony Music, Century Media",
 			"outlets": [
 				"Rock Sound"
+			]
+		},
+		{
+			"artist": "Manntra",
+			"title": "Wild Hunt",
+			"releaseDate": "2026-12-25",
+			"genre": "",
+			"label": "",
+			"outlets": [
+				"Bravewords"
+			]
+		},
+		{
+			"artist": "Ulver",
+			"title": "Neverland II",
+			"releaseDate": "2026-12-31",
+			"genre": "",
+			"label": "House of Mythology",
+			"outlets": [
+				"Lambgoat"
 			]
 		},
 		{
@@ -4911,6 +4971,16 @@
 			"label": "",
 			"outlets": [
 				"Clash"
+			]
+		},
+		{
+			"artist": "Oceans Ate Alaska",
+			"title": "Purge",
+			"releaseDate": "2027-01-22",
+			"genre": "",
+			"label": "",
+			"outlets": [
+				"Distorted Sound"
 			]
 		},
 		{
@@ -5461,6 +5531,16 @@
 			"label": "",
 			"outlets": [
 				"Read Dork"
+			]
+		},
+		{
+			"artist": "Illumishade",
+			"title": "Unholy Ghosts",
+			"releaseDate": "2027-02-12",
+			"genre": "",
+			"label": "",
+			"outlets": [
+				"Blabbermouth.net"
 			]
 		},
 		{
@@ -6184,6 +6264,16 @@
 			]
 		},
 		{
+			"artist": "ARXX",
+			"title": "S.O.S. (Sexy or Sad)",
+			"releaseDate": "2027-03-19",
+			"genre": "",
+			"label": "Scruff of the Neck Records",
+			"outlets": [
+				"Stereoboard"
+			]
+		},
+		{
 			"artist": "Bullet for My Valentine",
 			"title": "Social Apocalypse",
 			"releaseDate": "2027-03-19",
@@ -6471,6 +6561,16 @@
 			"label": "Inspired Records",
 			"outlets": [
 				"Hot Press"
+			]
+		},
+		{
+			"artist": "Project 86",
+			"title": "Omni Pt III",
+			"releaseDate": "2027-06-04",
+			"genre": "",
+			"label": "",
+			"outlets": [
+				"Lambgoat"
 			]
 		}
 	]

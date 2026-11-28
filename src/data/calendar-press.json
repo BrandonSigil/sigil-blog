@@ -1,6 +1,13 @@
 {
 	"_note": "Written by scripts/fetch-releases.mjs. Headlines naming calendar artists, for buzz.",
 	"stories": {
+		"https://www.nme.com/news/music/small-group-organised-criminals-don-toliver-evacuation-manchesters-co-op-live-3977184": {
+			"date": "2026-11-28",
+			"source": "NME",
+			"artists": [
+				"Don Toliver"
+			]
+		},
 		"https://pitchfork.com/story/pz-recruits-don-toliver-for-new-song-subliminals/": {
 			"date": "2026-11-27",
 			"source": "Pitchfork",
