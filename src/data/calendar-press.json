@@ -1,6 +1,13 @@
 {
 	"_note": "Written by scripts/fetch-releases.mjs. Headlines naming calendar artists, for buzz.",
 	"stories": {
+		"https://pitchfork.com/story/watch-the-university-of-illinois-marching-band-cover-sufjan-stevens-chicago/": {
+			"date": "2026-11-29",
+			"source": "Pitchfork",
+			"artists": [
+				"Sufjan Stevens"
+			]
+		},
 		"https://www.nme.com/news/music/small-group-organised-criminals-don-toliver-evacuation-manchesters-co-op-live-3977184": {
 			"date": "2026-11-28",
 			"source": "NME",

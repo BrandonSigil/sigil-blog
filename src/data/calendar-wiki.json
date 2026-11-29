@@ -666,7 +666,7 @@
 			"title": "Pure Love",
 			"releaseDate": "2026-10-09",
 			"genre": "",
-			"label": "",
+			"label": "V2",
 			"outlets": [
 				"The Line of Best Fit"
 			]
@@ -1573,11 +1573,9 @@
 			"artist": "Dragonland",
 			"title": "Prophecies",
 			"releaseDate": "2026-10-23",
-			"genre": "",
+			"genre": "Symphonic metal, power metal",
 			"label": "Scarlet",
-			"outlets": [
-				"Blabbermouth.net"
-			]
+			"outlets": []
 		},
 		{
 			"artist": "Dustin Kensrue",
@@ -2497,10 +2495,8 @@
 			"title": "Allied with the Enemy",
 			"releaseDate": "2026-10-30",
 			"genre": "",
-			"label": "Listenable Records",
-			"outlets": [
-				"MetalStorm"
-			]
+			"label": "Listenable",
+			"outlets": []
 		},
 		{
 			"artist": "Yello",
@@ -4528,7 +4524,7 @@
 			"title": "Welcome 2 the Real World",
 			"releaseDate": "2026-12-18",
 			"genre": "",
-			"label": "BKM, Atlantic",
+			"label": "BKM Artists, Atlantic",
 			"outlets": [
 				"Kerrang!"
 			]
@@ -4560,7 +4556,7 @@
 			"genre": "",
 			"label": "",
 			"outlets": [
-				"Bravewords"
+				"BraveWords"
 			]
 		},
 		{

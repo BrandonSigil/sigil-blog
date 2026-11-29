@@ -13,11 +13,11 @@
 		},
 		"200stabwounds-lowestform": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"2chainzandstatikselektah-playazonlyliveonce": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"2hollis-pirouette": {
 			"status": "found",
@@ -121,7 +121,7 @@
 		},
 		"andyburrows-mapoftheworld": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"andygrammer-bigstupidheart": {
 			"status": "found",
@@ -165,7 +165,7 @@
 		},
 		"archive-notinmyname": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"archonangel-beyondthegrave": {
 			"status": "found",
@@ -218,7 +218,7 @@
 		},
 		"averycochrane-vengeancethroughmyomnipresence": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"babylasagna-endtheparty": {
 			"status": "found",
@@ -337,7 +337,7 @@
 		},
 		"blindillusion-stageflightliveattheuctheatre": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"blondie-highnoon": {
 			"status": "found",
@@ -366,7 +366,7 @@
 		},
 		"bluebendy-onedaythiswillallbelore": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"bobdylan-rollingthunderrevuethe1976liverecordings": {
 			"status": "found",
@@ -395,7 +395,7 @@
 		},
 		"bokassa-anomalies": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"bommirandaandlali-bailaromorir": {
 			"status": "found",
@@ -489,7 +489,7 @@
 		},
 		"calla-defacto": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"cameronwinter-liveatcarnegiehall": {
 			"status": "found",
@@ -528,7 +528,7 @@
 		},
 		"charlottecardin-midnightmonamour": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"chaseandstatus-genericeverything": {
 			"status": "found",
@@ -542,7 +542,7 @@
 		},
 		"chats-halfcut": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"cherrybomb-pursuitofpleasure": {
 			"status": "found",
@@ -571,7 +571,7 @@
 		},
 		"chvrches-allthekingsmen": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"cindys-lovecentury": {
 			"status": "found",
@@ -595,7 +595,7 @@
 		},
 		"clapyourhandssayyeah-burned": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"claramann-wishbone": {
 			"status": "found",
@@ -619,7 +619,7 @@
 		},
 		"cloudnothings-whatkindofhelldidyousurvive": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"clutch-wastedlands": {
 			"status": "found",
@@ -633,11 +633,12 @@
 		},
 		"coileray-multi": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"comebackkid-chosenhell": {
-			"status": "missing",
-			"tried": "2026-11-22"
+			"status": "found",
+			"source": "deezer",
+			"tried": "2026-11-29"
 		},
 		"cometiscoming-explodinginslowmotionthecompletechannelthespiritsrecordings": {
 			"status": "found",
@@ -675,11 +676,11 @@
 		},
 		"currents-ourfateslieintandem": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"cycomiko-mypersonalrevolution": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"daddyyankee-lapostal": {
 			"status": "found",
@@ -708,7 +709,7 @@
 		},
 		"dansmithandralphpelleymounter-misfitstogether": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"dansultan-littlemiracles": {
 			"status": "found",
@@ -742,7 +743,7 @@
 		},
 		"davidsylvian-distancebetweenthekillerandthekilling": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"dawnrichard-creoleculture": {
 			"status": "found",
@@ -771,7 +772,7 @@
 		},
 		"deerhoof-divineschism": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"delines-killingofamotelmaid": {
 			"status": "found",
@@ -790,11 +791,11 @@
 		},
 		"destroyboys-foiegras": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"devintownsend-harmonicdharma": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"dexterandthemoonrocks-friendsthatidontlike": {
 			"status": "found",
@@ -848,7 +849,7 @@
 		},
 		"doireannnighlacain-antairseachthethreshold": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"domflemons-makingamericanmusicthesmithsoniansessions": {
 			"status": "found",
@@ -867,11 +868,11 @@
 		},
 		"dontoliver-nitrous": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"doro-wildatheart": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"dovecameron-finalgirl": {
 			"status": "found",
@@ -885,11 +886,11 @@
 		},
 		"draggedunder-socialbatterylow": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"dragonforce-dragonforce": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"dragonland-prophecies": {
 			"status": "found",
@@ -898,7 +899,7 @@
 		},
 		"dropkickmurphys-20thcenturypaddythesongsofshanemacgowan": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"dummy-doyoulovethecolorofthesky": {
 			"status": "found",
@@ -937,7 +938,7 @@
 		},
 		"edpalermobigband-itsanedpalermochristmasgodblessuseveryone": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"eels-cookiehappened": {
 			"status": "found",
@@ -945,8 +946,9 @@
 			"tried": "2026-11-22"
 		},
 		"eidola-willtopower": {
-			"status": "missing",
-			"tried": "2026-11-22"
+			"status": "found",
+			"source": "deezer",
+			"tried": "2026-11-29"
 		},
 		"eivr-tungl": {
 			"status": "found",
@@ -1054,8 +1056,9 @@
 			"tried": "2026-11-22"
 		},
 		"factoryfloor-onetrip": {
-			"status": "missing",
-			"tried": "2026-11-22"
+			"status": "found",
+			"source": "deezer",
+			"tried": "2026-11-29"
 		},
 		"fall-postscript": {
 			"status": "found",
@@ -1069,7 +1072,7 @@
 		},
 		"fatimaalqadiri-3twi": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"fearfactory-roboticist": {
 			"status": "found",
@@ -1128,7 +1131,7 @@
 		},
 		"flowerface-killthemuse": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"flowerkings-hope": {
 			"status": "found",
@@ -1167,7 +1170,7 @@
 		},
 		"foyvance-if": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"friendlyfires-digdeeper": {
 			"status": "found",
@@ -1241,7 +1244,7 @@
 		},
 		"ghostkid-followthewhiterabbit": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"gilbertosullivan-ontherecord": {
 			"status": "found",
@@ -1260,7 +1263,7 @@
 		},
 		"glasvegas-airyfairy": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"gothminister-wearealldemons": {
 			"status": "found",
@@ -1324,7 +1327,7 @@
 		},
 		"gunghaol-eadarbasisbruadaran": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"gusdapperton-4dearlife": {
 			"status": "found",
@@ -1353,7 +1356,7 @@
 		},
 		"hanabie-umami": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"hanszimmer-hanszimmerlivethenextlevel": {
 			"status": "found",
@@ -1362,7 +1365,7 @@
 		},
 		"harakiriforthesky-relivingthetraumaliveattheaterakzent": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"haremscarem-risefromthewreckage": {
 			"status": "found",
@@ -1380,8 +1383,9 @@
 			"tried": "2026-11-22"
 		},
 		"heathen-lifetimeinhell": {
-			"status": "missing",
-			"tried": "2026-11-22"
+			"status": "found",
+			"source": "itunes",
+			"tried": "2026-11-29"
 		},
 		"heaveninherarms-endofpurification": {
 			"status": "found",
@@ -1405,7 +1409,7 @@
 		},
 		"hmltd-fangs": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"horsegiirl-hardcorehealing": {
 			"status": "found",
@@ -1434,7 +1438,7 @@
 		},
 		"ider-lookinggorgeousexpectingeverything": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"illumishade-unholyghosts": {
 			"status": "found",
@@ -1448,7 +1452,7 @@
 		},
 		"impendingdoom-atthethroneofgod": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"imperialteen-alloveryou": {
 			"status": "found",
@@ -1462,11 +1466,11 @@
 		},
 		"infantannihilator-somnialplungeintocyclicebullition": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"inferum-adversity": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"insomnium-netherworlds": {
 			"status": "found",
@@ -1490,7 +1494,7 @@
 		},
 		"isakdanielson-loveisak": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"jackharlow-sweetactionii": {
 			"status": "found",
@@ -1504,7 +1508,7 @@
 		},
 		"jaguarjonze-beastmaster": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"jakebugg-alamo": {
 			"status": "found",
@@ -1523,7 +1527,7 @@
 		},
 		"jamesmarriott-warningsigns": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"jamiet-ghosts100daysofmorning": {
 			"status": "found",
@@ -1572,7 +1576,7 @@
 		},
 		"joehendry-beyondbelief": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"joestrummer-joestrummer003the101ersyears19741976": {
 			"status": "found",
@@ -1596,7 +1600,7 @@
 		},
 		"johnspillane-allroundtheisland": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"jonahkagen-eternityofanything": {
 			"status": "found",
@@ -1685,7 +1689,7 @@
 		},
 		"katenash-cailin": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"katiegregsonmacleod-albatross": {
 			"status": "found",
@@ -1709,7 +1713,7 @@
 		},
 		"kerryking-endofallgods": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"kidbookie-cheaperthantherapyii": {
 			"status": "found",
@@ -1727,8 +1731,9 @@
 			"tried": "2026-11-22"
 		},
 		"king810-lagrandemortorsilenceofgod": {
-			"status": "missing",
-			"tried": "2026-11-22"
+			"status": "found",
+			"source": "deezer",
+			"tried": "2026-11-29"
 		},
 		"kingfishr-weightofthefeather": {
 			"status": "found",
@@ -1777,11 +1782,11 @@
 		},
 		"kristinhersh-downersonblackstone": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"kulashaker-kreinkarnate": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"kylegordon-kylegordoniseverywhere": {
 			"status": "found",
@@ -1805,7 +1810,7 @@
 		},
 		"lambrinigirls-norefunds": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"landoftalk-lasts": {
 			"status": "found",
@@ -1834,7 +1839,7 @@
 		},
 		"leeaaron-revamp": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"leebrice-sunriser": {
 			"status": "found",
@@ -1842,8 +1847,9 @@
 			"tried": "2026-11-22"
 		},
 		"lefttosuffer-unwelcomeguest": {
-			"status": "missing",
-			"tried": "2026-11-22"
+			"status": "found",
+			"source": "deezer",
+			"tried": "2026-11-29"
 		},
 		"lemonheads-townesville": {
 			"status": "found",
@@ -1897,7 +1903,7 @@
 		},
 		"littlegrandad-speaksoftlyson": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"liveskull-whatcouldgowrong": {
 			"status": "found",
@@ -1976,7 +1982,7 @@
 		},
 		"manchanmagan-slinasamhaiochtathewayofimagination": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"manicstreetpreachers-holybiblelive": {
 			"status": "found",
@@ -1990,7 +1996,7 @@
 		},
 		"manwithamission-circus": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"margocilker-littlewhitecross": {
 			"status": "found",
@@ -2099,7 +2105,7 @@
 		},
 		"mikiberenyitrio-spoilthebusyflames": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"ministry-hatetogotakeoutordelivery": {
 			"status": "found",
@@ -2112,8 +2118,9 @@
 			"tried": "2026-11-22"
 		},
 		"mission-songsforkithandkin": {
-			"status": "missing",
-			"tried": "2026-11-22"
+			"status": "found",
+			"source": "itunes",
+			"tried": "2026-11-29"
 		},
 		"missmayi-noplaceforme": {
 			"status": "found",
@@ -2136,8 +2143,9 @@
 			"tried": "2026-11-22"
 		},
 		"mollyhatchet-losthorizon": {
-			"status": "missing",
-			"tried": "2026-11-22"
+			"status": "found",
+			"source": "deezer",
+			"tried": "2026-11-29"
 		},
 		"molotovs-welcometourbia": {
 			"status": "found",
@@ -2165,8 +2173,9 @@
 			"tried": "2026-11-22"
 		},
 		"mortenharket-humangrace": {
-			"status": "missing",
-			"tried": "2026-11-22"
+			"status": "found",
+			"source": "deezer",
+			"tried": "2026-11-29"
 		},
 		"mosesboyd-songsforsinners": {
 			"status": "found",
@@ -2184,8 +2193,9 @@
 			"tried": "2026-11-22"
 		},
 		"myamehmi-m1": {
-			"status": "missing",
-			"tried": "2026-11-22"
+			"status": "found",
+			"source": "deezer",
+			"tried": "2026-11-29"
 		},
 		"mylenefarmer-egregore": {
 			"status": "found",
@@ -2228,8 +2238,9 @@
 			"tried": "2026-11-22"
 		},
 		"nealmorseandtheresonance-riveroflight": {
-			"status": "missing",
-			"tried": "2026-11-22"
+			"status": "found",
+			"source": "deezer",
+			"tried": "2026-11-29"
 		},
 		"nelson-amazing": {
 			"status": "found",
@@ -2258,7 +2269,7 @@
 		},
 		"nightingales-tinselandtrifle": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"nightwish-greatest30yearsonearth": {
 			"status": "found",
@@ -2267,7 +2278,7 @@
 		},
 		"nikiandthedove-beautyandterror": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"nimino-keepmeawake": {
 			"status": "found",
@@ -2291,7 +2302,7 @@
 		},
 		"northlane-anemoia": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"numbertwelvelookslikeyou-howlsfromtheholographicheart": {
 			"status": "found",
@@ -2348,7 +2359,7 @@
 		},
 		"orbital-other": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"orchestrabaobab-madeinsenegal": {
 			"status": "found",
@@ -2357,7 +2368,7 @@
 		},
 		"ordenogan-lordsofthegrave": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"osooso-anexchangeofinformation": {
 			"status": "found",
@@ -2396,11 +2407,11 @@
 		},
 		"palomafaith-infullcolour": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"panchiko-chimera": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"pandabear-pbbandlive25atpowerstation": {
 			"status": "found",
@@ -2414,7 +2425,7 @@
 		},
 		"parkwaydrive-homeliveatthesydneyoperahouse": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"particlekidanddaniellanois-oceanfloor": {
 			"status": "found",
@@ -2433,15 +2444,16 @@
 		},
 		"paulweller-intheshadowofthesunpaulwellerandbandliveandverydirect": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"peelingflesh-peelingflesh": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"petergabriel-oi": {
-			"status": "missing",
-			"tried": "2026-11-22"
+			"status": "found",
+			"source": "itunes",
+			"tried": "2026-11-29"
 		},
 		"petshopboys-amanfromthefuture": {
 			"status": "found",
@@ -2480,11 +2492,11 @@
 		},
 		"prettylights-atripthrutimefantastic": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"primalfear-shadowriders": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"priyaragu-madras": {
 			"status": "found",
@@ -2546,8 +2558,9 @@
 			"tried": "2026-11-22"
 		},
 		"rammstein-liveinmexicocity": {
-			"status": "missing",
-			"tried": "2026-11-22"
+			"status": "found",
+			"source": "deezer",
+			"tried": "2026-11-29"
 		},
 		"randytravis-sameoldway": {
 			"status": "found",
@@ -2556,7 +2569,7 @@
 		},
 		"rem-blacksessionsrevealed": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"rem-reveal25thanniversaryedition": {
 			"status": "found",
@@ -2655,7 +2668,7 @@
 		},
 		"ryanadams-animal": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"ryanhemsworth-numbskull": {
 			"status": "found",
@@ -2694,7 +2707,7 @@
 		},
 		"satchvaiband-seaofemotion": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"saxon-godsofthunder": {
 			"status": "found",
@@ -2713,7 +2726,7 @@
 		},
 		"selfesteem-acomplicatedwomanlivefrombrixtonacademy": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"selfishthings-receptivity": {
 			"status": "found",
@@ -2787,7 +2800,7 @@
 		},
 		"shewantsrevenge-loved": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"shitandshine-0aariot": {
 			"status": "found",
@@ -2801,7 +2814,7 @@
 		},
 		"silentplanet-infinitesleep": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"silvertomb-interpretationofnightmares": {
 			"status": "found",
@@ -2810,7 +2823,7 @@
 		},
 		"simonlaffy-encoda": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"simpleminds-sacrosanct": {
 			"status": "found",
@@ -2839,7 +2852,7 @@
 		},
 		"slayyyter-worstmaninamerica": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"sleeper-endoftheworld": {
 			"status": "found",
@@ -2848,7 +2861,7 @@
 		},
 		"smush-illalwayswish": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"snohaalegra-legendarylove": {
 			"status": "found",
@@ -2857,7 +2870,7 @@
 		},
 		"snottynoserezkids-daddyshome": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"snuts-joyinshortmoments": {
 			"status": "found",
@@ -2876,7 +2889,7 @@
 		},
 		"soulglo-naimgongraballat": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"soulwun-kaleidoscope": {
 			"status": "found",
@@ -2913,11 +2926,11 @@
 		},
 		"spookschool-likeaheartbeat": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"staind-spacebetweenthedarknessandthelight": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"standatlantic-godbreath": {
 			"status": "found",
@@ -2941,7 +2954,7 @@
 		},
 		"stevehackett-throughaseaofflames": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"stevenwilson-requiemforavillage": {
 			"status": "found",
@@ -2985,7 +2998,7 @@
 		},
 		"sum41andderyckwhibley-diamondsofthenightvol1": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"susannesundfr-revelationsofdivinelove": {
 			"status": "found",
@@ -2994,7 +3007,7 @@
 		},
 		"swanseasound-preposttruth": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"taeyeon-unspecial": {
 			"status": "found",
@@ -3013,7 +3026,7 @@
 		},
 		"tashsultana-sonicalchemy": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"teddyswims-ugly": {
 			"status": "found",
@@ -3032,7 +3045,7 @@
 		},
 		"tesseract-arconeobscura": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"thao-showme": {
 			"status": "found",
@@ -3051,7 +3064,7 @@
 		},
 		"therrealm-seasonofbloodshed": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"theyareguttingabodyofwater-koolfaithloosiesii": {
 			"status": "found",
@@ -3175,7 +3188,7 @@
 		},
 		"tusks-doiseeyouthere": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"tvpriest-cartoons": {
 			"status": "found",
@@ -3227,7 +3240,7 @@
 		},
 		"ulrikaspacek-fieldtotheleft": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"ulver-neverlandii": {
 			"status": "found",
@@ -3261,11 +3274,11 @@
 		},
 		"vivii-ithoughtiwouldbesomewhereelsebynow": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"vybzkartel-sun": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"wagewar-landfall": {
 			"status": "found",
@@ -3279,7 +3292,7 @@
 		},
 		"warhaus-donkey": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"warpaint-artifact": {
 			"status": "found",
@@ -3307,8 +3320,9 @@
 			"tried": "2026-11-22"
 		},
 		"whiplash-roar": {
-			"status": "missing",
-			"tried": "2026-11-22"
+			"status": "found",
+			"source": "itunes",
+			"tried": "2026-11-29"
 		},
 		"whitmerthomas-greenroomblues": {
 			"status": "found",
@@ -3336,8 +3350,9 @@
 			"tried": "2026-11-22"
 		},
 		"windwaker-smileyoureoncamera": {
-			"status": "missing",
-			"tried": "2026-11-22"
+			"status": "found",
+			"source": "deezer",
+			"tried": "2026-11-29"
 		},
 		"winonaoak-bloom": {
 			"status": "found",
@@ -3406,7 +3421,7 @@
 		},
 		"yoasobi-yoasobi5thanniversarydomelive2024chogenjitsuattokyodome": {
 			"status": "missing",
-			"tried": "2026-11-22"
+			"tried": "2026-11-29"
 		},
 		"yoodooright-buildandrestbytheshepherdslight": {
 			"status": "found",
