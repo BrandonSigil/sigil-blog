@@ -1,11 +1,32 @@
 {
 	"_note": "Written by scripts/fetch-releases.mjs. Headlines naming calendar artists, for buzz.",
 	"stories": {
+		"https://consequence.net/2026/11/founding-guitarist-chris-garza-exits-suicide-silence/": {
+			"date": "2026-11-30",
+			"source": "Consequence",
+			"artists": [
+				"Suicide Silence"
+			]
+		},
+		"https://consequence.net/2026/11/sufjan-stevens-chicago-marching-band-watch/": {
+			"date": "2026-11-30",
+			"source": "Consequence",
+			"artists": [
+				"Sufjan Stevens"
+			]
+		},
 		"https://pitchfork.com/story/watch-the-university-of-illinois-marching-band-cover-sufjan-stevens-chicago/": {
 			"date": "2026-11-29",
 			"source": "Pitchfork",
 			"artists": [
 				"Sufjan Stevens"
+			]
+		},
+		"https://consequence.net/2026/11/ginuwine-ai-video-game/": {
+			"date": "2026-11-28",
+			"source": "Consequence",
+			"artists": [
+				"a Mission"
 			]
 		},
 		"https://www.nme.com/news/music/small-group-organised-criminals-don-toliver-evacuation-manchesters-co-op-live-3977184": {
