@@ -1,6 +1,76 @@
 {
 	"_note": "Written by scripts/fetch-releases.mjs. Headlines naming calendar artists, for buzz.",
 	"stories": {
+		"https://www.nme.com/news/music/u2-have-unfinished-song-with-bob-dylan-1980s-in-the-vault-somewhere-3977489": {
+			"date": "2026-12-02",
+			"source": "NME",
+			"artists": [
+				"Bob Dylan"
+			]
+		},
+		"https://www.rollingstone.com/music/music-news/2-chainz-mary-j-blige-special-performance-fallon-1235667879/": {
+			"date": "2026-12-02",
+			"source": "Rolling Stone",
+			"artists": [
+				"2 Chainz"
+			]
+		},
+		"https://consequence.net/2026/12/dua-lipa-patti-smith-bread-of-angels-book-club/": {
+			"date": "2026-12-01",
+			"source": "Consequence",
+			"artists": [
+				"Patti Smith"
+			]
+		},
+		"https://consequence.net/2026/12/king-gizzard-the-lizard-wizard-new-song-angel/": {
+			"date": "2026-12-01",
+			"source": "Consequence",
+			"artists": [
+				"King Gizzard"
+			]
+		},
+		"https://consequence.net/2026/12/railbird-2027-lineup-dave-matthews-band-billy-strings-kacey-musgraves/": {
+			"date": "2026-12-01",
+			"source": "Consequence",
+			"artists": [
+				"Kacey Musgraves"
+			]
+		},
+		"https://pitchfork.com/story/hurray-for-the-riff-raff-preps-new-album-utopian-impulse/": {
+			"date": "2026-12-01",
+			"source": "Pitchfork",
+			"artists": [
+				"Hurray for the Riff Raff"
+			]
+		},
+		"https://stereogum.com/2523424/album-of-the-week-king-gizzard-the-lizard-wizard-entropy/reviews/album-of-the-week/": {
+			"date": "2026-12-01",
+			"source": "Stereogum",
+			"artists": [
+				"King Gizzard"
+			]
+		},
+		"https://stereogum.com/2524117/cloud-nothings-thats-life/music/": {
+			"date": "2026-12-01",
+			"source": "Stereogum",
+			"artists": [
+				"Cloud Nothings"
+			]
+		},
+		"https://stereogum.com/2524161/soul-glo-the-hardest-r/music/": {
+			"date": "2026-12-01",
+			"source": "Stereogum",
+			"artists": [
+				"Soul Glo"
+			]
+		},
+		"https://stereogum.com/2524211/one-step-closer-about-a-boy-feat-pat-flynn/music/": {
+			"date": "2026-12-01",
+			"source": "Stereogum",
+			"artists": [
+				"One Step Closer"
+			]
+		},
 		"https://consequence.net/2026/11/founding-guitarist-chris-garza-exits-suicide-silence/": {
 			"date": "2026-11-30",
 			"source": "Consequence",

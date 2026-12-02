@@ -6,7 +6,7 @@
 			"title": "Ana Livia",
 			"releaseDate": "2026-11-01",
 			"genre": "Prog rock, Celtic fusion",
-			"label": "Legal Records",
+			"label": "Legal",
 			"outlets": [
 				"Hot Press"
 			]
@@ -34,7 +34,7 @@
 			"title": "Good Weather for Immaculate Conception",
 			"releaseDate": "2026-11-06",
 			"genre": "Rock, pop",
-			"label": "Epiphany Records, VMG",
+			"label": "Epiphany, VMG",
 			"outlets": [
 				"Consequence"
 			]
@@ -54,7 +54,7 @@
 			"title": "Are You Ready: The First Studio Recording (Inner Ear – March 1979)",
 			"releaseDate": "2026-11-06",
 			"genre": "Hardcore punk, punk rock, heavy metal, reggae",
-			"label": "Trust Records",
+			"label": "Trust",
 			"outlets": [
 				"Consequence"
 			]
@@ -114,7 +114,7 @@
 			"title": "How's It Goin",
 			"releaseDate": "2026-11-06",
 			"genre": "Rock, pop rock, soft rock, arena rock, heartland rock",
-			"label": "Bad Records",
+			"label": "Bad",
 			"outlets": [
 				"Stereoboard"
 			]
@@ -152,7 +152,7 @@
 			"title": "Born from a Wish",
 			"releaseDate": "2026-11-06",
 			"genre": "Alternative music, bedroom pop, shoegaze",
-			"label": "Danger Collective Records",
+			"label": "Danger Collective",
 			"outlets": [
 				"Our Culture"
 			]
@@ -162,7 +162,7 @@
 			"title": "In the Shadow of Your Shadow",
 			"releaseDate": "2026-11-06",
 			"genre": "Post-metal, sludge metal",
-			"label": "Red Crk Recordings",
+			"label": "Red Crk",
 			"outlets": [
 				"BrooklynVegan"
 			]
@@ -182,7 +182,7 @@
 			"title": "In Endless Awe & Agony",
 			"releaseDate": "2026-11-06",
 			"genre": "Hyperpop",
-			"label": "Pack Records",
+			"label": "Pack",
 			"outlets": []
 		},
 		{
@@ -190,7 +190,7 @@
 			"title": "Well I Might Just Die",
 			"releaseDate": "2026-11-06",
 			"genre": "Alternative pop",
-			"label": "Boys Boys Boys Records",
+			"label": "Boys Boys Boys",
 			"outlets": [
 				"Dork"
 			]
@@ -200,7 +200,7 @@
 			"title": "Into Despair",
 			"releaseDate": "2026-11-06",
 			"genre": "Deathcore",
-			"label": "",
+			"label": "Century Media",
 			"outlets": [
 				"Lambgoat"
 			]
@@ -209,7 +209,7 @@
 			"artist": "Django Django",
 			"title": "Doveland",
 			"releaseDate": "2026-11-06",
-			"genre": "Art rock, neo-psychedelia, electronic, electronic rock, [[indie rock], progressive rock",
+			"genre": "Art rock, neo-psychedelia, electronic, electronic rock, indie rock, progressive rock",
 			"label": "Clouds Hill",
 			"outlets": []
 		},
@@ -218,7 +218,7 @@
 			"title": "Friend World",
 			"releaseDate": "2026-11-06",
 			"genre": "Post-punk, crank wave, indie rock, art rock",
-			"label": "",
+			"label": "Submarine Cat",
 			"outlets": [
 				"Clash"
 			]
@@ -274,7 +274,7 @@
 			"title": "Trame Noire",
 			"releaseDate": "2026-11-06",
 			"genre": "Progressive metal, post-metal, sludge metal, extreme metal, avant-garde metal",
-			"label": "Pelagic Records",
+			"label": "Pelagic",
 			"outlets": [
 				"Lambgoat"
 			]
@@ -294,7 +294,7 @@
 			"title": "Sweet Action II",
 			"releaseDate": "2026-11-06",
 			"genre": "Southern hip-hop, pop rap",
-			"label": "",
+			"label": "Atlantic",
 			"outlets": [
 				"Clash"
 			]
@@ -352,7 +352,7 @@
 			"title": "O My Beloved",
 			"releaseDate": "2026-11-06",
 			"genre": "Southern rock, Americana, country rock",
-			"label": "LoveTap Records",
+			"label": "LoveTap",
 			"outlets": [
 				"NME"
 			]
@@ -372,7 +372,7 @@
 			"title": "Fresh",
 			"releaseDate": "2026-11-06",
 			"genre": "Southern hip-hop, trap",
-			"label": "",
+			"label": "Quality Control, Motown",
 			"outlets": [
 				"Complex"
 			]
@@ -382,7 +382,7 @@
 			"title": "Big Bad & Back EP",
 			"releaseDate": "2026-11-06",
 			"genre": "Glam metal",
-			"label": "",
+			"label": "Big Bad",
 			"outlets": [
 				"Blabbermouth.net"
 			]
@@ -402,7 +402,7 @@
 			"title": "Live at Riot Fest",
 			"releaseDate": "2026-11-06",
 			"genre": "Punk rock, post-hardcore, post-punk",
-			"label": "Loud Pizza Records",
+			"label": "Loud Pizza",
 			"outlets": [
 				"New Noise Magazine"
 			]
@@ -422,7 +422,7 @@
 			"title": "Blink",
 			"releaseDate": "2026-11-06",
 			"genre": "Funk, soul, pop",
-			"label": "Beloved Records",
+			"label": "Beloved",
 			"outlets": [
 				"Remote Control"
 			]
@@ -432,7 +432,7 @@
 			"title": "An Exchange of Information",
 			"releaseDate": "2026-11-06",
 			"genre": "Emo, indie rock, pop punk, power pop",
-			"label": "Feral Twin Records",
+			"label": "Feral Twin",
 			"outlets": [
 				"Pitchfork"
 			]
@@ -452,7 +452,7 @@
 			"title": "Wild Love",
 			"releaseDate": "2026-11-06",
 			"genre": "Folk rock, indie folk, indie pop",
-			"label": "",
+			"label": "Black Crow",
 			"outlets": [
 				"Stereoboard"
 			]
@@ -482,14 +482,14 @@
 			"title": "Dream Fatigue",
 			"releaseDate": "2026-11-06",
 			"genre": "Jazz, hip-hop, bedroom pop, indie rock, lo-fi, soft rock",
-			"label": "",
+			"label": "Big Pluto",
 			"outlets": [
 				"Clash"
 			]
 		},
 		{
 			"artist": "Robert Grace",
-			"title": "My Fathers Son",
+			"title": "My Father's Son",
 			"releaseDate": "2026-11-06",
 			"genre": "Pop, soft rock",
 			"label": "",
@@ -511,7 +511,7 @@
 			"artist": "SATCHVAI Band",
 			"title": "The Sea of Emotion",
 			"releaseDate": "2026-11-06",
-			"genre": "",
+			"genre": "Hard rock, blues rock",
 			"label": "earMUSIC",
 			"outlets": [
 				"Blabbermouth.net"
@@ -530,7 +530,7 @@
 			"title": "The Fork and Knife",
 			"releaseDate": "2026-11-06",
 			"genre": "British hip-hop grime",
-			"label": "",
+			"label": "Big Smoke",
 			"outlets": [
 				"Hot Press"
 			]
@@ -616,7 +616,7 @@
 			"title": "Cartoons",
 			"releaseDate": "2026-11-06",
 			"genre": "Punk rock, post-punk, indie rock",
-			"label": "",
+			"label": "AMK, Kartel",
 			"outlets": [
 				"Rockshot"
 			]
@@ -636,7 +636,7 @@
 			"title": "The Universal Bubba",
 			"releaseDate": "2026-11-06",
 			"genre": "Folk, country",
-			"label": "",
+			"label": "Signature Sounds",
 			"outlets": [
 				"Rolling Stone"
 			]
@@ -656,7 +656,7 @@
 			"title": "A Very Vicious Christmas",
 			"releaseDate": "2026-11-09",
 			"genre": "Metalcore, melodic metalcore, post-hardcore, symphonic metal",
-			"label": "",
+			"label": "Fearless",
 			"outlets": [
 				"Lambgoat"
 			]
@@ -683,8 +683,8 @@
 			"artist": "Bruiser Wolf and Conductor Williams",
 			"title": "The Dealer Wins",
 			"releaseDate": "2026-11-11",
-			"genre": "",
-			"label": "",
+			"genre": "Hip-hop",
+			"label": "Station, Bruiser House",
 			"outlets": [
 				"BroadwayWorld"
 			]
@@ -703,8 +703,8 @@
 			"artist": "Eliza Rose",
 			"title": "Arcadia: Pleasuredome",
 			"releaseDate": "2026-11-11",
-			"genre": "",
-			"label": "",
+			"genre": "House",
+			"label": "10K Projects",
 			"outlets": [
 				"Clash"
 			]
@@ -732,7 +732,7 @@
 			"title": "Fine",
 			"releaseDate": "2026-11-13",
 			"genre": "Indie folk, folk, Irish folk, Irish Traditional Music",
-			"label": "",
+			"label": "Best Guess",
 			"outlets": [
 				"The Thin Air"
 			]
@@ -752,7 +752,7 @@
 			"title": "Golden Hour: Part.6",
 			"releaseDate": "2026-11-13",
 			"genre": "K-pop, hip hop trap, EDM",
-			"label": "Sony Music Korea, RCA",
+			"label": "Sony Korea, RCA",
 			"outlets": [
 				"Dork"
 			]
@@ -811,7 +811,7 @@
 			"artist": "Cherry Bomb",
 			"title": "The Pursuit of Pleasure",
 			"releaseDate": "2026-11-13",
-			"genre": "",
+			"genre": "Indie pop, pop rock, dance, synth-pop, indie rock",
 			"label": "",
 			"outlets": [
 				"CEL"
@@ -832,7 +832,7 @@
 			"title": "Devotion",
 			"releaseDate": "2026-11-13",
 			"genre": "",
-			"label": "",
+			"label": "Miserable",
 			"outlets": [
 				"Clash"
 			]
@@ -842,7 +842,7 @@
 			"title": "America Works",
 			"releaseDate": "2026-11-13",
 			"genre": "Country, CCM",
-			"label": "Rio Records 2.0, One Riot Records",
+			"label": "Rio 2.0, One Riot",
 			"outlets": [
 				"The Music Universe"
 			]
@@ -851,7 +851,7 @@
 			"artist": "DJ Heartstring",
 			"title": "Sentimental Ultra",
 			"releaseDate": "2026-11-13",
-			"genre": "",
+			"genre": "Electronic, techno",
 			"label": "Steel City Dance Discs",
 			"outlets": [
 				"Clash"
@@ -862,7 +862,7 @@
 			"title": "20th Century Paddy – The Songs of Shane MacGowan",
 			"releaseDate": "2026-11-13",
 			"genre": "Celtic punk, folk punk, street punk oi!, hardcore punk",
-			"label": "",
+			"label": "Rubyworks",
 			"outlets": [
 				"The Music Universe"
 			]
@@ -872,7 +872,7 @@
 			"title": "It's an Ed Palermo Christmas! God Bless Us, Everyone!",
 			"releaseDate": "2026-11-13",
 			"genre": "Jazz, blues, swing",
-			"label": "Sky Cat Records",
+			"label": "Sky Cat",
 			"outlets": [
 				"All About Jazz"
 			]
@@ -901,7 +901,7 @@
 			"artist": "Fucked Up",
 			"title": "Year of the Rooster",
 			"releaseDate": "2026-11-13",
-			"genre": "Hardcore punk, experimental rock, [[indie rock], post-hardcore",
+			"genre": "Hardcore punk, experimental rock, indie rock, post-hardcore",
 			"label": "Tankcrimes",
 			"outlets": [
 				"New Noise Magazine"
@@ -911,8 +911,8 @@
 			"artist": "Gwar and John Brennan and the Bigfeet",
 			"title": "Gwar and the Last Drive-In-Stein",
 			"releaseDate": "2026-11-13",
-			"genre": "",
-			"label": "",
+			"genre": "Rock",
+			"label": "Pit",
 			"outlets": [
 				"Consequence"
 			]
@@ -961,7 +961,7 @@
 			"artist": "Kalia Vandever and Dave Harrington",
 			"title": "Evergreen",
 			"releaseDate": "2026-11-13",
-			"genre": "",
+			"genre": "Jazz",
 			"label": "Sudden Quarterly",
 			"outlets": [
 				"Stereogum"
@@ -982,7 +982,7 @@
 			"title": "Oracle XXV",
 			"releaseDate": "2026-11-13",
 			"genre": "Alternative metal, groove metal, death metal, nu metal",
-			"label": "",
+			"label": "Sumerian",
 			"outlets": [
 				"Blabbermouth.net"
 			]
@@ -1012,7 +1012,7 @@
 			"title": "What Could Go Wrong?",
 			"releaseDate": "2026-11-13",
 			"genre": "Post-punk, noise rock, no wave, experimental rock, alternative rock",
-			"label": "Bronson Recordings",
+			"label": "Bronson",
 			"outlets": [
 				"Dork"
 			]
@@ -1022,7 +1022,7 @@
 			"title": "Los Bitchos & Friends Vol. 1",
 			"releaseDate": "2026-11-13",
 			"genre": "Cumbia, Latin music",
-			"label": "GREAT! Records, !K7",
+			"label": "Great!, !K7",
 			"outlets": [
 				"Clash"
 			]
@@ -1032,7 +1032,7 @@
 			"title": "GMFU",
 			"releaseDate": "2026-11-13",
 			"genre": "Hip-hop",
-			"label": "",
+			"label": "Motown",
 			"outlets": [
 				"Billboard"
 			]
@@ -1080,7 +1080,7 @@
 			"title": "Home",
 			"releaseDate": "2026-11-13",
 			"genre": "Celtic, folk",
-			"label": "",
+			"label": "The Daisy Label",
 			"outlets": [
 				"Hotpress"
 			]
@@ -1110,8 +1110,10 @@
 			"title": "Steven's Greetings",
 			"releaseDate": "2026-11-13",
 			"genre": "Rock, alternative rock, folk rock",
-			"label": "",
-			"outlets": []
+			"label": "Fresh Baked Woods",
+			"outlets": [
+				"BroadwayWorld"
+			]
 		},
 		{
 			"artist": "Swansea Sound",
@@ -1127,7 +1129,7 @@
 			"artist": "The Body and Cel Genesis",
 			"title": "Whole Wide World",
 			"releaseDate": "2026-11-13",
-			"genre": "",
+			"genre": "Devotional, experimental, electronic, industrial, industrial techno",
 			"label": "Thrill Jockey",
 			"outlets": [
 				"Stereogum"
@@ -1138,7 +1140,7 @@
 			"title": "Moonstruck Man",
 			"releaseDate": "2026-11-13",
 			"genre": "Hard rock, garage rock",
-			"label": "Hellsquad Records",
+			"label": "Hellsquad",
 			"outlets": [
 				"Vox Rebelle"
 			]
@@ -1157,7 +1159,7 @@
 			"artist": "U2",
 			"title": "Carnaval de Luz",
 			"releaseDate": "2026-11-13",
-			"genre": "",
+			"genre": "Rock, alternative rock, pop rock, post-punk",
 			"label": "Island",
 			"outlets": []
 		},
@@ -1165,7 +1167,7 @@
 			"artist": "Walls of Jericho",
 			"title": "System Error: Humanity",
 			"releaseDate": "2026-11-13",
-			"genre": "",
+			"genre": "Metalcore, hardcore punk, thrash, metal",
 			"label": "Napalm",
 			"outlets": [
 				"Lambgoat"
@@ -1175,8 +1177,8 @@
 			"artist": "Wavves",
 			"title": "Cherry Soda",
 			"releaseDate": "2026-11-13",
-			"genre": "",
-			"label": "I Surrender Records, Bose Records",
+			"genre": "Indie rock, pop-punk, surf rock, lo-fi, noise pop, garage rock",
+			"label": "I Surrender, Bose",
 			"outlets": [
 				"Exclaim!"
 			]
@@ -1185,7 +1187,7 @@
 			"artist": "Waylon Jennings",
 			"title": "Diamonds",
 			"releaseDate": "2026-11-13",
-			"genre": "",
+			"genre": "Country, outlaw country",
 			"label": "Son of Jessi, Thirty Tigers",
 			"outlets": [
 				"MNPR"
@@ -1195,7 +1197,7 @@
 			"artist": "Westside Gunn",
 			"title": "Heelmatic",
 			"releaseDate": "2026-11-13",
-			"genre": "East Coast hip-hop, underground hip-hop, [[hardcore hip-hop], mafioso rap, drumless rap",
+			"genre": "East Coast hip-hop, underground hip-hop, hardcore hip-hop, mafioso rap, drumless rap",
 			"label": "Griselda, Mass Appeal",
 			"outlets": [
 				"Pitchfork"
@@ -1206,7 +1208,7 @@
 			"title": "Hell or High Water",
 			"releaseDate": "2026-11-13",
 			"genre": "Neoclassical metal, heavy metal",
-			"label": "Music Theories Recordings, Artone Label Group",
+			"label": "Music Theories, Artone",
 			"outlets": [
 				"Blabbermouth.net"
 			]
@@ -1216,7 +1218,7 @@
 			"title": "Zebra V",
 			"releaseDate": "2026-11-13",
 			"genre": "Hard rock, progressive rock, heavy metal",
-			"label": "",
+			"label": "Flatiron",
 			"outlets": [
 				"Consequence"
 			]
@@ -1226,7 +1228,7 @@
 			"title": "Perfect Storm",
 			"releaseDate": "2026-11-16",
 			"genre": "Avant-pop",
-			"label": "Big Hit Music",
+			"label": "Big Hit",
 			"outlets": [
 				"The Music Universe"
 			]
@@ -1245,7 +1247,7 @@
 			"artist": "Alan Vega",
 			"title": "Live at Max's Kansas City",
 			"releaseDate": "2026-11-20",
-			"genre": "",
+			"genre": "Electronic, proto-punk, experimental, synth-punk, minimal, industrial, rockabilly, synth-pop",
 			"label": "Sacred Bones",
 			"outlets": [
 				"The Line of Best Fit"
@@ -1256,7 +1258,7 @@
 			"title": "Until We Disappear",
 			"releaseDate": "2026-11-20",
 			"genre": "Alternative metal, hard rock, heavy metal",
-			"label": "",
+			"label": "Mascot",
 			"outlets": [
 				"Grande Rock"
 			]
@@ -1265,7 +1267,7 @@
 			"artist": "Atlas Sound",
 			"title": "Thanatos",
 			"releaseDate": "2026-11-20",
-			"genre": "",
+			"genre": "Indie rock, noise rock, avant-pop, electronic",
 			"label": "4AD",
 			"outlets": []
 		},
@@ -1273,7 +1275,7 @@
 			"artist": "Desperate Journalist",
 			"title": "Gilding the Lily",
 			"releaseDate": "2026-11-20",
-			"genre": "",
+			"genre": "Post-punk revival, indie rock",
 			"label": "Fierce Panda",
 			"outlets": [
 				"The Line of Best Fit"
@@ -1304,7 +1306,7 @@
 			"title": "The Will to Power",
 			"releaseDate": "2026-11-20",
 			"genre": "Post-hardcore, progressive rock, experimental rock, screamo, progressive metal",
-			"label": "3DOT Recordings",
+			"label": "3Dot",
 			"outlets": [
 				"Lambgoat"
 			]
@@ -1314,7 +1316,7 @@
 			"title": "Disintegrate",
 			"releaseDate": "2026-11-20",
 			"genre": "Hard rock, heavy metal, melodic rock, glam metal",
-			"label": "",
+			"label": "Frontiers",
 			"outlets": [
 				"Heavy"
 			]
@@ -1333,8 +1335,8 @@
 			"artist": "Julianna Barwick and Mary Lattimore",
 			"title": "Threshold (Original Motion Picture Score)",
 			"releaseDate": "2026-11-20",
-			"genre": "",
-			"label": "Florid Recordings, Blue Pool Recordings",
+			"genre": "Ambient, electronic, experimental, indie",
+			"label": "Florid, Blue Pool",
 			"outlets": [
 				"Stereogum"
 			]
@@ -1354,7 +1356,7 @@
 			"title": "Demoed",
 			"releaseDate": "2026-11-20",
 			"genre": "Alternative country, alternative rock",
-			"label": "",
+			"label": "Merge",
 			"outlets": [
 				"Hot Press"
 			]
@@ -1401,7 +1403,7 @@
 			"artist": "R.E.M.",
 			"title": "The Black Sessions Revealed",
 			"releaseDate": "2026-11-20",
-			"genre": "College rock, folk rock, alternative rock, jangle pop, [[post-punk]",
+			"genre": "College rock, folk rock, alternative rock, jangle pop, post-punk",
 			"label": "Craft",
 			"outlets": [
 				"Dork"
@@ -1421,7 +1423,7 @@
 			"artist": "Richard Skelton and Lawrence English",
 			"title": "Noon",
 			"releaseDate": "2026-11-20",
-			"genre": "",
+			"genre": "Electronic, ambient, drone ambient, post-classical, post-everything, post-minimal",
 			"label": "Phantom Limb",
 			"outlets": [
 				"The Quietus"
@@ -1432,7 +1434,7 @@
 			"title": "Graceless",
 			"releaseDate": "2026-11-20",
 			"genre": "Deathcore",
-			"label": "",
+			"label": "Century Media",
 			"outlets": [
 				"ThePRP"
 			]
@@ -1450,7 +1452,7 @@
 			"title": "Requiem Ballroom",
 			"releaseDate": "2026-11-20",
 			"genre": "Gothic rock, post-punk",
-			"label": "",
+			"label": "Metropolis",
 			"outlets": [
 				"Side-Line"
 			]
@@ -1459,7 +1461,7 @@
 			"artist": "Thy Catafalque",
 			"title": "XIII: Sárga Erdő",
 			"releaseDate": "2026-11-20",
-			"genre": "",
+			"genre": "Avant-garde metal, experimental rock, post-black metal, progressive metal",
 			"label": "Season of Mist",
 			"outlets": [
 				"Dork"
@@ -1469,8 +1471,8 @@
 			"artist": "Toro y Moi",
 			"title": "Unusua",
 			"releaseDate": "2026-11-20",
-			"genre": "",
-			"label": "",
+			"genre": "Chillwave, synth-pop, indie rock, R&B, house, psychedelia, ambient, hip-hop, techno",
+			"label": "Company Studio",
 			"outlets": [
 				"Pitchfork"
 			]
@@ -1488,7 +1490,7 @@
 			"title": "Hour of the Wolf",
 			"releaseDate": "2026-11-20",
 			"genre": "Heavy metal, speed metal, power metal",
-			"label": "Fireflash Records",
+			"label": "Fireflash",
 			"outlets": [
 				"Blabbermouth.net"
 			]
@@ -1518,7 +1520,7 @@
 			"title": "Madras",
 			"releaseDate": "2026-11-26",
 			"genre": "Pop",
-			"label": "",
+			"label": "AWAL",
 			"outlets": [
 				"Dork"
 			]
@@ -1527,7 +1529,7 @@
 			"artist": "Björk",
 			"title": "Björk Orkestral with the Hamrahlíð Choir",
 			"releaseDate": "2026-11-27",
-			"genre": "Art rock, avant=garde, electronic rock, experimental",
+			"genre": "Art rock, avant-garde, electronic rock, experimental",
 			"label": "One Little Independent",
 			"outlets": [
 				"The Quietus"
@@ -1538,7 +1540,7 @@
 			"title": "Only Number Ones",
 			"releaseDate": "2026-11-27",
 			"genre": "Rock and roll, pop, rockabilly, contemporary Christian music",
-			"label": "",
+			"label": "Parlophone",
 			"outlets": [
 				"The Independent"
 			]
@@ -1548,7 +1550,7 @@
 			"title": "Escaping Depravity",
 			"releaseDate": "2026-11-27",
 			"genre": "Technical death metal, progressive metal",
-			"label": "Willowtip Records",
+			"label": "Willowtip",
 			"outlets": [
 				"Lambgoat"
 			]
@@ -1557,7 +1559,7 @@
 			"artist": "Factory Floor",
 			"title": "One Trip",
 			"releaseDate": "2026-11-27",
-			"genre": "",
+			"genre": "Post-industrial, electronic, minimal techno, acid techno, acid house, experimental, electronic rock",
 			"label": "Phantasy Sound",
 			"outlets": [
 				"Pitchfork"
@@ -1568,7 +1570,7 @@
 			"title": "Harbour",
 			"releaseDate": "2026-11-27",
 			"genre": "Indie rock, folk rock",
-			"label": "Nettwerk Music Group",
+			"label": "Nettwork",
 			"outlets": [
 				"Atwood Magazine"
 			]
@@ -1608,7 +1610,7 @@
 			"title": "Human Grace",
 			"releaseDate": "2026-11-27",
 			"genre": "Synth-pop, new wave, pop rock, alternative rock",
-			"label": "",
+			"label": "Warner Germany",
 			"outlets": [
 				"Stereoboard"
 			]
@@ -1617,8 +1619,8 @@
 			"artist": "Mya Mehmi",
 			"title": "M1",
 			"releaseDate": "2026-11-27",
-			"genre": "",
-			"label": "Dialled In Records",
+			"genre": "Alternative R&B, electronic",
+			"label": "Dialled In",
 			"outlets": [
 				"Dork"
 			]
@@ -1628,7 +1630,7 @@
 			"title": "In Metal",
 			"releaseDate": "2026-11-27",
 			"genre": "Power metal, heavy metal",
-			"label": "Perception Records, Reigning Phoenix",
+			"label": "Perception, Reigning Phoenix",
 			"outlets": [
 				"Blabbermouth.net"
 			]
@@ -1637,8 +1639,8 @@
 			"artist": "Neal Morse and The Resonance",
 			"title": "River of Light",
 			"releaseDate": "2026-11-27",
-			"genre": "",
-			"label": "",
+			"genre": "Melodic rock, progressive rock, symphonic rock",
+			"label": "Inside Out",
 			"outlets": [
 				"The Prog Report"
 			]
@@ -1647,7 +1649,7 @@
 			"artist": "Northlane",
 			"title": "Anemoia",
 			"releaseDate": "2026-11-27",
-			"genre": "",
+			"genre": "Metalcore, progressive metalcore, djent, alternative metal, industrial metal",
 			"label": "Immortal, Believe",
 			"outlets": [
 				"Rock Sound",
@@ -1687,7 +1689,7 @@
 			"title": "Tales from the Silver Lounge",
 			"releaseDate": "2026-11-27",
 			"genre": "Alternative rock, post-punk, art rock",
-			"label": "Artstar Records",
+			"label": "Artstar",
 			"outlets": [
 				"The Line of Best Fit"
 			]
@@ -1697,7 +1699,7 @@
 			"title": "Roar",
 			"releaseDate": "2026-11-27",
 			"genre": "Thrash metal, speed metal",
-			"label": "Time To Kill Records",
+			"label": "Time to Kill",
 			"outlets": [
 				"Blabbermouth.net"
 			]
@@ -2033,6 +2035,16 @@
 			]
 		},
 		{
+			"artist": "X Ambassadors",
+			"title": "Incomplete",
+			"releaseDate": "2026-12-18",
+			"genre": "",
+			"label": "FLG",
+			"outlets": [
+				"The Music Universe"
+			]
+		},
+		{
 			"artist": "Man with a Mission",
 			"title": "The Circus",
 			"releaseDate": "2026-12-23",
@@ -2320,6 +2332,16 @@
 			"label": "PIAS",
 			"outlets": [
 				"Dork"
+			]
+		},
+		{
+			"artist": "Kenneth James Gibson",
+			"title": "Liturgies of Erosion and Return",
+			"releaseDate": "2027-01-20",
+			"genre": "",
+			"label": "Past Inside the Present",
+			"outlets": [
+				"Under the Radar"
 			]
 		},
 		{
@@ -3553,6 +3575,16 @@
 			]
 		},
 		{
+			"artist": "Divide and Dissolve",
+			"title": "For When I Forget to Breathe",
+			"releaseDate": "2027-03-05",
+			"genre": "",
+			"label": "Bella Union",
+			"outlets": [
+				"The Line of Best Fit"
+			]
+		},
+		{
 			"artist": "Dynazty",
 			"title": "Dark Arts",
 			"releaseDate": "2027-03-05",
@@ -3570,6 +3602,16 @@
 			"label": "Slick Records, Thirty Tigers",
 			"outlets": [
 				"Stereogum"
+			]
+		},
+		{
+			"artist": "Hurray for the Riff Raff",
+			"title": "Utopian Impulse",
+			"releaseDate": "2027-03-05",
+			"genre": "",
+			"label": "Nonesuch",
+			"outlets": [
+				"Pitchfork"
 			]
 		},
 		{
@@ -3661,6 +3703,14 @@
 			"outlets": [
 				"The Line of Best Fit"
 			]
+		},
+		{
+			"artist": "|Wargasm",
+			"title": "Right To Remain Violent",
+			"releaseDate": "2027-03-12",
+			"genre": "",
+			"label": "Hopeless Records",
+			"outlets": []
 		},
 		{
 			"artist": "Bokassa",

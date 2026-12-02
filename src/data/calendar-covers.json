@@ -556,6 +556,10 @@
 			"source": "deezer",
 			"tried": "2026-11-22"
 		},
+		"divideanddissolve-forwheniforgettobreathe": {
+			"status": "missing",
+			"tried": "2026-12-02"
+		},
 		"djangodjango-doveland": {
 			"status": "found",
 			"source": "itunes",
@@ -893,6 +897,10 @@
 			"source": "crate",
 			"tried": "2026-11-22"
 		},
+		"hurrayfortheriffraff-utopianimpulse": {
+			"status": "missing",
+			"tried": "2026-12-02"
+		},
 		"hypno5e-tramenoire": {
 			"status": "found",
 			"source": "deezer",
@@ -1088,6 +1096,10 @@
 			"status": "found",
 			"source": "itunes",
 			"tried": "2026-11-22"
+		},
+		"kennethjamesgibson-liturgiesoferosionandreturn": {
+			"status": "missing",
+			"tried": "2026-12-02"
 		},
 		"kerryking-endofallgods": {
 			"status": "missing",
@@ -2119,6 +2131,10 @@
 			"source": "deezer",
 			"tried": "2026-11-22"
 		},
+		"wargasm-righttoremainviolent": {
+			"status": "missing",
+			"tried": "2026-12-02"
+		},
 		"warhaus-donkey": {
 			"status": "missing",
 			"tried": "2026-11-29"
@@ -2177,6 +2193,11 @@
 			"status": "found",
 			"source": "crate",
 			"tried": "2026-11-22"
+		},
+		"xambassadors-incomplete": {
+			"status": "found",
+			"source": "deezer",
+			"tried": "2026-12-02"
 		},
 		"yngwiemalmsteen-hellorhighwater": {
 			"status": "found",
