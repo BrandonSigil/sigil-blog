@@ -1,6 +1,92 @@
 {
 	"_note": "Written by scripts/fetch-releases.mjs. Headlines naming calendar artists, for buzz.",
 	"stories": {
+		"https://consequence.net/2026/12/bruce-dickinson-current-tour-last-time-dianno-songs/": {
+			"date": "2026-12-03",
+			"source": "Consequence",
+			"artists": [
+				"Bruce Dickinson"
+			]
+		},
+		"https://consequence.net/2026/12/cloud-nothings-thats-life-2027-north-american-tour/": {
+			"date": "2026-12-02",
+			"source": "Consequence",
+			"artists": [
+				"Cloud Nothings"
+			]
+		},
+		"https://consequence.net/2026/12/slayyyter-2027-worst-man-in-the-world-arena-tour/": {
+			"date": "2026-12-02",
+			"source": "Consequence",
+			"artists": [
+				"Slayyyter"
+			]
+		},
+		"https://pitchfork.com/story/cameron-winters-heavy-metal-gets-dub-remix-from-darksides-dave-harrington/": {
+			"date": "2026-12-02",
+			"source": "Pitchfork",
+			"artists": [
+				"Dave Harrington"
+			]
+		},
+		"https://pitchfork.com/story/naomi-scott-announces-fig-live-from-the-bowery-ballroom/": {
+			"date": "2026-12-02",
+			"source": "Pitchfork",
+			"artists": [
+				"Naomi Scott"
+			]
+		},
+		"https://pitchfork.com/story/slayyyter-announces-the-wordollart-man-in-the-world-tour/": {
+			"date": "2026-12-02",
+			"source": "Pitchfork",
+			"artists": [
+				"Slayyyter"
+			]
+		},
+		"https://stereogum.com/2524613/dave-harrington-shares-cameron-winter-approved-heavy-metal-dub-remix-album/music/": {
+			"date": "2026-12-02",
+			"source": "Stereogum",
+			"artists": [
+				"Dave Harrington"
+			]
+		},
+		"https://stereogum.com/2524703/slayyyter-announces-2027-arena-tour/news/": {
+			"date": "2026-12-02",
+			"source": "Stereogum",
+			"artists": [
+				"Slayyyter"
+			]
+		},
+		"https://stereogum.com/2524727/oren-ambarchi-johan-berthling-andreas-werliin-announce-new-album-ghosted-iv-hear-epta/music/": {
+			"date": "2026-12-02",
+			"source": "Stereogum",
+			"artists": [
+				"Oren Ambarchi",
+				"Johan Berthling",
+				"Andreas Werliin"
+			]
+		},
+		"https://stereogum.com/2524780/en-attendant-ana-announce-new-album-glitch-out-hear-the-writer-of-it-all-ii/music/": {
+			"date": "2026-12-02",
+			"source": "Stereogum",
+			"artists": [
+				"En Attendant Ana"
+			]
+		},
+		"https://stereogum.com/2524781/no-warning-announce-new-album-soul-wounds-hear-past-the-point-feat-greg-wilmott/music/": {
+			"date": "2026-12-02",
+			"source": "Stereogum",
+			"artists": [
+				"No Warning"
+			]
+		},
+		"https://stereogum.com/2524891/erasure-baby-on-the-radio-forever/music/": {
+			"date": "2026-12-02",
+			"source": "Stereogum",
+			"artists": [
+				"Erasure"
+			]
+		},
 		"https://www.nme.com/news/music/u2-have-unfinished-song-with-bob-dylan-1980s-in-the-vault-somewhere-3977489": {
 			"date": "2026-12-02",
 			"source": "NME",
@@ -13,6 +99,14 @@
 			"source": "Rolling Stone",
 			"artists": [
 				"2 Chainz"
+			]
+		},
+		"https://www.rollingstone.com/music/music-news/alicia-keys-swizz-beatz-joint-album-release-date-1235668371/": {
+			"date": "2026-12-02",
+			"source": "Rolling Stone",
+			"artists": [
+				"Alicia Keys",
+				"Swizz Beatz"
 			]
 		},
 		"https://consequence.net/2026/12/dua-lipa-patti-smith-bread-of-angels-book-club/": {
@@ -83,6 +177,13 @@
 			"source": "Consequence",
 			"artists": [
 				"Sufjan Stevens"
+			]
+		},
+		"https://pitchfork.com/story/ariana-grande-announces-eternal-sunshine-tour-album/": {
+			"date": "2026-11-30",
+			"source": "Pitchfork",
+			"artists": [
+				"Ariana Grande"
 			]
 		},
 		"https://pitchfork.com/story/watch-the-university-of-illinois-marching-band-cover-sufjan-stevens-chicago/": {
