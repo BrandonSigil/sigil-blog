@@ -330,6 +330,11 @@
 			"source": "itunes",
 			"tried": "2026-11-22"
 		},
+		"breakingbenjamin-endless": {
+			"status": "found",
+			"source": "itunes",
+			"tried": "2026-12-04"
+		},
 		"breakkaway-itallfeelsthesamefromafar": {
 			"status": "found",
 			"source": "deezer",
@@ -505,6 +510,11 @@
 			"source": "deezer",
 			"tried": "2026-11-22"
 		},
+		"damonalbarn-artificial": {
+			"status": "found",
+			"source": "itunes",
+			"tried": "2026-12-04"
+		},
 		"danforshaw-longwayhere": {
 			"status": "missing",
 			"tried": "2026-12-03"
@@ -595,6 +605,11 @@
 			"status": "found",
 			"source": "deezer",
 			"tried": "2026-11-22"
+		},
+		"distillers-prey": {
+			"status": "found",
+			"source": "itunes",
+			"tried": "2026-12-04"
 		},
 		"divideanddissolve-forwheniforgettobreathe": {
 			"status": "missing",
@@ -893,6 +908,11 @@
 			"source": "deezer",
 			"tried": "2026-11-22"
 		},
+		"haloeffect-sumofus": {
+			"status": "found",
+			"source": "itunes",
+			"tried": "2026-12-04"
+		},
 		"hamishhawk-intriguertenderness": {
 			"status": "found",
 			"source": "itunes",
@@ -935,6 +955,11 @@
 			"status": "found",
 			"source": "deezer",
 			"tried": "2026-11-22"
+		},
+		"heladonegroandsopercussion-papersky": {
+			"status": "found",
+			"source": "itunes",
+			"tried": "2026-12-04"
 		},
 		"helenadeland-eternityshrugs": {
 			"status": "found",
@@ -1207,6 +1232,11 @@
 		"kristinhersh-downersonblackstone": {
 			"status": "missing",
 			"tried": "2026-11-29"
+		},
+		"kruderanddorfmeister-inside": {
+			"status": "found",
+			"source": "itunes",
+			"tried": "2026-12-04"
 		},
 		"kulashaker-kreinkarnate": {
 			"status": "missing",
@@ -1548,7 +1578,7 @@
 		},
 		"offspring-justthepunkstuffliveatthestonepony": {
 			"status": "missing",
-			"tried": "2026-11-27"
+			"tried": "2026-12-04"
 		},
 		"ohsleeper-backtothewild": {
 			"status": "found",
@@ -1658,6 +1688,10 @@
 			"source": "itunes",
 			"tried": "2026-11-22"
 		},
+		"pointnorth-monument": {
+			"status": "missing",
+			"tried": "2026-12-04"
+		},
 		"pomme-laforteresse": {
 			"status": "found",
 			"source": "crate",
@@ -1699,6 +1733,11 @@
 			"status": "found",
 			"source": "itunes",
 			"tried": "2026-11-22"
+		},
+		"radiepeat-nohumantonguecantell": {
+			"status": "found",
+			"source": "deezer",
+			"tried": "2026-12-04"
 		},
 		"ralphiechoo-charmain": {
 			"status": "found",
@@ -2050,6 +2089,11 @@
 			"status": "found",
 			"source": "itunes",
 			"tried": "2026-11-22"
+		},
+		"teenagejoans-hauntmeheaven": {
+			"status": "found",
+			"source": "itunes",
+			"tried": "2026-12-04"
 		},
 		"tesseract-arconeobscura": {
 			"status": "missing",

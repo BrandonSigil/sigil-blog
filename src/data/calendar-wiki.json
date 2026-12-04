@@ -1056,6 +1056,16 @@
 			]
 		},
 		{
+			"artist": "Radie Peat",
+			"title": "No Human Tongue Can Tell",
+			"releaseDate": "2026-11-13",
+			"genre": "",
+			"label": "Rough Trade",
+			"outlets": [
+				"Pitchfork"
+			]
+		},
+		{
 			"artist": "Randy Travis",
 			"title": "Same Old Way",
 			"releaseDate": "2026-11-13",
@@ -1786,7 +1796,7 @@
 			"artist": "Don Toliver",
 			"title": "Nitrous",
 			"releaseDate": "2026-12-04",
-			"genre": "Hip-Hop",
+			"genre": "hip-hop",
 			"label": "Cactus Jack, Donnway & Co, Atlantic",
 			"outlets": [
 				"Variety"
@@ -2200,6 +2210,16 @@
 			"label": "Reprise",
 			"outlets": [
 				"The Music Universe"
+			]
+		},
+		{
+			"artist": "Damon Albarn",
+			"title": "Artificial",
+			"releaseDate": "2027-01-15",
+			"genre": "",
+			"label": "13, Milan Records",
+			"outlets": [
+				"NME"
 			]
 		},
 		{
@@ -3304,6 +3324,16 @@
 			]
 		},
 		{
+			"artist": "The Distillers",
+			"title": "Prey",
+			"releaseDate": "2027-02-12",
+			"genre": "",
+			"label": "",
+			"outlets": [
+				"Kerrang!"
+			]
+		},
+		{
 			"artist": "Tusks",
 			"title": "Do I See You There?",
 			"releaseDate": "2027-02-12",
@@ -3404,6 +3434,16 @@
 			]
 		},
 		{
+			"artist": "Helado Negro and Sō Percussion",
+			"title": "Paper Sky",
+			"releaseDate": "2027-02-19",
+			"genre": "",
+			"label": "Nonesuch",
+			"outlets": [
+				"Pitchfork"
+			]
+		},
+		{
 			"artist": "Mallory Knox",
 			"title": "Afterglow",
 			"releaseDate": "2027-02-19",
@@ -3461,6 +3501,16 @@
 			"label": "BMG",
 			"outlets": [
 				"The Note"
+			]
+		},
+		{
+			"artist": "The Halo Effect",
+			"title": "The Sum of Us",
+			"releaseDate": "2027-02-19",
+			"genre": "",
+			"label": "Nuclear Blast",
+			"outlets": [
+				"Blabbermouth.net"
 			]
 		},
 		{
@@ -3994,6 +4044,16 @@
 			]
 		},
 		{
+			"artist": "Breaking Benjamin",
+			"title": "Endless",
+			"releaseDate": "2027-03-19",
+			"genre": "",
+			"label": "BMG",
+			"outlets": [
+				"Consequence"
+			]
+		},
+		{
 			"artist": "Bullet for My Valentine",
 			"title": "Social Apocalypse",
 			"releaseDate": "2027-03-19",
@@ -4072,6 +4132,14 @@
 			"outlets": [
 				"XS Noize"
 			]
+		},
+		{
+			"artist": "Point North",
+			"title": "Monument",
+			"releaseDate": "2027-03-19",
+			"genre": "",
+			"label": "Hopeless",
+			"outlets": []
 		},
 		{
 			"artist": "Sum 41 and Deryck Whibley",
@@ -4164,6 +4232,16 @@
 			]
 		},
 		{
+			"artist": "Teenage Joans",
+			"title": "Haunt Me Heaven",
+			"releaseDate": "2027-04-02",
+			"genre": "",
+			"label": "",
+			"outlets": [
+				"Kerrang!"
+			]
+		},
+		{
 			"artist": "The Mission",
 			"title": "Songs for Kith and Kin",
 			"releaseDate": "2027-04-02",
@@ -4231,6 +4309,16 @@
 			"label": "Solid State",
 			"outlets": [
 				"Lambgoat"
+			]
+		},
+		{
+			"artist": "Kruder & Dorfmeister",
+			"title": "Inside",
+			"releaseDate": "2027-04-16",
+			"genre": "",
+			"label": "G-Stone Records",
+			"outlets": [
+				"Treblezine"
 			]
 		},
 		{

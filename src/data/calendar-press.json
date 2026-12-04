@@ -1,11 +1,148 @@
 {
 	"_note": "Written by scripts/fetch-releases.mjs. Headlines naming calendar artists, for buzz.",
 	"stories": {
+		"https://consequence.net/2026/12/breaking-benjamin-endless-single-through-the-white/": {
+			"date": "2026-12-04",
+			"source": "Consequence",
+			"artists": [
+				"Breaking Benjamin"
+			]
+		},
+		"https://consequence.net/2026/12/damon-albarn-artifical-soundtrack-new-songs-the-saddest-song-panphallic-stream/": {
+			"date": "2026-12-04",
+			"source": "Consequence",
+			"artists": [
+				"Damon Albarn"
+			]
+		},
+		"https://consequence.net/2026/12/slayyyter-new-album-worst-man-in-america/": {
+			"date": "2026-12-04",
+			"source": "Consequence",
+			"artists": [
+				"Slayyyter"
+			]
+		},
+		"https://pitchfork.com/story/damon-albarn-shares-two-songs-from-the-artificial-soundtrack/": {
+			"date": "2026-12-04",
+			"source": "Pitchfork",
+			"artists": [
+				"Damon Albarn"
+			]
+		},
+		"https://pitchfork.com/story/kruder-and-dorfmeister-return-with-first-ever-album-of-new-music/": {
+			"date": "2026-12-04",
+			"source": "Pitchfork",
+			"artists": [
+				"Kruder"
+			]
+		},
+		"https://pitchfork.com/story/the-distillers-unveil-first-album-in-24-years/": {
+			"date": "2026-12-04",
+			"source": "Pitchfork",
+			"artists": [
+				"The Distillers"
+			]
+		},
+		"https://stereogum.com/2525975/kruder-dorfmeister-announce-inside-first-newly-recorded-album-since-the-90s/music/": {
+			"date": "2026-12-04",
+			"source": "Stereogum",
+			"artists": [
+				"Kruder",
+				"Dorfmeister"
+			]
+		},
+		"https://stereogum.com/2526007/don-toliver-releases-new-album-nitrous-feat-tame-impala-fka-twigs-sza-kanye-west-more/music/": {
+			"date": "2026-12-04",
+			"source": "Stereogum",
+			"artists": [
+				"Don Toliver"
+			]
+		},
+		"https://stereogum.com/2526068/damon-albarn-announces-artificial-soundtrack-shares-new-songs/music/": {
+			"date": "2026-12-04",
+			"source": "Stereogum",
+			"artists": [
+				"Damon Albarn"
+			]
+		},
+		"https://stereogum.com/2526236/everything-but-the-girl-scala/music/": {
+			"date": "2026-12-04",
+			"source": "Stereogum",
+			"artists": [
+				"Everything But The Girl"
+			]
+		},
+		"https://www.nme.com/news/music/damon-albarn-shares-unorthodox-new-tracks-the-saddest-song-and-panphallic-from-soaringly-beautiful-artificial-soundtrack-3977776": {
+			"date": "2026-12-04",
+			"source": "NME",
+			"artists": [
+				"Damon Albarn"
+			]
+		},
+		"https://www.rollingstone.com/music/music-news/damon-albarn-artificial-soundtrack-hear-two-new-songs-1235670128/": {
+			"date": "2026-12-04",
+			"source": "Rolling Stone",
+			"artists": [
+				"Damon Albarn"
+			]
+		},
 		"https://consequence.net/2026/12/bruce-dickinson-current-tour-last-time-dianno-songs/": {
 			"date": "2026-12-03",
 			"source": "Consequence",
 			"artists": [
 				"Bruce Dickinson"
+			]
+		},
+		"https://consequence.net/2026/12/damon-albarn-driving-ban-speeding-95-mph/": {
+			"date": "2026-12-03",
+			"source": "Consequence",
+			"artists": [
+				"Damon Albarn"
+			]
+		},
+		"https://consequence.net/2026/12/helado-negro-so-percussion-new-album-tour/": {
+			"date": "2026-12-03",
+			"source": "Consequence",
+			"artists": [
+				"Helado Negro",
+				"Sō Percussion"
+			]
+		},
+		"https://consequence.net/2026/12/the-distillers-new-album-single-black-daffodils/": {
+			"date": "2026-12-03",
+			"source": "Consequence",
+			"artists": [
+				"The Distillers"
+			]
+		},
+		"https://pitchfork.com/story/helado-negro-and-s-percussion-unite-for-new-album-and-tour/": {
+			"date": "2026-12-03",
+			"source": "Pitchfork",
+			"artists": [
+				"Helado Negro",
+				"Sō Percussion"
+			]
+		},
+		"https://stereogum.com/2525343/helado-negro-so-percussion-announce-new-album-paper-sky-hear-mind-moves-on/music/": {
+			"date": "2026-12-03",
+			"source": "Stereogum",
+			"artists": [
+				"Helado Negro",
+				"Sō Percussion"
+			]
+		},
+		"https://stereogum.com/2525360/flower-face-lifes-so-boring/music/": {
+			"date": "2026-12-03",
+			"source": "Stereogum",
+			"artists": [
+				"Flower Face"
+			]
+		},
+		"https://stereogum.com/2525542/the-distillers-announce-first-new-album-in-24-years/music/": {
+			"date": "2026-12-03",
+			"source": "Stereogum",
+			"artists": [
+				"The Distillers"
 			]
 		},
 		"https://consequence.net/2026/12/cloud-nothings-thats-life-2027-north-american-tour/": {
