@@ -136,9 +136,14 @@
 			"source": "crate",
 			"tried": "2026-11-22"
 		},
+		"armandhammer-snakesandladders": {
+			"status": "found",
+			"source": "deezer",
+			"tried": "2026-12-05"
+		},
 		"arxx-sossexyorsad": {
 			"status": "missing",
-			"tried": "2026-11-28"
+			"tried": "2026-12-05"
 		},
 		"asia-indigo": {
 			"status": "found",
@@ -324,6 +329,10 @@
 			"status": "found",
 			"source": "deezer",
 			"tried": "2026-11-22"
+		},
+		"brandicarlileandimwithher-coatofmanycolors": {
+			"status": "missing",
+			"tried": "2026-12-05"
 		},
 		"brandyclark-bird": {
 			"status": "found",
@@ -541,6 +550,11 @@
 		"davidsylvian-distancebetweenthekillerandthekilling": {
 			"status": "missing",
 			"tried": "2026-11-29"
+		},
+		"deaddaisies-liftmeup": {
+			"status": "found",
+			"source": "deezer",
+			"tried": "2026-12-05"
 		},
 		"deadsouth-silenceplease": {
 			"status": "found",
@@ -1408,6 +1422,10 @@
 			"source": "crate",
 			"tried": "2026-11-22"
 		},
+		"maxoandfeardorian-10years": {
+			"status": "missing",
+			"tried": "2026-12-05"
+		},
 		"meisemones-howl": {
 			"status": "found",
 			"source": "crate",
@@ -1564,7 +1582,7 @@
 		},
 		"oceansatealaska-purge": {
 			"status": "missing",
-			"tried": "2026-11-28"
+			"tried": "2026-12-05"
 		},
 		"odette-blink": {
 			"status": "found",
@@ -1712,7 +1730,7 @@
 		},
 		"project86-omniptiii": {
 			"status": "missing",
-			"tried": "2026-11-28"
+			"tried": "2026-12-05"
 		},
 		"prong-prong": {
 			"status": "found",
@@ -1994,7 +2012,7 @@
 		},
 		"southarcade-welcome2therealworld": {
 			"status": "missing",
-			"tried": "2026-11-28"
+			"tried": "2026-12-05"
 		},
 		"spanishlovesongs-futurenausea": {
 			"status": "found",
@@ -2013,6 +2031,10 @@
 			"status": "found",
 			"source": "deezer",
 			"tried": "2026-11-22"
+		},
+		"starset-revelations": {
+			"status": "missing",
+			"tried": "2026-12-05"
 		},
 		"stephenwilsonjr-impressinofahumanchildrenofthecrnerman": {
 			"status": "found",
@@ -2080,6 +2102,10 @@
 			"status": "found",
 			"source": "crate",
 			"tried": "2026-11-22"
+		},
+		"tangerinedream-level": {
+			"status": "missing",
+			"tried": "2026-12-05"
 		},
 		"tashsultana-sonicalchemy": {
 			"status": "missing",
@@ -2152,6 +2178,11 @@
 			"source": "itunes",
 			"tried": "2026-11-22"
 		},
+		"tonymacalpine-edgeofinsanitythesecondcoming": {
+			"status": "found",
+			"source": "itunes",
+			"tried": "2026-12-05"
+		},
 		"toroymoi-unusua": {
 			"status": "found",
 			"source": "crate",
@@ -2198,11 +2229,11 @@
 		},
 		"twentyonepilots-supercyclelive": {
 			"status": "missing",
-			"tried": "2026-11-28"
+			"tried": "2026-12-05"
 		},
 		"twilightsad-inhospitablehospital": {
 			"status": "missing",
-			"tried": "2026-11-28"
+			"tried": "2026-12-05"
 		},
 		"twistedteens-holycrosstigers": {
 			"status": "found",

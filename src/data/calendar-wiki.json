@@ -698,6 +698,16 @@
 			]
 		},
 		{
+			"artist": "Armand Hammer",
+			"title": "Snakes & Ladders",
+			"releaseDate": "2026-11-11",
+			"genre": "",
+			"label": "Backwoodz Studioz",
+			"outlets": [
+				"Paste Magazine"
+			]
+		},
+		{
 			"artist": "Bruiser Wolf and Conductor Williams",
 			"title": "The Dealer Wins",
 			"releaseDate": "2026-11-11",
@@ -1793,6 +1803,16 @@
 			]
 		},
 		{
+			"artist": "Brandi Carlile and I'm with Her",
+			"title": "Coat of Many Colors",
+			"releaseDate": "2026-12-04",
+			"genre": "",
+			"label": "",
+			"outlets": [
+				"Billboard"
+			]
+		},
+		{
 			"artist": "Don Toliver",
 			"title": "Nitrous",
 			"releaseDate": "2026-12-04",
@@ -1906,21 +1926,27 @@
 			"artist": "Slayyyter",
 			"title": "Worst Man in America",
 			"releaseDate": "2026-12-04",
-			"genre": "",
+			"genre": "Pop",
 			"label": "Columbia",
-			"outlets": [
-				"Variety"
-			]
+			"outlets": []
 		},
 		{
 			"artist": "Soak",
 			"title": "Decembers",
 			"releaseDate": "2026-12-04",
 			"genre": "",
-			"label": "",
+			"label": "Rough Trade",
 			"outlets": [
 				"Clash"
 			]
+		},
+		{
+			"artist": "Starset",
+			"title": "Revelations",
+			"releaseDate": "2026-12-04",
+			"genre": "",
+			"label": "Fearless",
+			"outlets": []
 		},
 		{
 			"artist": "The Twilight Sad",
@@ -2217,7 +2243,7 @@
 			"title": "Artificial",
 			"releaseDate": "2027-01-15",
 			"genre": "",
-			"label": "13, Milan Records",
+			"label": "",
 			"outlets": [
 				"NME"
 			]
@@ -2643,6 +2669,16 @@
 			]
 		},
 		{
+			"artist": "Tony MacAlpine",
+			"title": "Edge of Insanity: The Second Coming",
+			"releaseDate": "2027-01-22",
+			"genre": "",
+			"label": "",
+			"outlets": [
+				"Blabbermouth.net"
+			]
+		},
+		{
 			"artist": "Craig Wedren and Anna Waronker",
 			"title": "Blood Hive 4",
 			"releaseDate": "2027-01-23",
@@ -2650,6 +2686,16 @@
 			"label": "Lakeshore",
 			"outlets": [
 				"Film Music Reporter"
+			]
+		},
+		{
+			"artist": "Maxo and FearDorian",
+			"title": "10 Years",
+			"releaseDate": "2027-01-28",
+			"genre": "",
+			"label": "",
+			"outlets": [
+				"Stereogum"
 			]
 		},
 		{
@@ -2920,6 +2966,16 @@
 			"label": "BMG",
 			"outlets": [
 				"Classic Pop"
+			]
+		},
+		{
+			"artist": "Tangerine Dream",
+			"title": "Level",
+			"releaseDate": "2027-01-29",
+			"genre": "",
+			"label": "",
+			"outlets": [
+				"Louder"
 			]
 		},
 		{
@@ -3674,6 +3730,16 @@
 			]
 		},
 		{
+			"artist": "The Dead Daisies",
+			"title": "Lift Me Up",
+			"releaseDate": "2027-02-26",
+			"genre": "",
+			"label": "",
+			"outlets": [
+				"The Music Universe"
+			]
+		},
+		{
 			"artist": "The Delines",
 			"title": "The Killing of a Motel Maid",
 			"releaseDate": "2027-02-26",
@@ -4139,7 +4205,9 @@
 			"releaseDate": "2027-03-19",
 			"genre": "",
 			"label": "Hopeless",
-			"outlets": []
+			"outlets": [
+				"Kerrang!"
+			]
 		},
 		{
 			"artist": "Sum 41 and Deryck Whibley",

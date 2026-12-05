@@ -1,6 +1,20 @@
 {
 	"_note": "Written by scripts/fetch-releases.mjs. Headlines naming calendar artists, for buzz.",
 	"stories": {
+		"https://stereogum.com/2526453/r-e-m-s-michael-stipe-peter-buck-play-swan-swan-h-for-the-first-time-in-21-years/news/": {
+			"date": "2026-12-05",
+			"source": "Stereogum",
+			"artists": [
+				"R.E.M."
+			]
+		},
+		"https://consequence.net/2026/12/brandi-carlile-im-with-her-coat-of-many-colors-live-ep/": {
+			"date": "2026-12-04",
+			"source": "Consequence",
+			"artists": [
+				"Brandi Carlile"
+			]
+		},
 		"https://consequence.net/2026/12/breaking-benjamin-endless-single-through-the-white/": {
 			"date": "2026-12-04",
 			"source": "Consequence",
@@ -13,6 +27,13 @@
 			"source": "Consequence",
 			"artists": [
 				"Damon Albarn"
+			]
+		},
+		"https://consequence.net/2026/12/forrest-frank-the-jesus-generation-world-tour-2027/": {
+			"date": "2026-12-04",
+			"source": "Consequence",
+			"artists": [
+				"Forrest Frank"
 			]
 		},
 		"https://consequence.net/2026/12/slayyyter-new-album-worst-man-in-america/": {
@@ -63,6 +84,14 @@
 			"source": "Stereogum",
 			"artists": [
 				"Damon Albarn"
+			]
+		},
+		"https://stereogum.com/2526160/maxo-feardorian-announce-new-mixtape-10-years-hear-big-tootie/music/": {
+			"date": "2026-12-04",
+			"source": "Stereogum",
+			"artists": [
+				"Maxo",
+				"FearDorian"
 			]
 		},
 		"https://stereogum.com/2526236/everything-but-the-girl-scala/music/": {
