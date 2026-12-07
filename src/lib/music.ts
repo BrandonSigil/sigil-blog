@@ -108,8 +108,9 @@ export function estimateReadTime(body?: string): number {
 	return Math.max(1, Math.round(words / 220));
 }
 
+// Drafts (`draft: true`) show in `yarn dev` so they can be previewed in lists, and never in the built site.
 export async function getPublishedPosts(): Promise<CollectionEntry<'blog'>[]> {
-	const posts = await getCollection('blog', ({ data }) => !data.draft);
+	const posts = await getCollection('blog', ({ data }) => (import.meta.env.PROD ? !data.draft : true));
 	return posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 }
 
