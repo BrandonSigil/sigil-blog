@@ -698,6 +698,16 @@
 			]
 		},
 		{
+			"artist": "Armand Hammer",
+			"title": "Snakes & Ladders",
+			"releaseDate": "2026-11-11",
+			"genre": "",
+			"label": "Backwoodz Studioz",
+			"outlets": [
+				"Paste Magazine"
+			]
+		},
+		{
 			"artist": "Bruiser Wolf and Conductor Williams",
 			"title": "The Dealer Wins",
 			"releaseDate": "2026-11-11",
@@ -1053,6 +1063,16 @@
 			"label": "Motown",
 			"outlets": [
 				"Billboard"
+			]
+		},
+		{
+			"artist": "Radie Peat",
+			"title": "No Human Tongue Can Tell",
+			"releaseDate": "2026-11-13",
+			"genre": "",
+			"label": "Rough Trade",
+			"outlets": [
+				"Pitchfork"
 			]
 		},
 		{
@@ -1783,10 +1803,20 @@
 			]
 		},
 		{
+			"artist": "Brandi Carlile and I'm with Her",
+			"title": "Coat of Many Colors",
+			"releaseDate": "2026-12-04",
+			"genre": "",
+			"label": "",
+			"outlets": [
+				"Billboard"
+			]
+		},
+		{
 			"artist": "Don Toliver",
 			"title": "Nitrous",
 			"releaseDate": "2026-12-04",
-			"genre": "Hip-Hop",
+			"genre": "hip-hop",
 			"label": "Cactus Jack, Donnway & Co, Atlantic",
 			"outlets": [
 				"Variety"
@@ -1896,20 +1926,28 @@
 			"artist": "Slayyyter",
 			"title": "Worst Man in America",
 			"releaseDate": "2026-12-04",
-			"genre": "",
+			"genre": "Pop",
 			"label": "Columbia",
-			"outlets": [
-				"Variety"
-			]
+			"outlets": []
 		},
 		{
 			"artist": "Soak",
 			"title": "Decembers",
 			"releaseDate": "2026-12-04",
 			"genre": "",
-			"label": "",
+			"label": "Rough Trade",
 			"outlets": [
 				"Clash"
+			]
+		},
+		{
+			"artist": "Starset",
+			"title": "Revelations",
+			"releaseDate": "2026-12-04",
+			"genre": "",
+			"label": "Fearless",
+			"outlets": [
+				"[[Revolver (magazine)"
 			]
 		},
 		{
@@ -2200,6 +2238,16 @@
 			"label": "Reprise",
 			"outlets": [
 				"The Music Universe"
+			]
+		},
+		{
+			"artist": "Damon Albarn",
+			"title": "Artificial",
+			"releaseDate": "2027-01-15",
+			"genre": "",
+			"label": "",
+			"outlets": [
+				"NME"
 			]
 		},
 		{
@@ -2623,6 +2671,16 @@
 			]
 		},
 		{
+			"artist": "Tony MacAlpine",
+			"title": "Edge of Insanity: The Second Coming",
+			"releaseDate": "2027-01-22",
+			"genre": "",
+			"label": "",
+			"outlets": [
+				"Blabbermouth.net"
+			]
+		},
+		{
 			"artist": "Craig Wedren and Anna Waronker",
 			"title": "Blood Hive 4",
 			"releaseDate": "2027-01-23",
@@ -2630,6 +2688,16 @@
 			"label": "Lakeshore",
 			"outlets": [
 				"Film Music Reporter"
+			]
+		},
+		{
+			"artist": "Maxo and FearDorian",
+			"title": "10 Years",
+			"releaseDate": "2027-01-28",
+			"genre": "",
+			"label": "",
+			"outlets": [
+				"Stereogum"
 			]
 		},
 		{
@@ -2900,6 +2968,16 @@
 			"label": "BMG",
 			"outlets": [
 				"Classic Pop"
+			]
+		},
+		{
+			"artist": "Tangerine Dream",
+			"title": "Level",
+			"releaseDate": "2027-01-29",
+			"genre": "",
+			"label": "",
+			"outlets": [
+				"Louder"
 			]
 		},
 		{
@@ -3304,6 +3382,16 @@
 			]
 		},
 		{
+			"artist": "The Distillers",
+			"title": "Prey",
+			"releaseDate": "2027-02-12",
+			"genre": "",
+			"label": "",
+			"outlets": [
+				"Kerrang!"
+			]
+		},
+		{
 			"artist": "Tusks",
 			"title": "Do I See You There?",
 			"releaseDate": "2027-02-12",
@@ -3404,6 +3492,16 @@
 			]
 		},
 		{
+			"artist": "Helado Negro and Sō Percussion",
+			"title": "Paper Sky",
+			"releaseDate": "2027-02-19",
+			"genre": "",
+			"label": "Nonesuch",
+			"outlets": [
+				"Pitchfork"
+			]
+		},
+		{
 			"artist": "Mallory Knox",
 			"title": "Afterglow",
 			"releaseDate": "2027-02-19",
@@ -3461,6 +3559,16 @@
 			"label": "BMG",
 			"outlets": [
 				"The Note"
+			]
+		},
+		{
+			"artist": "The Halo Effect",
+			"title": "The Sum of Us",
+			"releaseDate": "2027-02-19",
+			"genre": "",
+			"label": "Nuclear Blast",
+			"outlets": [
+				"Blabbermouth.net"
 			]
 		},
 		{
@@ -3621,6 +3729,16 @@
 			"label": "Inside Out",
 			"outlets": [
 				"Louder"
+			]
+		},
+		{
+			"artist": "The Dead Daisies",
+			"title": "Lift Me Up",
+			"releaseDate": "2027-02-26",
+			"genre": "",
+			"label": "",
+			"outlets": [
+				"The Music Universe"
 			]
 		},
 		{
@@ -3994,6 +4112,16 @@
 			]
 		},
 		{
+			"artist": "Breaking Benjamin",
+			"title": "Endless",
+			"releaseDate": "2027-03-19",
+			"genre": "",
+			"label": "BMG",
+			"outlets": [
+				"Consequence"
+			]
+		},
+		{
 			"artist": "Bullet for My Valentine",
 			"title": "Social Apocalypse",
 			"releaseDate": "2027-03-19",
@@ -4071,6 +4199,16 @@
 			"label": "London",
 			"outlets": [
 				"XS Noize"
+			]
+		},
+		{
+			"artist": "Point North",
+			"title": "Monument",
+			"releaseDate": "2027-03-19",
+			"genre": "",
+			"label": "Hopeless",
+			"outlets": [
+				"Kerrang!"
 			]
 		},
 		{
@@ -4164,6 +4302,16 @@
 			]
 		},
 		{
+			"artist": "Teenage Joans",
+			"title": "Haunt Me Heaven",
+			"releaseDate": "2027-04-02",
+			"genre": "",
+			"label": "",
+			"outlets": [
+				"Kerrang!"
+			]
+		},
+		{
 			"artist": "The Mission",
 			"title": "Songs for Kith and Kin",
 			"releaseDate": "2027-04-02",
@@ -4231,6 +4379,16 @@
 			"label": "Solid State",
 			"outlets": [
 				"Lambgoat"
+			]
+		},
+		{
+			"artist": "Kruder & Dorfmeister",
+			"title": "Inside",
+			"releaseDate": "2027-04-16",
+			"genre": "",
+			"label": "G-Stone Records",
+			"outlets": [
+				"Treblezine"
 			]
 		},
 		{
