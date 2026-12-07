@@ -1,6 +1,345 @@
 {
 	"_note": "Written by scripts/fetch-releases.mjs. Headlines naming calendar artists, for buzz.",
 	"stories": {
+		"https://consequence.net/2026/12/bruce-dickinson-current-tour-last-time-dianno-songs/": {
+			"date": "2026-12-03",
+			"source": "Consequence",
+			"artists": [
+				"Bruce Dickinson"
+			]
+		},
+		"https://consequence.net/2026/12/cloud-nothings-thats-life-2027-north-american-tour/": {
+			"date": "2026-12-02",
+			"source": "Consequence",
+			"artists": [
+				"Cloud Nothings"
+			]
+		},
+		"https://consequence.net/2026/12/slayyyter-2027-worst-man-in-the-world-arena-tour/": {
+			"date": "2026-12-02",
+			"source": "Consequence",
+			"artists": [
+				"Slayyyter"
+			]
+		},
+		"https://pitchfork.com/story/cameron-winters-heavy-metal-gets-dub-remix-from-darksides-dave-harrington/": {
+			"date": "2026-12-02",
+			"source": "Pitchfork",
+			"artists": [
+				"Dave Harrington"
+			]
+		},
+		"https://pitchfork.com/story/naomi-scott-announces-fig-live-from-the-bowery-ballroom/": {
+			"date": "2026-12-02",
+			"source": "Pitchfork",
+			"artists": [
+				"Naomi Scott"
+			]
+		},
+		"https://pitchfork.com/story/slayyyter-announces-the-wordollart-man-in-the-world-tour/": {
+			"date": "2026-12-02",
+			"source": "Pitchfork",
+			"artists": [
+				"Slayyyter"
+			]
+		},
+		"https://stereogum.com/2524613/dave-harrington-shares-cameron-winter-approved-heavy-metal-dub-remix-album/music/": {
+			"date": "2026-12-02",
+			"source": "Stereogum",
+			"artists": [
+				"Dave Harrington"
+			]
+		},
+		"https://stereogum.com/2524703/slayyyter-announces-2027-arena-tour/news/": {
+			"date": "2026-12-02",
+			"source": "Stereogum",
+			"artists": [
+				"Slayyyter"
+			]
+		},
+		"https://stereogum.com/2524727/oren-ambarchi-johan-berthling-andreas-werliin-announce-new-album-ghosted-iv-hear-epta/music/": {
+			"date": "2026-12-02",
+			"source": "Stereogum",
+			"artists": [
+				"Oren Ambarchi",
+				"Johan Berthling",
+				"Andreas Werliin"
+			]
+		},
+		"https://stereogum.com/2524780/en-attendant-ana-announce-new-album-glitch-out-hear-the-writer-of-it-all-ii/music/": {
+			"date": "2026-12-02",
+			"source": "Stereogum",
+			"artists": [
+				"En Attendant Ana"
+			]
+		},
+		"https://stereogum.com/2524781/no-warning-announce-new-album-soul-wounds-hear-past-the-point-feat-greg-wilmott/music/": {
+			"date": "2026-12-02",
+			"source": "Stereogum",
+			"artists": [
+				"No Warning"
+			]
+		},
+		"https://stereogum.com/2524891/erasure-baby-on-the-radio-forever/music/": {
+			"date": "2026-12-02",
+			"source": "Stereogum",
+			"artists": [
+				"Erasure"
+			]
+		},
+		"https://www.nme.com/news/music/u2-have-unfinished-song-with-bob-dylan-1980s-in-the-vault-somewhere-3977489": {
+			"date": "2026-12-02",
+			"source": "NME",
+			"artists": [
+				"Bob Dylan"
+			]
+		},
+		"https://www.rollingstone.com/music/music-news/2-chainz-mary-j-blige-special-performance-fallon-1235667879/": {
+			"date": "2026-12-02",
+			"source": "Rolling Stone",
+			"artists": [
+				"2 Chainz"
+			]
+		},
+		"https://www.rollingstone.com/music/music-news/alicia-keys-swizz-beatz-joint-album-release-date-1235668371/": {
+			"date": "2026-12-02",
+			"source": "Rolling Stone",
+			"artists": [
+				"Alicia Keys",
+				"Swizz Beatz"
+			]
+		},
+		"https://consequence.net/2026/12/dua-lipa-patti-smith-bread-of-angels-book-club/": {
+			"date": "2026-12-01",
+			"source": "Consequence",
+			"artists": [
+				"Patti Smith"
+			]
+		},
+		"https://consequence.net/2026/12/king-gizzard-the-lizard-wizard-new-song-angel/": {
+			"date": "2026-12-01",
+			"source": "Consequence",
+			"artists": [
+				"King Gizzard"
+			]
+		},
+		"https://consequence.net/2026/12/railbird-2027-lineup-dave-matthews-band-billy-strings-kacey-musgraves/": {
+			"date": "2026-12-01",
+			"source": "Consequence",
+			"artists": [
+				"Kacey Musgraves"
+			]
+		},
+		"https://pitchfork.com/story/hurray-for-the-riff-raff-preps-new-album-utopian-impulse/": {
+			"date": "2026-12-01",
+			"source": "Pitchfork",
+			"artists": [
+				"Hurray for the Riff Raff"
+			]
+		},
+		"https://stereogum.com/2523424/album-of-the-week-king-gizzard-the-lizard-wizard-entropy/reviews/album-of-the-week/": {
+			"date": "2026-12-01",
+			"source": "Stereogum",
+			"artists": [
+				"King Gizzard"
+			]
+		},
+		"https://stereogum.com/2524117/cloud-nothings-thats-life/music/": {
+			"date": "2026-12-01",
+			"source": "Stereogum",
+			"artists": [
+				"Cloud Nothings"
+			]
+		},
+		"https://stereogum.com/2524161/soul-glo-the-hardest-r/music/": {
+			"date": "2026-12-01",
+			"source": "Stereogum",
+			"artists": [
+				"Soul Glo"
+			]
+		},
+		"https://stereogum.com/2524211/one-step-closer-about-a-boy-feat-pat-flynn/music/": {
+			"date": "2026-12-01",
+			"source": "Stereogum",
+			"artists": [
+				"One Step Closer"
+			]
+		},
+		"https://consequence.net/2026/11/founding-guitarist-chris-garza-exits-suicide-silence/": {
+			"date": "2026-11-30",
+			"source": "Consequence",
+			"artists": [
+				"Suicide Silence"
+			]
+		},
+		"https://consequence.net/2026/11/sufjan-stevens-chicago-marching-band-watch/": {
+			"date": "2026-11-30",
+			"source": "Consequence",
+			"artists": [
+				"Sufjan Stevens"
+			]
+		},
+		"https://pitchfork.com/story/ariana-grande-announces-eternal-sunshine-tour-album/": {
+			"date": "2026-11-30",
+			"source": "Pitchfork",
+			"artists": [
+				"Ariana Grande"
+			]
+		},
+		"https://pitchfork.com/story/watch-the-university-of-illinois-marching-band-cover-sufjan-stevens-chicago/": {
+			"date": "2026-11-29",
+			"source": "Pitchfork",
+			"artists": [
+				"Sufjan Stevens"
+			]
+		},
+		"https://consequence.net/2026/11/ginuwine-ai-video-game/": {
+			"date": "2026-11-28",
+			"source": "Consequence",
+			"artists": [
+				"a Mission"
+			]
+		},
+		"https://www.nme.com/news/music/small-group-organised-criminals-don-toliver-evacuation-manchesters-co-op-live-3977184": {
+			"date": "2026-11-28",
+			"source": "NME",
+			"artists": [
+				"Don Toliver"
+			]
+		},
+		"https://pitchfork.com/story/pz-recruits-don-toliver-for-new-song-subliminals/": {
+			"date": "2026-11-27",
+			"source": "Pitchfork",
+			"artists": [
+				"Don Toliver"
+			]
+		},
+		"https://www.nme.com/news/music/watch-cage-the-elephants-stripped-back-cover-of-fontaines-d-c-and-rosalias-where-is-gone-3977128": {
+			"date": "2026-11-27",
+			"source": "NME",
+			"artists": [
+				"Fontaines D.C."
+			]
+		},
+		"https://www.nme.com/news/music/royal-blood-announce-2027-uk-outdoor-shows-rock-n-roll-circus-headline-slot-tickets-3977004": {
+			"date": "2026-11-26",
+			"source": "NME",
+			"artists": [
+				"Royal Blood"
+			]
+		},
+		"https://www.nme.com/news/music/substance-at-don-toliver-coop-live-show-could-be-linked-to-jewellery-thefts-police-say-3977049": {
+			"date": "2026-11-26",
+			"source": "NME",
+			"artists": [
+				"Don Toliver"
+			]
+		},
+		"https://consequence.net/2026/11/patti-smith-npr-tiny-desk-concert-debut/": {
+			"date": "2026-11-25",
+			"source": "Consequence",
+			"artists": [
+				"Patti Smith"
+			]
+		},
+		"https://pitchfork.com/story/erykah-badu-does-breezy-salutes-elton-john-on-fallon/": {
+			"date": "2026-11-25",
+			"source": "Pitchfork",
+			"artists": [
+				"Elton John"
+			]
+		},
+		"https://stereogum.com/2521527/helena-deland-whole-life/music/": {
+			"date": "2026-11-25",
+			"source": "Stereogum",
+			"artists": [
+				"Helena Deland"
+			]
+		},
+		"https://stereogum.com/2521553/manchester-police-say-don-toliver-concert-gas-incident-may-be-linked-to-jewelry-thefts/news/": {
+			"date": "2026-11-25",
+			"source": "Stereogum",
+			"artists": [
+				"Don Toliver"
+			]
+		},
+		"https://stereogum.com/2521558/anna-meredith-mink/music/": {
+			"date": "2026-11-25",
+			"source": "Stereogum",
+			"artists": [
+				"Anna Meredith"
+			]
+		},
+		"https://www.rollingstone.com/music/music-news/don-toliver-concert-evacuation-substance-investigation-1235664243/": {
+			"date": "2026-11-25",
+			"source": "Rolling Stone",
+			"artists": [
+				"Don Toliver"
+			]
+		},
+		"https://consequence.net/2026/11/lambrini-girls-dont-talk-to-me-until-ive-had-my-abortion/": {
+			"date": "2026-11-24",
+			"source": "Consequence",
+			"artists": [
+				"Lambrini Girls"
+			]
+		},
+		"https://stereogum.com/2520364/offset-on-gmfu-the-final-migos-album-and-the-cost-of-clout/columns/say-whats-real-the-month-in-rap/": {
+			"date": "2026-11-24",
+			"source": "Stereogum",
+			"artists": [
+				"Offset"
+			]
+		},
+		"https://stereogum.com/2521187/peter-gabriel-yes-it-will-go/music/": {
+			"date": "2026-11-24",
+			"source": "Stereogum",
+			"artists": [
+				"Peter Gabriel"
+			]
+		},
+		"https://stereogum.com/2521191/mia-joy-circle-feat-midwife/music/": {
+			"date": "2026-11-24",
+			"source": "Stereogum",
+			"artists": [
+				"Mia Joy"
+			]
+		},
+		"https://stereogum.com/2521215/lambrini-girls-dont-talk-to-me-until-ive-had-my-abortion/music/": {
+			"date": "2026-11-24",
+			"source": "Stereogum",
+			"artists": [
+				"Lambrini Girls"
+			]
+		},
+		"https://www.nme.com/news/music/don-toliver-postpones-london-fans-screaming-pain-mystery-substance-manchester-3976832": {
+			"date": "2026-11-24",
+			"source": "NME",
+			"artists": [
+				"Don Toliver"
+			]
+		},
+		"https://www.nme.com/news/music/lambrini-girls-provocative-fundraiser-single-dont-talk-to-me-until-ive-had-my-abortion-3976844": {
+			"date": "2026-11-24",
+			"source": "NME",
+			"artists": [
+				"Lambrini Girls"
+			]
+		},
+		"https://www.nme.com/news/music/liam-gallagher-responds-fontaines-dc-i-love-you-manchester-dedication-3976852": {
+			"date": "2026-11-24",
+			"source": "NME",
+			"artists": [
+				"Fontaines D.C."
+			]
+		},
+		"https://www.nme.com/news/music/the-big-moon-interview-forever-illness-motherhood-brixton-academy-future-3976873": {
+			"date": "2026-11-24",
+			"source": "NME",
+			"artists": [
+				"The Big Moon"
+			]
+		},
 		"https://consequence.net/2026/11/don-toliver-concert-manchester-evacuated-unknown-substance/": {
 			"date": "2026-11-23",
 			"source": "Consequence",
@@ -42,6 +381,14 @@
 			"artists": [
 				"Craig Wedren",
 				"Anna Waronker"
+			]
+		},
+		"https://stereogum.com/2520300/soundwalk-collective-with-patti-smith-cry-of-the-lost/music/": {
+			"date": "2026-11-23",
+			"source": "Stereogum",
+			"artists": [
+				"Soundwalk Collective",
+				"Patti Smith"
 			]
 		},
 		"https://stereogum.com/2520410/slayyyter-charli-xcx-added-as-final-snl-musical-guests-of-2026/news/": {

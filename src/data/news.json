@@ -2,6 +2,196 @@
   "_note": "Written by scripts/fetch-news.mjs. Add a one-line \"take\" to any story by hand; it is kept on later runs. Set \"hidden\": true to hide a story that matched the wrong artist (deleting it would let it come back while it is still in its feed); add the artist to \"ignore\" in news-sources.json if it keeps happening.",
   "items": [
     {
+      "url": "https://www.rollingstone.com/music/music-news/waxahatchee-kevin-morby-south-on-35-1235668377/",
+      "title": "Waxahatchee and Kevin Morby Ride Into 2027 Serenely on ‘South on 35’",
+      "source": "Rolling Stone",
+      "date": "2026-12-03T15:05:26.000Z",
+      "artists": [
+        "Waxahatchee"
+      ],
+      "take": ""
+    },
+    {
+      "url": "https://stereogum.com/2525293/waxahatchee-kevin-morby-south-on-35/music/",
+      "title": "Waxahatchee & Kevin Morby – “South On 35”",
+      "source": "Stereogum",
+      "date": "2026-12-03T14:51:20.000Z",
+      "artists": [
+        "Waxahatchee"
+      ],
+      "take": ""
+    },
+    {
+      "url": "https://www.nme.com/news/music/taylor-swift-hits-back-ai-music-fake-photos-wedding-its-all-weird-3977667",
+      "title": "Taylor Swift hits back at AI music and “fake” photos of her wedding: “It’s all weird”",
+      "source": "NME",
+      "date": "2026-12-03T14:42:58.000Z",
+      "artists": [
+        "Taylor Swift"
+      ],
+      "take": ""
+    },
+    {
+      "url": "https://pitchfork.com/story/waxahatchee-and-kevin-morby-head-south-on-95-on-new-song/",
+      "title": "Waxahatchee and Kevin Morby Head “South on 35” on New Song",
+      "source": "Pitchfork",
+      "date": "2026-12-03T14:05:53.000Z",
+      "artists": [
+        "Waxahatchee"
+      ],
+      "take": ""
+    },
+    {
+      "url": "https://consequence.net/2026/12/waxahatchee-kevin-morby-south-on-35/",
+      "title": "Waxahatchee and Kevin Morby Share New Song “South on 35”: Stream",
+      "source": "Consequence",
+      "date": "2026-12-03T14:00:02.000Z",
+      "artists": [
+        "Waxahatchee"
+      ],
+      "take": ""
+    },
+    {
+      "url": "https://consequence.net/2026/12/geese-south-american-debut-buenos-aires/",
+      "title": "Geese Set South American Debut with Lollapalooza Sideshow in Buenos Aires",
+      "source": "Consequence",
+      "date": "2026-12-03T11:40:58.000Z",
+      "artists": [
+        "Geese"
+      ],
+      "take": ""
+    },
+    {
+      "url": "https://www.nme.com/news/music/taylor-swift-welcomes-smaller-venues-theres-magic-to-them-3977636",
+      "title": "Taylor Swift “welcomes any chance” to play smaller venues in future: “There’s magic to them – the connection is different”",
+      "source": "NME",
+      "date": "2026-12-03T11:37:16.000Z",
+      "artists": [
+        "Taylor Swift"
+      ],
+      "take": ""
+    },
+    {
+      "url": "https://www.rollingstone.com/music/music-news/taylor-swift-sherry-lansing-women-leadership-award-speech-1235667913/",
+      "title": "What Taylor Swift Thinks It Takes to Be a Leader",
+      "source": "Rolling Stone",
+      "date": "2026-12-02T22:54:33.000Z",
+      "artists": [
+        "Taylor Swift"
+      ],
+      "take": ""
+    },
+    {
+      "url": "https://consequence.net/2026/12/taylor-swift-ai-music-comments/",
+      "title": "Taylor Swift on Protecting Music from AI: “We Still Need Guardrails and Gatekeeping”",
+      "source": "Consequence",
+      "date": "2026-12-02T16:14:45.000Z",
+      "artists": [
+        "Taylor Swift"
+      ],
+      "take": ""
+    },
+    {
+      "url": "https://consequence.net/2026/12/taylor-swift-explains-why-shes-yet-to-release-her-wedding-photos/",
+      "title": "Taylor Swift Explains Why She’s Yet to Release Her Wedding Photos",
+      "source": "Consequence",
+      "date": "2026-12-02T15:00:41.000Z",
+      "artists": [
+        "Taylor Swift"
+      ],
+      "take": ""
+    },
+    {
+      "url": "https://consequence.net/2026/12/dua-lipa-patti-smith-bread-of-angels-book-club/",
+      "title": "Dua Lipa Picks Patti Smith’s Bread of Angels for December Service95 Book Club",
+      "source": "Consequence",
+      "date": "2026-12-01T20:28:55.000Z",
+      "artists": [
+        "Dua Lipa"
+      ],
+      "take": ""
+    },
+    {
+      "url": "https://consequence.net/2026/12/king-gizzard-the-lizard-wizard-new-song-angel/",
+      "title": "King Gizzard & The Lizard Wizard Unveil “Angel” from Upcoming Album Entropy: Stream",
+      "source": "Consequence",
+      "date": "2026-12-01T20:07:48.000Z",
+      "artists": [
+        "King Gizzard & The Lizard Wizard"
+      ],
+      "take": ""
+    },
+    {
+      "url": "https://stereogum.com/2523424/album-of-the-week-king-gizzard-the-lizard-wizard-entropy/reviews/album-of-the-week/",
+      "title": "Album Of The Week: King Gizzard & The Lizard Wizard Entropy",
+      "source": "Stereogum",
+      "date": "2026-12-01T16:55:51.000Z",
+      "artists": [
+        "King Gizzard & The Lizard Wizard"
+      ],
+      "take": ""
+    },
+    {
+      "url": "https://www.nme.com/news/music/courtney-love-pays-tribute-to-kurt-cobains-ex-girlfriend-and-unsung-hero-of-nirvana-tracy-marander-as-she-battles-terminal-cancer-3977093",
+      "title": "Courtney Love pays tribute to Kurt Cobain’s ex-girlfriend and “unsung hero of Nirvana” Tracy Marander as she battles terminal cancer",
+      "source": "NME",
+      "date": "2026-11-27T11:08:12.000Z",
+      "artists": [
+        "Nirvana"
+      ],
+      "take": ""
+    },
+    {
+      "url": "https://www.rollingstone.com/music/music-news/taylor-swift-ugg-memes-1235664209/",
+      "title": "Taylor Swift Uggs Story Sparks Hilarious Memes: ‘She Wears High Heels, I Wear Ugg Boots’",
+      "source": "Rolling Stone",
+      "date": "2026-11-25T21:03:54.000Z",
+      "artists": [
+        "Taylor Swift"
+      ],
+      "take": ""
+    },
+    {
+      "url": "https://stereogum.com/2521547/vince-staples-covers-a-geto-boys-classic-in-the-bbc-live-lounge/news/",
+      "title": "Vince Staples Covers A Geto Boys Classic In The BBC Live Lounge",
+      "source": "Stereogum",
+      "date": "2026-11-25T16:34:56.000Z",
+      "artists": [
+        "Vince Staples"
+      ],
+      "take": ""
+    },
+    {
+      "url": "https://www.nme.com/news/music/the-beatles-new-london-3-savile-row-plans-approved-by-council-with-truly-immersive-experience-planned-for-rooftop-3976908",
+      "title": "The Beatles’ new London 3 Savile Row plans approved by council – with “truly immersive experience” planned for rooftop",
+      "source": "NME",
+      "date": "2026-11-25T10:52:15.000Z",
+      "artists": [
+        "The Beatles"
+      ],
+      "take": ""
+    },
+    {
+      "url": "https://www.rollingstone.com/music/music-news/pearl-jam-seattle-airport-ice-arrests-1235663883/",
+      "title": "Pearl Jam Rage Against ‘Unconscionable’ ICE Arrests at Seattle Airport",
+      "source": "Rolling Stone",
+      "date": "2026-11-24T22:38:06.000Z",
+      "artists": [
+        "Pearl Jam"
+      ],
+      "take": ""
+    },
+    {
+      "url": "https://consequence.net/2026/11/pearl-jam-speak-out-ice/",
+      "title": "Pearl Jam Decry “Cold Cruelty” of ICE Detainment at Seattle Airport",
+      "source": "Consequence",
+      "date": "2026-11-24T21:15:11.000Z",
+      "artists": [
+        "Pearl Jam"
+      ],
+      "take": ""
+    },
+    {
       "url": "https://www.rollingstone.com/music/music-news/courtney-love-tracy-marander-cancer-battle-1235662840/",
       "title": "Courtney Love Praises Nirvana’s ‘Unsung Hero’ Tracy Marander Amid Cancer Battle",
       "source": "Rolling Stone",
