@@ -101,6 +101,21 @@ const structuredData =
 					url: new URL('/blog', siteUrl).href,
 				},
 			};
+
+// NMF favorites: quotes become pull quotes, the "Sources:" line becomes a footnote row,
+// and superscript links (¹²³) get the footnote style.
+const SUP_LINK = /<a ([^>]*)>([⁰¹²³⁴⁵⁶⁷⁸⁹]+)<\/a>/g;
+function renderNmfParagraph(p: string): { kind: 'quote' | 'sources' | 'text'; html: string; cite?: string } {
+	const fn = (md: string) => renderInlineMarkdown(md).replace(SUP_LINK, '<a class="fn" $1>$2</a>');
+	if (/^Sources:\s/.test(p)) return { kind: 'sources', html: fn(p.replace(/^Sources:\s*/, '')) };
+	const q = p.match(/^(“[\s\S]*”)(?:\s+—\s+(.+?))?((?:\[[⁰¹²³⁴⁵⁶⁷⁸⁹]+\]\([^)]+\))*)$/);
+	if (q) return { kind: 'quote', html: fn(q[1] + (q[2] ? '' : q[3])), cite: q[2] ? fn(q[2] + q[3]) : undefined };
+	return { kind: 'text', html: fn(p) };
+}
+function splitMoreTitle(text: string): { artist: string; title: string } {
+	const i = text.indexOf(' - ');
+	return i < 0 ? { artist: text, title: '' } : { artist: text.slice(0, i), title: text.slice(i + 3) };
+}
 ---
 
 <!doctype html>
@@ -284,7 +299,7 @@ const structuredData =
 
 			.nmf-album-spread {
 				display: grid;
-				grid-template-columns: 280px minmax(0, 1fr);
+				grid-template-columns: 320px minmax(0, 1fr);
 				gap: 2.5rem;
 				padding: 2.75rem 0;
 				border-top: 1px solid var(--rule);
@@ -404,20 +419,96 @@ const structuredData =
 				text-underline-offset: 3px;
 			}
 
+			.album-fav-chip {
+				display: inline-block;
+				font-family: var(--font-mono);
+				font-size: 0.7rem;
+				font-weight: 500;
+				letter-spacing: 0.08em;
+				text-transform: uppercase;
+				color: #f7f6f1;
+				background: var(--green);
+				padding: 0.2rem 0.55rem;
+				border-radius: 4px;
+				margin-bottom: 0.7rem;
+			}
+
+			.album-quote {
+				position: relative;
+				margin: 1.4rem 0;
+				padding: 0.15rem 0 0.15rem 1.25rem;
+				border-left: 3px solid var(--green);
+			}
+
+			.album-quote p {
+				margin: 0;
+				font-size: 1.08rem;
+				line-height: 1.6;
+				font-style: italic;
+				color: var(--ink);
+			}
+
+			.album-quote cite {
+				display: block;
+				margin-top: 0.45rem;
+				font-family: var(--font-mono);
+				font-size: 0.74rem;
+				font-style: normal;
+				letter-spacing: 0.04em;
+				text-transform: uppercase;
+				color: var(--green);
+			}
+
+			.album-body :global(a.fn) {
+				text-decoration: none;
+				color: var(--green);
+				font-weight: 600;
+				padding: 0 0.1em;
+			}
+
+			.album-body :global(a.fn:hover) {
+				background: var(--green-tint);
+			}
+
+			.album-body p.album-sources {
+				margin-top: 1.5rem;
+				padding-top: 0.75rem;
+				border-top: 1px dashed var(--rule);
+				font-family: var(--font-mono);
+				font-size: 0.74rem;
+				line-height: 1.7;
+				color: var(--ink-soft);
+			}
+
+			.album-sources-label {
+				text-transform: uppercase;
+				letter-spacing: 0.08em;
+				color: var(--gray);
+				margin-right: 0.35rem;
+			}
+
+			.album-body .album-sources :global(a:not(.fn)) {
+				color: var(--ink-soft);
+				text-decoration-color: var(--rule-green);
+			}
+
 			/* And More / Hot Leads box */
 			.nmf-more-box {
-				margin-top: 2rem;
-				padding: 1.75rem 2rem;
-				background: var(--paper-card);
+				margin-top: 2.25rem;
+				padding: 1.1rem 1.4rem 1.2rem;
+				background: transparent;
 				border: 1px solid var(--rule);
-				border-top: 3px solid var(--green);
 				border-radius: var(--radius-md);
 			}
 
+			.nmf-more-box .kicker {
+				font-size: 0.68rem;
+			}
+
 			.nmf-more-box h2 {
-				font-size: 1.45rem;
+				font-size: 1.05rem;
 				color: var(--ink);
-				margin: 0.25rem 0 1.15rem;
+				margin: 0.15rem 0 0.7rem;
 			}
 
 			.nmf-more-list {
@@ -426,38 +517,48 @@ const structuredData =
 				margin: 0;
 				display: grid;
 				grid-template-columns: repeat(2, minmax(0, 1fr));
-				gap: 0.85rem 1.75rem;
+				gap: 0.15rem 1.5rem;
 			}
 
 			.nmf-more-list li {
 				margin: 0;
-				padding-top: 0.65rem;
-				border-top: 1px solid var(--rule);
-				font-size: 0.95rem;
+				padding: 0.3rem 0;
+				font-size: 0.86rem;
+				line-height: 1.35;
+				white-space: nowrap;
+				overflow: hidden;
+				text-overflow: ellipsis;
 			}
 
-			.nmf-more-title {
-				font-family: var(--font-display);
-				font-weight: 700;
+			.nmf-more-list a {
 				color: var(--ink);
+				text-decoration: none;
 			}
 
-			.nmf-more-title a {
-				color: var(--ink);
-				text-decoration: underline;
-				text-decoration-color: var(--rule-green);
-				text-underline-offset: 3px;
-			}
-
-			.nmf-more-title a:hover {
+			.nmf-more-list a:hover .nmf-more-album,
+			.nmf-more-list a:hover .nmf-more-artist {
 				color: var(--green);
+			}
+
+			.nmf-more-artist {
+				font-weight: 600;
+			}
+
+			.nmf-more-album {
+				color: var(--ink-soft);
+				margin-left: 0.4rem;
+			}
+
+			.nmf-more-arrow {
+				color: var(--gray);
+				font-size: 0.75rem;
 			}
 
 			.nmf-more-note {
 				display: block;
 				color: var(--ink-soft);
-				font-size: 0.88rem;
-				margin-top: 0.2rem;
+				font-size: 0.8rem;
+				white-space: normal;
 			}
 
 			/* Coming up teaser inside NMF posts */
@@ -742,6 +843,7 @@ const structuredData =
 								</div>
 
 								<div class="album-copy-col">
+									<div class="album-fav-chip">★ Favorite {String(entry.index).padStart(2, '0')}</div>
 									<div class="album-artist-kicker">{entry.artist}</div>
 									<h2 class="album-title-heading">
 										{entry.directUrl ? (
@@ -758,9 +860,19 @@ const structuredData =
 									{entry.tastingNote && <TastingNote note={entry.tastingNote} tilt={true} />}
 
 									<div class="prose album-body">
-										{entry.paragraphs.map((p) => (
-											<p set:html={renderInlineMarkdown(p)} />
-										))}
+										{entry.paragraphs.map((p) => {
+											const r = renderNmfParagraph(p);
+											if (r.kind === 'quote')
+												return (
+													<blockquote class="album-quote">
+														<p set:html={r.html} />
+														{r.cite && <cite set:html={`— ${r.cite}`} />}
+													</blockquote>
+												);
+											if (r.kind === 'sources')
+												return <p class="album-sources"><span class="album-sources-label">Sources</span> <span set:html={r.html} /></p>;
+											return <p set:html={r.html} />;
+										})}
 									</div>
 								</div>
 							</article>
@@ -772,20 +884,25 @@ const structuredData =
 							<span class="kicker">Also Notable</span>
 							<h2>{parsedNmf.moreHeading ?? 'Also Worth a Spin'}</h2>
 							<ul class="nmf-more-list">
-								{parsedNmf.moreItems.map((item) => (
-									<li>
-										<span class="nmf-more-title">
+								{parsedNmf.moreItems.map((item) => {
+									const t = splitMoreTitle(item.text);
+									const label = (
+										<>
+											<span class="nmf-more-artist">{t.artist}</span>
+											{t.title && <span class="nmf-more-album">{t.title}</span>}
+										</>
+									);
+									return (
+										<li>
 											{item.url ? (
-												<a href={item.url} target="_blank" rel="noopener noreferrer">
-													{item.text} ↗
-												</a>
+												<a href={item.url} target="_blank" rel="noopener noreferrer">{label} <span class="nmf-more-arrow" aria-hidden="true">↗</span></a>
 											) : (
-												item.text
+												label
 											)}
-										</span>
-										{item.note && <span class="nmf-more-note">{item.note}</span>}
-									</li>
-								))}
+											{item.note && <span class="nmf-more-note">{item.note}</span>}
+										</li>
+									);
+								})}
 							</ul>
 						</section>
 					)}
