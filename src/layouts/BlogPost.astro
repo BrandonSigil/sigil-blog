@@ -494,40 +494,45 @@ function splitMoreTitle(text: string): { artist: string; title: string } {
 
 			/* And More / Hot Leads box */
 			.nmf-more-box {
-				margin-top: 2.25rem;
-				padding: 1.1rem 1.4rem 1.2rem;
-				background: transparent;
-				border: 1px solid var(--rule);
-				border-radius: var(--radius-md);
+				margin-top: 2.5rem;
 			}
 
 			.nmf-more-box .kicker {
-				font-size: 0.68rem;
+				display: none;
 			}
 
 			.nmf-more-box h2 {
-				font-size: 1.05rem;
+				font-size: 1.35rem;
 				color: var(--ink);
-				margin: 0.15rem 0 0.7rem;
+				margin: 0 0 1rem;
+				padding-bottom: 0.6rem;
+				border-bottom: 1px solid var(--rule-strong);
 			}
 
 			.nmf-more-list {
 				list-style: none;
 				padding: 0;
 				margin: 0;
-				display: grid;
-				grid-template-columns: repeat(2, minmax(0, 1fr));
-				gap: 0.15rem 1.5rem;
+				display: flex;
+				flex-direction: column;
+				gap: 0.7rem;
 			}
 
 			.nmf-more-list li {
 				margin: 0;
-				padding: 0.3rem 0;
-				font-size: 0.86rem;
-				line-height: 1.35;
-				white-space: nowrap;
-				overflow: hidden;
-				text-overflow: ellipsis;
+				padding-left: 1.4rem;
+				position: relative;
+				font-size: 1rem;
+				line-height: 1.45;
+			}
+
+			.nmf-more-list li::before {
+				content: '✦';
+				position: absolute;
+				left: 0;
+				top: 0.05em;
+				color: var(--green);
+				font-size: 0.85rem;
 			}
 
 			.nmf-more-list a {
@@ -535,18 +540,12 @@ function splitMoreTitle(text: string): { artist: string; title: string } {
 				text-decoration: none;
 			}
 
-			.nmf-more-list a:hover .nmf-more-album,
-			.nmf-more-list a:hover .nmf-more-artist {
+			.nmf-more-list a:hover {
 				color: var(--green);
 			}
 
-			.nmf-more-artist {
-				font-weight: 600;
-			}
-
 			.nmf-more-album {
-				color: var(--ink-soft);
-				margin-left: 0.4rem;
+				font-style: italic;
 			}
 
 			.nmf-more-arrow {
@@ -557,8 +556,7 @@ function splitMoreTitle(text: string): { artist: string; title: string } {
 			.nmf-more-note {
 				display: block;
 				color: var(--ink-soft);
-				font-size: 0.8rem;
-				white-space: normal;
+				font-size: 0.88rem;
 			}
 
 			/* Coming up teaser inside NMF posts */
@@ -889,7 +887,7 @@ function splitMoreTitle(text: string): { artist: string; title: string } {
 									const label = (
 										<>
 											<span class="nmf-more-artist">{t.artist}</span>
-											{t.title && <span class="nmf-more-album">{t.title}</span>}
+											{t.title && <>, <em class="nmf-more-album">{t.title}</em></>}
 										</>
 									);
 									return (
