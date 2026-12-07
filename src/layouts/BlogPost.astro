@@ -886,8 +886,7 @@ function splitMoreTitle(text: string): { artist: string; title: string } {
 									const t = splitMoreTitle(item.text);
 									const label = (
 										<>
-											<span class="nmf-more-artist">{t.artist}</span>
-											{t.title && <>, <em class="nmf-more-album">{t.title}</em></>}
+											<span class="nmf-more-artist">{t.artist}{t.title && <>, <em class="nmf-more-album">{t.title}</em></>}</span>
 										</>
 									);
 									return (
