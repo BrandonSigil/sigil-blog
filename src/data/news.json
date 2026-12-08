@@ -2,6 +2,66 @@
   "_note": "Written by scripts/fetch-news.mjs. Add a one-line \"take\" to any story by hand; it is kept on later runs. Set \"hidden\": true to hide a story that matched the wrong artist (deleting it would let it come back while it is still in its feed); add the artist to \"ignore\" in news-sources.json if it keeps happening.",
   "items": [
     {
+      "url": "https://stereogum.com/2529835/cleo-reed-kelly-moran-more-artists-protest-pioneer-works-after-palantir-party/news/",
+      "title": "Cleo Reed, Kelly Moran, & More Artists Protest Pioneer Works After Palantir Party",
+      "source": "Stereogum",
+      "date": "2026-12-07T18:54:15.000Z",
+      "artists": [
+        "Kelly Moran"
+      ],
+      "take": ""
+    },
+    {
+      "url": "https://www.rollingstone.com/music/music-news/taylor-swift-golden-globe-nomination-toy-story-5-song-1235670830/",
+      "title": "Taylor Swift Receives Golden Globe Nomination for ‘Toy Story 5’ Original Song",
+      "source": "Rolling Stone",
+      "date": "2026-12-07T15:48:07.000Z",
+      "artists": [
+        "Taylor Swift"
+      ],
+      "take": ""
+    },
+    {
+      "url": "https://pitchfork.com/story/golden-globes-2027-taylor-swift-travis-scott-damon-albarn-nominated/",
+      "title": "Golden Globes 2027: Taylor Swift, Travis Scott, Damon Albarn Nominated",
+      "source": "Pitchfork",
+      "date": "2026-12-07T15:21:52.000Z",
+      "artists": [
+        "Taylor Swift"
+      ],
+      "take": ""
+    },
+    {
+      "url": "https://stereogum.com/2529476/damon-albarn-taylor-swift-colin-meloy-among-2027-golden-globe-nominees/news/",
+      "title": "Damon Albarn, Taylor Swift, Colin Meloy Among 2027 Golden Globe Nominees",
+      "source": "Stereogum",
+      "date": "2026-12-07T14:45:59.000Z",
+      "artists": [
+        "Taylor Swift"
+      ],
+      "take": ""
+    },
+    {
+      "url": "https://consequence.net/2026/12/damon-albarn-taylor-swift-golden-globe-2027-nominations/",
+      "title": "Damon Albarn, Taylor Swift, Colin Meloy Earn 2027 Golden Globe Nominations",
+      "source": "Consequence",
+      "date": "2026-12-07T14:24:53.000Z",
+      "artists": [
+        "Taylor Swift"
+      ],
+      "take": ""
+    },
+    {
+      "url": "https://stereogum.com/2524234/the-number-ones-beyonces-break-my-soul/columns/the-number-ones/",
+      "title": "The Number Ones: Beyoncé’s “Break My Soul”",
+      "source": "Stereogum",
+      "date": "2026-12-07T14:05:13.000Z",
+      "artists": [
+        "Beyoncé"
+      ],
+      "take": ""
+    },
+    {
       "url": "https://pitchfork.com/story/you-can-now-watch-an-adrianne-lenker-concert-film-on-youtube/",
       "title": "You Can Now Watch an Adrianne Lenker Concert Film on YouTube",
       "source": "Pitchfork",
