@@ -1,6 +1,76 @@
 {
 	"_note": "Written by scripts/fetch-releases.mjs. Headlines naming calendar artists, for buzz.",
 	"stories": {
+		"https://consequence.net/2026/12/damon-albarn-taylor-swift-golden-globe-2027-nominations/": {
+			"date": "2026-12-07",
+			"source": "Consequence",
+			"artists": [
+				"Damon Albarn"
+			]
+		},
+		"https://consequence.net/2026/12/knifeplay-2027-north-american-tour-new-song-joy-stream/": {
+			"date": "2026-12-07",
+			"source": "Consequence",
+			"artists": [
+				"Knifeplay"
+			]
+		},
+		"https://pitchfork.com/story/fka-twigs-is-the-best-part-of-don-tolivers-vogue-video/": {
+			"date": "2026-12-07",
+			"source": "Pitchfork",
+			"artists": [
+				"Don Toliver"
+			]
+		},
+		"https://pitchfork.com/story/golden-globes-2027-taylor-swift-travis-scott-damon-albarn-nominated/": {
+			"date": "2026-12-07",
+			"source": "Pitchfork",
+			"artists": [
+				"Damon Albarn"
+			]
+		},
+		"https://pitchfork.com/story/nts-launches-london-festival-with-atlas-sound-still-house-plants-more/": {
+			"date": "2026-12-07",
+			"source": "Pitchfork",
+			"artists": [
+				"Atlas Sound"
+			]
+		},
+		"https://stereogum.com/2529476/damon-albarn-taylor-swift-colin-meloy-among-2027-golden-globe-nominees/news/": {
+			"date": "2026-12-07",
+			"source": "Stereogum",
+			"artists": [
+				"Damon Albarn"
+			]
+		},
+		"https://stereogum.com/2529561/shudder-to-think-announce-first-new-album-in-30-years-yes-machine/music/": {
+			"date": "2026-12-07",
+			"source": "Stereogum",
+			"artists": [
+				"Shudder To Think"
+			]
+		},
+		"https://stereogum.com/2529648/yo-la-tengo-brought-out-julien-baker-for-sugarcube-steve-gunn-for-television-cover-at-hanukkah-residency/news/": {
+			"date": "2026-12-07",
+			"source": "Stereogum",
+			"artists": [
+				"Julien Baker"
+			]
+		},
+		"https://stereogum.com/2529832/knifeplay-joy/music/": {
+			"date": "2026-12-07",
+			"source": "Stereogum",
+			"artists": [
+				"Knifeplay"
+			]
+		},
+		"https://stereogum.com/2529997/james-blake-affiliated-music-platform-vault-shuts-down/news/": {
+			"date": "2026-12-07",
+			"source": "Stereogum",
+			"artists": [
+				"James"
+			]
+		},
 		"https://pitchfork.com/story/watch-don-toliver-make-his-saturday-night-live-debut/": {
 			"date": "2026-12-06",
 			"source": "Pitchfork",

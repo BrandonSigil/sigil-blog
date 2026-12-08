@@ -495,7 +495,7 @@
 		},
 		"craigwedrenandannawaronker-bloodhive4": {
 			"status": "missing",
-			"tried": "2026-12-01"
+			"tried": "2026-12-08"
 		},
 		"cultofluna-intheshadowofyourshadow": {
 			"status": "found",
@@ -803,6 +803,11 @@
 			"status": "found",
 			"source": "itunes",
 			"tried": "2026-11-22"
+		},
+		"felicebrothers-destitutehearts": {
+			"status": "found",
+			"source": "itunes",
+			"tried": "2026-12-08"
 		},
 		"fionnregan-berlinberlin": {
 			"status": "found",
@@ -1756,11 +1761,6 @@
 			"source": "itunes",
 			"tried": "2026-11-22"
 		},
-		"radiepeat-nohumantonguecantell": {
-			"status": "found",
-			"source": "deezer",
-			"tried": "2026-12-04"
-		},
 		"ralphiechoo-charmain": {
 			"status": "found",
 			"source": "itunes",
@@ -1936,6 +1936,10 @@
 			"status": "missing",
 			"tried": "2026-12-06"
 		},
+		"shuddertothink-yesmachine": {
+			"status": "missing",
+			"tried": "2026-12-08"
+		},
 		"shygirl-swallow": {
 			"status": "found",
 			"source": "deezer",
@@ -2012,7 +2016,7 @@
 		},
 		"soundwalkcollectiveandpattismith-correspondencesvoliii": {
 			"status": "missing",
-			"tried": "2026-12-01"
+			"tried": "2026-12-08"
 		},
 		"southarcade-welcome2therealworld": {
 			"status": "missing",
@@ -2135,8 +2139,9 @@
 			"tried": "2026-11-22"
 		},
 		"thelmaandjames-whiplash": {
-			"status": "missing",
-			"tried": "2026-12-01"
+			"status": "found",
+			"source": "itunes",
+			"tried": "2026-12-08"
 		},
 		"thencomessilence-requiemballroom": {
 			"status": "found",
