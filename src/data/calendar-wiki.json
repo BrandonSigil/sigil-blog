@@ -2851,6 +2851,16 @@
 			]
 		},
 		{
+			"artist": "Kyary Pamyu Pamyu",
+			"title": "Harajuku's Mother",
+			"releaseDate": "2027-01-29",
+			"genre": "",
+			"label": "",
+			"outlets": [
+				"Our Culture"
+			]
+		},
+		{
 			"artist": "Lisa LeBlanc",
 			"title": "Patchwork",
 			"releaseDate": "2027-01-29",
@@ -3048,6 +3058,16 @@
 			"label": "Napalm",
 			"outlets": [
 				"Lambgoat"
+			]
+		},
+		{
+			"artist": "Bonny Doon",
+			"title": "Forever Green",
+			"releaseDate": "2027-02-05",
+			"genre": "",
+			"label": "Anti- Records",
+			"outlets": [
+				"Northern Transmissions"
 			]
 		},
 		{
@@ -3702,7 +3722,7 @@
 			]
 		},
 		{
-			"artist": "Shudder To Think",
+			"artist": "Shudder to Think",
 			"title": "Yes Machine",
 			"releaseDate": "2027-02-26",
 			"genre": "",
@@ -4159,6 +4179,16 @@
 			"label": "Silver Lining Music",
 			"outlets": [
 				"Blabbermouth.net"
+			]
+		},
+		{
+			"artist": "Jenny Toomey",
+			"title": "Ghostwork",
+			"releaseDate": "2027-03-19",
+			"genre": "",
+			"label": "Teenbeat, Simple Machines",
+			"outlets": [
+				"The Line of Best Fit"
 			]
 		},
 		{

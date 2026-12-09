@@ -1,6 +1,55 @@
 {
 	"_note": "Written by scripts/fetch-releases.mjs. Headlines naming calendar artists, for buzz.",
 	"stories": {
+		"https://consequence.net/2026/12/back-channel-music-festival-inaugural-lineup-cage-the-elephant-the-war-on-drugs/": {
+			"date": "2026-12-08",
+			"source": "Consequence",
+			"artists": [
+				"Cage the Elephant"
+			]
+		},
+		"https://consequence.net/2026/12/james-taylor-house-fire-berkshires/": {
+			"date": "2026-12-08",
+			"source": "Consequence",
+			"artists": [
+				"James"
+			]
+		},
+		"https://stereogum.com/2531322/kyary-pamyu-pamyu-announces-new-album-harajukus-mother-hear-chair/music/": {
+			"date": "2026-12-08",
+			"source": "Stereogum",
+			"artists": [
+				"Kyary Pamyu Pamyu"
+			]
+		},
+		"https://stereogum.com/2531416/junior-boys-holding-back-secrets/music/": {
+			"date": "2026-12-08",
+			"source": "Stereogum",
+			"artists": [
+				"Junior Boys"
+			]
+		},
+		"https://stereogum.com/2531420/bonny-doon-cry-with-me/music/": {
+			"date": "2026-12-08",
+			"source": "Stereogum",
+			"artists": [
+				"Bonny Doon"
+			]
+		},
+		"https://www.nme.com/news/music/james-blakes-solution-to-streaming-problems-vault-has-shut-down-3978067": {
+			"date": "2026-12-08",
+			"source": "NME",
+			"artists": [
+				"James"
+			]
+		},
+		"https://www.rollingstone.com/music/music-news/james-taylor-home-fire-1235671616/": {
+			"date": "2026-12-08",
+			"source": "Rolling Stone",
+			"artists": [
+				"James"
+			]
+		},
 		"https://consequence.net/2026/12/damon-albarn-taylor-swift-golden-globe-2027-nominations/": {
 			"date": "2026-12-07",
 			"source": "Consequence",
@@ -36,6 +85,13 @@
 				"Atlas Sound"
 			]
 		},
+		"https://pitchfork.com/story/shudder-to-think-reveal-first-album-since-1997/": {
+			"date": "2026-12-07",
+			"source": "Pitchfork",
+			"artists": [
+				"Shudder to Think"
+			]
+		},
 		"https://stereogum.com/2529476/damon-albarn-taylor-swift-colin-meloy-among-2027-golden-globe-nominees/news/": {
 			"date": "2026-12-07",
 			"source": "Stereogum",
@@ -55,6 +111,13 @@
 			"source": "Stereogum",
 			"artists": [
 				"Julien Baker"
+			]
+		},
+		"https://stereogum.com/2529736/tsunamis-jenny-toomey-announces-ghostwork-first-new-solo-album-in-25-years/music/": {
+			"date": "2026-12-07",
+			"source": "Stereogum",
+			"artists": [
+				"Jenny Toomey"
 			]
 		},
 		"https://stereogum.com/2529832/knifeplay-joy/music/": {
