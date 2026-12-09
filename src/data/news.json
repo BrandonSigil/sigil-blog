@@ -2,6 +2,26 @@
   "_note": "Written by scripts/fetch-news.mjs. Add a one-line \"take\" to any story by hand; it is kept on later runs. Set \"hidden\": true to hide a story that matched the wrong artist (deleting it would let it come back while it is still in its feed); add the artist to \"ignore\" in news-sources.json if it keeps happening.",
   "items": [
     {
+      "url": "https://www.rollingstone.com/music/music-news/phoebe-bridgers-cameron-winter-bo-burnham-interview-1235672001/",
+      "title": "Phoebe Bridgers Says Geese’s Cameron Winter Is Like ‘Jesus Christ’ to ‘Save Us All From Bad Art’",
+      "source": "Rolling Stone",
+      "date": "2026-12-08T17:11:27.000Z",
+      "artists": [
+        "Geese"
+      ],
+      "take": ""
+    },
+    {
+      "url": "https://consequence.net/2026/12/back-channel-music-festival-inaugural-lineup-cage-the-elephant-the-war-on-drugs/",
+      "title": "Back Channel Music Festival Reveals Inaugural Lineup with Cage the Elephant and The War on Drugs",
+      "source": "Consequence",
+      "date": "2026-12-08T16:36:33.000Z",
+      "artists": [
+        "Cage the Elephant"
+      ],
+      "take": ""
+    },
+    {
       "url": "https://stereogum.com/2529835/cleo-reed-kelly-moran-more-artists-protest-pioneer-works-after-palantir-party/news/",
       "title": "Cleo Reed, Kelly Moran, & More Artists Protest Pioneer Works After Palantir Party",
       "source": "Stereogum",
