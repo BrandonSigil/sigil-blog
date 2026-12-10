@@ -2021,6 +2021,16 @@
 			]
 		},
 		{
+			"artist": "Page McConnell",
+			"title": "Dirty Keys",
+			"releaseDate": "2026-12-11",
+			"genre": "",
+			"label": "ATO, Keyed Records",
+			"outlets": [
+				"JamBase"
+			]
+		},
+		{
 			"artist": "Panda Bear",
 			"title": "PB Band Live 25 at Power Station",
 			"releaseDate": "2026-12-11",
@@ -2418,6 +2428,16 @@
 			"label": "Past Inside the Present",
 			"outlets": [
 				"Under the Radar"
+			]
+		},
+		{
+			"artist": "Myles O'Reilly",
+			"title": "The Frolics of Paris",
+			"releaseDate": "2027-01-20",
+			"genre": "",
+			"label": "",
+			"outlets": [
+				"Hot Press"
 			]
 		},
 		{
@@ -3065,7 +3085,7 @@
 			"title": "Forever Green",
 			"releaseDate": "2027-02-05",
 			"genre": "",
-			"label": "Anti- Records",
+			"label": "Anti-",
 			"outlets": [
 				"Northern Transmissions"
 			]
@@ -3078,6 +3098,16 @@
 			"label": "Big Loud",
 			"outlets": [
 				"Stereoboard"
+			]
+		},
+		{
+			"artist": "Camille Delean",
+			"title": "Human Error",
+			"releaseDate": "2027-02-05",
+			"genre": "",
+			"label": "New Habitat Songs",
+			"outlets": [
+				"The Line of Best Fit"
 			]
 		},
 		{
@@ -3232,6 +3262,16 @@
 			]
 		},
 		{
+			"artist": "Dream State",
+			"title": "This Beautiful Delusion",
+			"releaseDate": "2027-02-12",
+			"genre": "",
+			"label": "",
+			"outlets": [
+				"Rock Sound"
+			]
+		},
+		{
 			"artist": "George FitzGerald",
 			"title": "Lima Romeo",
 			"releaseDate": "2027-02-12",
@@ -3329,6 +3369,16 @@
 			"label": "Damage Limited Records",
 			"outlets": [
 				"The Line of Best Fit"
+			]
+		},
+		{
+			"artist": "Racing Mount Pleasant",
+			"title": "The New Contender",
+			"releaseDate": "2027-02-12",
+			"genre": "",
+			"label": "R&R Records",
+			"outlets": [
+				"Clash"
 			]
 		},
 		{
@@ -3519,6 +3569,16 @@
 			"label": "Nonesuch",
 			"outlets": [
 				"Pitchfork"
+			]
+		},
+		{
+			"artist": "JFDR",
+			"title": "Lachrimae",
+			"releaseDate": "2027-02-19",
+			"genre": "",
+			"label": "",
+			"outlets": [
+				"Clash"
 			]
 		},
 		{
@@ -4342,6 +4402,16 @@
 			]
 		},
 		{
+			"artist": "Korpiklaani",
+			"title": "Kaarne",
+			"releaseDate": "2027-04-02",
+			"genre": "",
+			"label": "Napalm",
+			"outlets": [
+				"Blabbermouth.net"
+			]
+		},
+		{
 			"artist": "Teenage Joans",
 			"title": "Haunt Me Heaven",
 			"releaseDate": "2027-04-02",
@@ -4359,6 +4429,16 @@
 			"label": "Cooking Vinyl",
 			"outlets": [
 				"Rock News UK"
+			]
+		},
+		{
+			"artist": "Delain",
+			"title": "Lyra",
+			"releaseDate": "2027-04-09",
+			"genre": "",
+			"label": "Napalm",
+			"outlets": [
+				"Chaoszine"
 			]
 		},
 		{

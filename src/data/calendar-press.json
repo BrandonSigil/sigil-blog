@@ -1,6 +1,42 @@
 {
 	"_note": "Written by scripts/fetch-releases.mjs. Headlines naming calendar artists, for buzz.",
 	"stories": {
+		"https://consequence.net/2026/12/jonny-greenwood-cant-tour-uk-with-dudu-tassa/": {
+			"date": "2026-12-09",
+			"source": "Consequence",
+			"artists": [
+				"Jonny Greenwood",
+				"Dudu Tassa"
+			]
+		},
+		"https://pitchfork.com/story/hurray-for-the-riff-raff-plots-2027-tour/": {
+			"date": "2026-12-09",
+			"source": "Pitchfork",
+			"artists": [
+				"Hurray for the Riff Raff"
+			]
+		},
+		"https://stereogum.com/2531429/racing-mount-pleasant-announce-new-album-the-new-contender-hear-swimmers/music/": {
+			"date": "2026-12-09",
+			"source": "Stereogum",
+			"artists": [
+				"Racing Mount Pleasant"
+			]
+		},
+		"https://stereogum.com/2532936/the-flaming-lips-every-teardrop-cried/music/": {
+			"date": "2026-12-09",
+			"source": "Stereogum",
+			"artists": [
+				"The Flaming Lips"
+			]
+		},
+		"https://stereogum.com/2532990/sinkane-let-me-know/music/": {
+			"date": "2026-12-09",
+			"source": "Stereogum",
+			"artists": [
+				"Sinkane"
+			]
+		},
 		"https://consequence.net/2026/12/back-channel-music-festival-inaugural-lineup-cage-the-elephant-the-war-on-drugs/": {
 			"date": "2026-12-08",
 			"source": "Consequence",
@@ -34,6 +70,13 @@
 			"source": "Stereogum",
 			"artists": [
 				"Bonny Doon"
+			]
+		},
+		"https://stereogum.com/2531741/phishs-page-mcconnell-announces-new-solo-album-dirty-keys-feat-iggy-pop-on-two-tracks/music/": {
+			"date": "2026-12-08",
+			"source": "Stereogum",
+			"artists": [
+				"Page McConnell"
 			]
 		},
 		"https://www.nme.com/news/music/james-blakes-solution-to-streaming-problems-vault-has-shut-down-3978067": {
