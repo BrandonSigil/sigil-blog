@@ -2,6 +2,36 @@
   "_note": "Written by scripts/fetch-news.mjs. Add a one-line \"take\" to any story by hand; it is kept on later runs. Set \"hidden\": true to hide a story that matched the wrong artist (deleting it would let it come back while it is still in its feed); add the artist to \"ignore\" in news-sources.json if it keeps happening.",
   "items": [
     {
+      "url": "https://www.rollingstone.com/music/music-news/randy-newman-taylor-swift-song-secret-show-los-angeles-1235673220/",
+      "title": "Randy Newman Performs a Song About Taylor Swift at Secret Show in Los Angeles",
+      "source": "Rolling Stone",
+      "date": "2026-12-10T01:11:28.000Z",
+      "artists": [
+        "Taylor Swift"
+      ],
+      "take": ""
+    },
+    {
+      "url": "https://www.nme.com/news/music/billie-eilish-fame-decade-in-music-time-capsule-interview-started-literally-child-3978324",
+      "title": "Billie Eilish reflects on fame and a decade in music in 10th annual ‘Time Capsule’ interview: “It’s crazy that this all started when I was literally a child”",
+      "source": "NME",
+      "date": "2026-12-09T11:37:52.000Z",
+      "artists": [
+        "Billie Eilish"
+      ],
+      "take": ""
+    },
+    {
+      "url": "https://www.nme.com/news/film/jesse-eisenberg-taylor-swift-golden-globes-best-song-showdown-3978309",
+      "title": "Jesse Eisenberg jokes about Taylor Swift showdown at Golden Globes over Best Song: “I think she’s worried”",
+      "source": "NME",
+      "date": "2026-12-09T10:57:47.000Z",
+      "artists": [
+        "Taylor Swift"
+      ],
+      "take": ""
+    },
+    {
       "url": "https://www.rollingstone.com/music/music-news/phoebe-bridgers-cameron-winter-bo-burnham-interview-1235672001/",
       "title": "Phoebe Bridgers Says Geese’s Cameron Winter Is Like ‘Jesus Christ’ to ‘Save Us All From Bad Art’",
       "source": "Rolling Stone",
