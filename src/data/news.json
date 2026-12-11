@@ -2,6 +2,36 @@
   "_note": "Written by scripts/fetch-news.mjs. Add a one-line \"take\" to any story by hand; it is kept on later runs. Set \"hidden\": true to hide a story that matched the wrong artist (deleting it would let it come back while it is still in its feed); add the artist to \"ignore\" in news-sources.json if it keeps happening.",
   "items": [
     {
+      "url": "https://pitchfork.com/story/randy-newman-wrote-a-song-about-taylor-swift/",
+      "title": "Randy Newman Wrote a Song About Taylor Swift",
+      "source": "Pitchfork",
+      "date": "2026-12-10T19:23:38.000Z",
+      "artists": [
+        "Taylor Swift"
+      ],
+      "take": ""
+    },
+    {
+      "url": "https://stereogum.com/2534481/randy-newman-debuts-new-song-about-taylor-swift/music/",
+      "title": "Randy Newman Debuts New Song About Taylor Swift",
+      "source": "Stereogum",
+      "date": "2026-12-10T15:58:33.000Z",
+      "artists": [
+        "Taylor Swift"
+      ],
+      "take": ""
+    },
+    {
+      "url": "https://www.nme.com/news/music/taylor-swift-attends-secret-randy-newman-show-in-la-where-he-debuts-new-song-about-her-3978463",
+      "title": "Taylor Swift attends secret Randy Newman show in LA – where he debuts new song about her",
+      "source": "NME",
+      "date": "2026-12-10T12:50:02.000Z",
+      "artists": [
+        "Taylor Swift"
+      ],
+      "take": ""
+    },
+    {
       "url": "https://www.rollingstone.com/music/music-news/randy-newman-taylor-swift-song-secret-show-los-angeles-1235673220/",
       "title": "Randy Newman Performs a Song About Taylor Swift at Secret Show in Los Angeles",
       "source": "Rolling Stone",
