@@ -2081,6 +2081,16 @@
 			]
 		},
 		{
+			"artist": "Stray Kids",
+			"title": "SKZ-Replay 2026 Pt.2",
+			"releaseDate": "2026-12-17",
+			"genre": "",
+			"label": "JYP, Republic",
+			"outlets": [
+				"Newsis"
+			]
+		},
+		{
 			"artist": "Robin Carolan",
 			"title": "Werwulf",
 			"releaseDate": "2026-12-18",
@@ -3342,6 +3352,16 @@
 			]
 		},
 		{
+			"artist": "Kojaque",
+			"title": "Room in the Elephant",
+			"releaseDate": "2027-02-12",
+			"genre": "",
+			"label": "",
+			"outlets": [
+				"Hot Press"
+			]
+		},
+		{
 			"artist": "Mamalarky",
 			"title": "Hover",
 			"releaseDate": "2027-02-12",
@@ -3469,6 +3489,16 @@
 			"label": "One Little Independent",
 			"outlets": [
 				"The Line of Best Fit"
+			]
+		},
+		{
+			"artist": "Bloom and Ruin (Efrim Manuel Menuck and Tashi Dorji)",
+			"title": "Two Liberations 2",
+			"releaseDate": "2027-02-15",
+			"genre": "",
+			"label": "The Garrote",
+			"outlets": [
+				"Exclaim!"
 			]
 		},
 		{
@@ -3992,6 +4022,16 @@
 			]
 		},
 		{
+			"artist": "Shout Out Louds",
+			"title": "...In Heaven",
+			"releaseDate": "2027-03-05",
+			"genre": "",
+			"label": "Arketyp",
+			"outlets": [
+				"The Line of Best Fit"
+			]
+		},
+		{
 			"artist": "Staind",
 			"title": "The Space Between the Darkness and the Light",
 			"releaseDate": "2027-03-05",
@@ -4319,6 +4359,16 @@
 			"label": "Rise",
 			"outlets": [
 				"Consequence"
+			]
+		},
+		{
+			"artist": "The Obsessed",
+			"title": "Live Fast, Love Hard, Die Free",
+			"releaseDate": "2027-03-19",
+			"genre": "",
+			"label": "Heavy Psych Sounds Records",
+			"outlets": [
+				"Blabbermouth.net"
 			]
 		},
 		{
