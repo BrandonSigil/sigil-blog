@@ -1981,6 +1981,16 @@
 			]
 		},
 		{
+			"artist": "Justice",
+			"title": "Grand Theft Auto VI: Original Score",
+			"releaseDate": "2026-12-11",
+			"genre": "",
+			"label": "Ed Banger, Because",
+			"outlets": [
+				"Billboard"
+			]
+		},
+		{
 			"artist": "Keaton Henson",
 			"title": "Versions",
 			"releaseDate": "2026-12-11",
@@ -2018,6 +2028,16 @@
 			"label": "Because Music",
 			"outlets": [
 				"Pitchfork"
+			]
+		},
+		{
+			"artist": "Ozzy Osbourne / Black Sabbath",
+			"title": "Back to the Beginning (Live)",
+			"releaseDate": "2026-12-11",
+			"genre": "",
+			"label": "Mercury Studios",
+			"outlets": [
+				"MusicWeek.net"
 			]
 		},
 		{
@@ -3742,6 +3762,16 @@
 			]
 		},
 		{
+			"artist": "Dream Theater",
+			"title": "Living the Dream: Live in Santiago",
+			"releaseDate": "2027-02-26",
+			"genre": "",
+			"label": "Inside Out",
+			"outlets": [
+				"The Music Universe"
+			]
+		},
+		{
 			"artist": "Jez Williams",
 			"title": "Life of Me and You",
 			"releaseDate": "2027-02-26",
@@ -4619,6 +4649,16 @@
 			"label": "",
 			"outlets": [
 				"Dork"
+			]
+		},
+		{
+			"artist": "Vulvarine",
+			"title": "Cosmic Coven",
+			"releaseDate": "2027-05-07",
+			"genre": "",
+			"label": "Napalm",
+			"outlets": [
+				"Distorted Sound Magazine"
 			]
 		},
 		{

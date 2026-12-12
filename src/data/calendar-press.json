@@ -1,11 +1,53 @@
 {
 	"_note": "Written by scripts/fetch-releases.mjs. Headlines naming calendar artists, for buzz.",
 	"stories": {
+		"https://consequence.net/2026/12/justice-grand-theft-auto-6-score-release/": {
+			"date": "2026-12-11",
+			"source": "Consequence",
+			"artists": [
+				"Justice"
+			]
+		},
+		"https://consequence.net/2026/12/mogwai-if-not-destroyed-true-release/": {
+			"date": "2026-12-11",
+			"source": "Consequence",
+			"artists": [
+				"Mogwai"
+			]
+		},
 		"https://stereogum.com/2535117/the-weeknd-michael-mcdonald-perform-their-gta-6-songs-at-the-game-awards-justice-drop-score-feat-djo-boys-noize-more/news/": {
 			"date": "2026-12-11",
 			"source": "Stereogum",
 			"artists": [
 				"Boys Noize"
+			]
+		},
+		"https://stereogum.com/2536450/squirrel-flower-shares-covers-of-bruce-springsteen-guided-by-voices-more/music/": {
+			"date": "2026-12-11",
+			"source": "Stereogum",
+			"artists": [
+				"Guided By Voices"
+			]
+		},
+		"https://www.nme.com/news/music/brits-2027-take-that-to-be-honoured-with-outstanding-contribution-to-music-award-3978586": {
+			"date": "2026-12-11",
+			"source": "NME",
+			"artists": [
+				"Take That"
+			]
+		},
+		"https://www.rollingstone.com/music/music-news/brandi-carlile-covers-friends-theme-ill-be-there-for-you-1235674371/": {
+			"date": "2026-12-11",
+			"source": "Rolling Stone",
+			"artists": [
+				"Brandi Carlile"
+			]
+		},
+		"https://www.rollingstone.com/music/music-news/imagine-dragons-lil-baby-dont-forget-where-you-came-from-1235674214/": {
+			"date": "2026-12-11",
+			"source": "Rolling Stone",
+			"artists": [
+				"Lil Baby"
 			]
 		},
 		"https://consequence.net/2026/12/the-obsessed-new-studio-album-single-abominations-wings/": {

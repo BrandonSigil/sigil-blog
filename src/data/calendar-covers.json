@@ -144,7 +144,7 @@
 		},
 		"arxx-sossexyorsad": {
 			"status": "missing",
-			"tried": "2026-12-05"
+			"tried": "2026-12-12"
 		},
 		"asia-indigo": {
 			"status": "found",
@@ -336,8 +336,9 @@
 			"tried": "2026-11-22"
 		},
 		"brandicarlileandimwithher-coatofmanycolors": {
-			"status": "missing",
-			"tried": "2026-12-05"
+			"status": "found",
+			"source": "deezer",
+			"tried": "2026-12-12"
 		},
 		"brandyclark-bird": {
 			"status": "found",
@@ -698,6 +699,11 @@
 			"status": "found",
 			"source": "itunes",
 			"tried": "2026-12-10"
+		},
+		"dreamtheater-livingthedreamliveinsantiago": {
+			"status": "found",
+			"source": "itunes",
+			"tried": "2026-12-12"
 		},
 		"dropkickmurphys-20thcenturypaddythesongsofshanemacgowan": {
 			"status": "missing",
@@ -1196,6 +1202,11 @@
 			"source": "itunes",
 			"tried": "2026-11-22"
 		},
+		"justice-grandtheftautovioriginalscore": {
+			"status": "found",
+			"source": "deezer",
+			"tried": "2026-12-12"
+		},
 		"kaceymusgraves-middleofnowherevol2texmextapes": {
 			"status": "found",
 			"source": "crate",
@@ -1471,7 +1482,7 @@
 		},
 		"maxoandfeardorian-10years": {
 			"status": "missing",
-			"tried": "2026-12-05"
+			"tried": "2026-12-12"
 		},
 		"meisemones-howl": {
 			"status": "found",
@@ -1637,7 +1648,7 @@
 		},
 		"oceansatealaska-purge": {
 			"status": "missing",
-			"tried": "2026-12-05"
+			"tried": "2026-12-12"
 		},
 		"odette-blink": {
 			"status": "found",
@@ -1690,6 +1701,11 @@
 			"status": "found",
 			"source": "crate",
 			"tried": "2026-11-22"
+		},
+		"ozzyosbourneblacksabbath-backtothebeginninglive": {
+			"status": "found",
+			"source": "deezer",
+			"tried": "2026-12-12"
 		},
 		"pagemcconnell-dirtykeys": {
 			"status": "found",
@@ -1790,7 +1806,7 @@
 		},
 		"project86-omniptiii": {
 			"status": "missing",
-			"tried": "2026-12-05"
+			"tried": "2026-12-12"
 		},
 		"prong-prong": {
 			"status": "found",
@@ -2080,7 +2096,7 @@
 		},
 		"southarcade-welcome2therealworld": {
 			"status": "missing",
-			"tried": "2026-12-05"
+			"tried": "2026-12-12"
 		},
 		"spanishlovesongs-futurenausea": {
 			"status": "found",
@@ -2102,7 +2118,7 @@
 		},
 		"starset-revelations": {
 			"status": "missing",
-			"tried": "2026-12-05"
+			"tried": "2026-12-12"
 		},
 		"stephenwilsonjr-impressinofahumanchildrenofthecrnerman": {
 			"status": "found",
@@ -2178,7 +2194,7 @@
 		},
 		"tangerinedream-level": {
 			"status": "missing",
-			"tried": "2026-12-05"
+			"tried": "2026-12-12"
 		},
 		"tashsultana-sonicalchemy": {
 			"status": "missing",
@@ -2302,12 +2318,13 @@
 			"tried": "2026-11-22"
 		},
 		"twentyonepilots-supercyclelive": {
-			"status": "missing",
-			"tried": "2026-12-05"
+			"status": "found",
+			"source": "itunes",
+			"tried": "2026-12-12"
 		},
 		"twilightsad-inhospitablehospital": {
 			"status": "missing",
-			"tried": "2026-12-05"
+			"tried": "2026-12-12"
 		},
 		"twistedteens-holycrosstigers": {
 			"status": "found",
@@ -2351,6 +2368,10 @@
 		"vivii-ithoughtiwouldbesomewhereelsebynow": {
 			"status": "missing",
 			"tried": "2026-12-06"
+		},
+		"vulvarine-cosmiccoven": {
+			"status": "missing",
+			"tried": "2026-12-12"
 		},
 		"vybzkartel-sun": {
 			"status": "missing",
