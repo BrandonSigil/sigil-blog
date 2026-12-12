@@ -2,6 +2,16 @@
   "_note": "Written by scripts/fetch-news.mjs. Add a one-line \"take\" to any story by hand; it is kept on later runs. Set \"hidden\": true to hide a story that matched the wrong artist (deleting it would let it come back while it is still in its feed); add the artist to \"ignore\" in news-sources.json if it keeps happening.",
   "items": [
     {
+      "url": "https://stereogum.com/2536105/j-cole-shares-three-previously-unreleased-songs-on-4-your-eyez-only-10th-anniversary-edition/music/",
+      "title": "J. Cole Shares Three Previously Unreleased Songs On 4 Your Eyez Only 10th Anniversary Edition",
+      "source": "Stereogum",
+      "date": "2026-12-11T17:31:15.000Z",
+      "artists": [
+        "J. Cole"
+      ],
+      "take": ""
+    },
+    {
       "url": "https://pitchfork.com/story/randy-newman-wrote-a-song-about-taylor-swift/",
       "title": "Randy Newman Wrote a Song About Taylor Swift",
       "source": "Pitchfork",
