@@ -2,6 +2,16 @@
   "_note": "Written by scripts/fetch-news.mjs. Add a one-line \"take\" to any story by hand; it is kept on later runs. Set \"hidden\": true to hide a story that matched the wrong artist (deleting it would let it come back while it is still in its feed); add the artist to \"ignore\" in news-sources.json if it keeps happening.",
   "items": [
     {
+      "url": "https://www.rollingstone.com/music/music-news/tracy-marander-kurt-cobain-girlfriend-bleach-cover-dead-1235662081/",
+      "title": "Tracy Marander, ‘The Unsung Hero of Nirvana’ Who Photographed ‘Bleach’ Cover, Dead at 61",
+      "source": "Rolling Stone",
+      "date": "2026-12-12T23:58:12.000Z",
+      "artists": [
+        "Nirvana"
+      ],
+      "take": ""
+    },
+    {
       "url": "https://stereogum.com/2536105/j-cole-shares-three-previously-unreleased-songs-on-4-your-eyez-only-10th-anniversary-edition/music/",
       "title": "J. Cole Shares Three Previously Unreleased Songs On 4 Your Eyez Only 10th Anniversary Edition",
       "source": "Stereogum",
