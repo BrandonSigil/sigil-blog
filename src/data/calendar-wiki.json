@@ -1514,6 +1514,14 @@
 			"outlets": []
 		},
 		{
+			"artist": "Various artists",
+			"title": "Grand Theft Auto VI: The Album",
+			"releaseDate": "2026-11-20",
+			"genre": "",
+			"label": "Atlantic",
+			"outlets": []
+		},
+		{
 			"artist": "Wolf",
 			"title": "Hour of the Wolf",
 			"releaseDate": "2026-11-20",
@@ -1568,7 +1576,7 @@
 			"title": "Only Number Ones",
 			"releaseDate": "2026-11-27",
 			"genre": "",
-			"label": "Parlophone",
+			"label": "East West",
 			"outlets": [
 				"The Independent"
 			]
@@ -1886,11 +1894,9 @@
 			"artist": "Morphine",
 			"title": "Cocoon",
 			"releaseDate": "2026-12-04",
-			"genre": "",
+			"genre": "Alternative rock",
 			"label": "Partisan",
-			"outlets": [
-				"Stereogum"
-			]
+			"outlets": []
 		},
 		{
 			"artist": "Parkway Drive",
@@ -3682,6 +3688,16 @@
 			]
 		},
 		{
+			"artist": "Stove God Cooks",
+			"title": "All This for Me?",
+			"releaseDate": "2027-02-19",
+			"genre": "",
+			"label": "Babygrande, Warner",
+			"outlets": [
+				"Stereogum"
+			]
+		},
+		{
 			"artist": "Tash Sultana",
 			"title": "Sonic Alchemy",
 			"releaseDate": "2027-02-19",
@@ -4042,6 +4058,16 @@
 			]
 		},
 		{
+			"artist": "Mavis",
+			"title": "Chrysalis",
+			"releaseDate": "2027-03-05",
+			"genre": "",
+			"label": "Arising Empire",
+			"outlets": [
+				"Distorted Sound Magazine"
+			]
+		},
+		{
 			"artist": "Paloma Faith",
 			"title": "In Full Colour!",
 			"releaseDate": "2027-03-05",
@@ -4299,6 +4325,16 @@
 			"label": "Napalm",
 			"outlets": [
 				"Consequence"
+			]
+		},
+		{
+			"artist": "Enforcer",
+			"title": "Metal Commandments",
+			"releaseDate": "2027-03-19",
+			"genre": "",
+			"label": "Napalm",
+			"outlets": [
+				"Distorted Sound Magazine"
 			]
 		},
 		{
