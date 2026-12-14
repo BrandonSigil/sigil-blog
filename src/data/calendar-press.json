@@ -1,6 +1,20 @@
 {
 	"_note": "Written by scripts/fetch-releases.mjs. Headlines naming calendar artists, for buzz.",
 	"stories": {
+		"https://pitchfork.com/story/bruce-springsteen-mick-jagger-michael-stipe-and-patti-smith-play-nyc-show/": {
+			"date": "2026-12-13",
+			"source": "Pitchfork",
+			"artists": [
+				"Patti Smith"
+			]
+		},
+		"https://www.nme.com/news/music/watch-jamie-t-bring-out-suggs-kate-nash-carl-barat-and-hugo-white-at-wembley-3978718": {
+			"date": "2026-12-13",
+			"source": "NME",
+			"artists": [
+				"Kate Nash"
+			]
+		},
 		"https://consequence.net/2026/12/justice-grand-theft-auto-6-score-release/": {
 			"date": "2026-12-11",
 			"source": "Consequence",

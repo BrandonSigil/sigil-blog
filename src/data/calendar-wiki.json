@@ -1686,11 +1686,8 @@
 			"title": "Anemoia",
 			"releaseDate": "2026-11-27",
 			"genre": "",
-			"label": "Immortal, Believe",
-			"outlets": [
-				"Rock Sound",
-				"Blunt"
-			]
+			"label": "Immortal Music Group, Believe Music",
+			"outlets": []
 		},
 		{
 			"artist": "PeelingFlesh",
@@ -1990,11 +1987,9 @@
 			"artist": "Justice",
 			"title": "Grand Theft Auto VI: Original Score",
 			"releaseDate": "2026-12-11",
-			"genre": "",
+			"genre": "Electronic",
 			"label": "Ed Banger, Because",
-			"outlets": [
-				"Billboard"
-			]
+			"outlets": []
 		},
 		{
 			"artist": "Keaton Henson",
