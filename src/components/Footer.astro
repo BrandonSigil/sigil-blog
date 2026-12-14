@@ -5,7 +5,7 @@ import { SIGIL_PLAYLIST_URL, SITE_LOCATION, SITE_TITLE } from '../consts';
 const today = new Date();
 ---
 
-<footer>
+<footer class="desk-footer" id="footer">
 	<div class="footer-inner">
 		<div class="footer-brand">
 			<a href="/" class="footer-logo">
@@ -16,22 +16,20 @@ const today = new Date();
 			</p>
 		</div>
 
-		<div class="footer-col">
+		<nav class="footer-col" aria-label="Explore Sigil">
 			<h4>Explore</h4>
 			<ul>
 				<li><a href="/blog">Issues</a></li>
 				<li><a href="/albums">Album Index</a></li>
 				<li><a href="/artists">Artists</a></li>
 				<li><a href="/genres">Genres</a></li>
-				{/* <li><a href="/news">In the News</a></li> */}
 			</ul>
-		</div>
+		</nav>
 
-		<div class="footer-col">
+		<nav class="footer-col" aria-label="Calendar and feeds">
 			<h4>Calendar & Feeds</h4>
 			<ul>
 				<li><a href="/calendar">Release Calendar</a></li>
-				<li><a href="/releases.ics">Calendar Feed (.ics)</a></li>
 				<li><a href="/rss.xml">RSS Feed</a></li>
 				<li>
 					<a href={SIGIL_PLAYLIST_URL} target="_blank" rel="noopener noreferrer">Sigil Picks on Spotify ↗</a>
@@ -39,7 +37,7 @@ const today = new Date();
 				<li><a href="/search">Search</a></li>
 				<li><a href="/about">About</a></li>
 			</ul>
-		</div>
+		</nav>
 	</div>
 
 	<div class="footer-bottom">
@@ -49,36 +47,37 @@ const today = new Date();
 </footer>
 
 <style>
-	footer {
-		border-top: 1px solid var(--green);
-		margin-top: 5.5rem;
-		padding: 3.5rem 1.5rem 2rem;
-		background: var(--paper-card);
+	.desk-footer {
+		margin-top: auto;
+		border-top: 1px solid var(--ink);
+		padding: clamp(2.25rem, 4vw, 3.5rem) clamp(1rem, 2.5vw, 2.5rem) 1.85rem;
+		background: var(--surface);
 	}
 
 	.footer-inner {
-		max-width: 1200px;
+		max-width: 1220px;
 		margin: 0 auto;
 		display: grid;
 		grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.85fr) minmax(0, 0.85fr);
 		gap: 3rem;
-		padding-bottom: 2.5rem;
+		padding-bottom: 2.25rem;
 		border-bottom: 1px solid var(--rule);
 	}
 
 	.footer-logo {
 		display: inline-block;
-		margin-bottom: 1rem;
+		margin-bottom: 0.9rem;
 	}
 
 	.footer-logo img {
-		height: 2rem;
+		height: 1.9rem;
 		width: auto;
 	}
 
 	.footer-colophon {
 		margin: 0;
-		font-size: 15px;
+		font-family: var(--font-sans);
+		font-size: 14.5px;
 		line-height: 1.6;
 		color: var(--ink-soft);
 		max-width: 40ch;
@@ -91,7 +90,7 @@ const today = new Date();
 		text-transform: uppercase;
 		letter-spacing: 0.13em;
 		color: var(--green);
-		margin: 0 0 1rem;
+		margin: 0 0 0.9rem;
 	}
 
 	.footer-col ul {
@@ -100,7 +99,7 @@ const today = new Date();
 		margin: 0;
 		display: flex;
 		flex-direction: column;
-		gap: 0.5rem;
+		gap: 0.48rem;
 	}
 
 	.footer-col li {
@@ -109,8 +108,10 @@ const today = new Date();
 
 	.footer-col a {
 		color: var(--ink);
-		font-size: 15px;
+		font-family: var(--font-sans);
+		font-size: 14.5px;
 		font-weight: 400;
+		text-decoration: none;
 	}
 
 	.footer-col a:hover {
@@ -120,17 +121,18 @@ const today = new Date();
 	}
 
 	.footer-bottom {
-		max-width: 1200px;
-		margin: 1.5rem auto 0;
+		max-width: 1220px;
+		margin: 1.35rem auto 0;
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
 		flex-wrap: wrap;
 		gap: 0.75rem;
 		font-family: var(--font-mono);
-		font-size: 11.5px;
+		font-size: 11px;
 		color: var(--gray);
-		letter-spacing: 0.04em;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
 	}
 
 	.footer-bottom p {
@@ -138,8 +140,8 @@ const today = new Date();
 	}
 
 	@media (max-width: 768px) {
-		footer {
-			padding: 2.5rem 1rem 1.75rem;
+		.desk-footer {
+			padding: 2.25rem 1rem 1.6rem;
 		}
 
 		.footer-inner {

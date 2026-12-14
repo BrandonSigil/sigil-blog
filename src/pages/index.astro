@@ -1,16 +1,16 @@
 ---
 import { Image } from 'astro:assets';
+import ArtifactCover from '../components/ArtifactCover.astro';
 import BaseHead from '../components/BaseHead.astro';
+import CollageCard from '../components/CollageCard.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
-// import NewsList from '../components/NewsList.astro';
 import NewsletterStrip from '../components/NewsletterStrip.astro';
 import NmfPoster from '../components/NmfPoster.astro';
-import PostCard from '../components/PostCard.astro';
 import UpcomingStrip from '../components/UpcomingStrip.astro';
-import { SITE_AUTHOR, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
-// import { getNews } from '../lib/news';
+import { SITE_AUTHOR, SITE_DESCRIPTION, SITE_LOCATION, SITE_TITLE } from '../consts';
+import { getPostArtifactSpec } from '../lib/artifacts';
 import {
 	categoryLabel,
 	estimateReadTime,
@@ -26,38 +26,83 @@ import {
 } from '../lib/music';
 
 const posts = await getPublishedPosts();
-const featured = posts[0];
-const desktopPosts = posts.slice(1, 5);
-const recentGridPosts = posts.slice(1, 7);
-
-const featuredCat = featured ? inferCategory(featured) : 'nmf';
-const featuredParsed = featured && featuredCat === 'nmf' ? parseNmfPost(featured) : null;
-const featuredSpotlight = featured ? getSpotlightCover(featured) : undefined;
-const featuredPicks = featuredParsed?.albums.slice(0, 4) ?? [];
-
-const latestNmf = posts.find((p) => inferCategory(p) === 'nmf');
-const latestPicks = latestNmf ? parseNmfPost(latestNmf).albums : [];
-const isCrateCarousel = latestPicks.length > 4;
-
+const nmfPosts = posts.filter((p) => inferCategory(p) === 'nmf');
 const allCratePicks = await getAllCratePicks();
+const upcoming = await getUpcomingReleases();
+const nextDrop = upcoming[0];
+const nextDropParts = nextDrop ? formatAbbrevDate(nextDrop.releaseDate).split(' ') : ['DEC.', '11'];
+
+const leadIssue = posts[0];
+const secondIssue = nmfPosts.find((p) => p.id !== leadIssue?.id) ?? posts[1];
+const thirdIssue = nmfPosts.find((p) => p.id !== leadIssue?.id && p.id !== secondIssue?.id) ?? posts[2];
+const listPost = posts.find((p) => inferCategory(p) === 'list' && p.id !== leadIssue?.id) ?? posts[4];
+const quietIssue =
+	posts.find((p) => /quiet weeks/i.test(p.data.title)) ?? nmfPosts[4] ?? posts[5];
+
+const leadCat = leadIssue ? inferCategory(leadIssue) : 'nmf';
+const leadParsed = leadIssue && leadCat === 'nmf' ? parseNmfPost(leadIssue) : null;
+const leadPicks = leadParsed?.albums ?? [];
+const leadMosaic = leadIssue ? getPostCoverMosaic(leadIssue) : [];
+const leadSpotlight = leadIssue ? getSpotlightCover(leadIssue) : undefined;
+const leadSpec = leadIssue ? getPostArtifactSpec(leadIssue, leadMosaic.length > 0, 'zine') : null;
+
+const secondSpotlight = secondIssue ? getSpotlightCover(secondIssue) : undefined;
+const secondMosaic = secondIssue ? getPostCoverMosaic(secondIssue) : [];
+const secondSpec = secondIssue ? getPostArtifactSpec(secondIssue, secondMosaic.length > 0, 'zine') : null;
+
+const thirdSpotlight = thirdIssue ? getSpotlightCover(thirdIssue) : undefined;
+const thirdMosaic = thirdIssue ? getPostCoverMosaic(thirdIssue) : [];
+const thirdSpec = thirdIssue ? getPostArtifactSpec(thirdIssue, thirdMosaic.length > 0, 'poster') : null;
+
+const spotlightPick1 = leadPicks[0];
+const spotlightPick2 = leadPicks[1] ?? allCratePicks[1];
+const spotlightPick3 = leadPicks[2] ?? allCratePicks[2];
+
+const usedIds = new Set(
+	[leadIssue?.id, secondIssue?.id, thirdIssue?.id, listPost?.id, quietIssue?.id].filter(Boolean),
+);
+const remainingPosts = posts.filter((p) => !usedIds.has(p.id));
+const vinylShowcaseIssue = remainingPosts[0];
+const wideBannerIssue = remainingPosts[1];
+
 const crateFolderThumbs = allCratePicks
 	.map((p) => p.image)
 	.filter((img): img is NonNullable<typeof img> => Boolean(img))
 	.slice(0, 3);
 
-const upcoming = await getUpcomingReleases();
-const nextDrop = upcoming[0];
-const nextDropParts = nextDrop ? formatAbbrevDate(nextDrop.releaseDate).split(' ') : ['Dec.', '4'];
-// const latestNews = (await getNews()).slice(0, 6);
-
-const desktopItems = desktopPosts.map((post) => {
-	const covers = getPostCoverMosaic(post).slice(0, 3);
-	const fallback = inferCategory(post) !== 'nmf' && post.data.heroImage ? [post.data.heroImage] : [];
+function pickLabelLines(artist: string, album: string): { lines: string[]; accent: string } {
+	const albumWords = album.toUpperCase().split(/\s+/).filter(Boolean);
+	if (albumWords.length <= 2) {
+		return { lines: [artist.toUpperCase()], accent: album.toUpperCase() };
+	}
 	return {
-		post,
-		stack: covers.length > 0 ? covers : fallback,
+		lines: [albumWords.slice(0, 2).join(' '), albumWords.slice(2, 4).join(' ')],
+		accent: artist.toUpperCase(),
 	};
-});
+}
+
+const pick1Labels = spotlightPick1
+	? pickLabelLines(spotlightPick1.artist, spotlightPick1.album)
+	: { lines: ['THIS WEEK'], accent: 'SPINNING' };
+const pick2Labels = spotlightPick2
+	? pickLabelLines(spotlightPick2.artist, spotlightPick2.album)
+	: { lines: ['CRATE'], accent: 'PICK' };
+const pick3Labels = spotlightPick3
+	? pickLabelLines(spotlightPick3.artist, spotlightPick3.album)
+	: { lines: ['IN THE'], accent: 'CRATE' };
+
+const listSpec = listPost ? getPostArtifactSpec(listPost, false, 'torn') : null;
+const quietSpec = quietIssue ? getPostArtifactSpec(quietIssue, false, 'folder') : null;
+
+const vinylCovers = vinylShowcaseIssue ? getPostCoverMosaic(vinylShowcaseIssue) : [];
+const vinylSpec = vinylShowcaseIssue
+	? getPostArtifactSpec(vinylShowcaseIssue, vinylCovers.length > 0, 'vinyl')
+	: null;
+
+const wideCovers = wideBannerIssue ? getPostCoverMosaic(wideBannerIssue) : [];
+const wideSpec = wideBannerIssue
+	? getPostArtifactSpec(wideBannerIssue, wideCovers.length > 0, 'contact')
+	: null;
 
 const siteUrl = Astro.site?.href ?? 'https://sigil.studio';
 const structuredData = [
@@ -87,190 +132,146 @@ const structuredData = [
 <!doctype html>
 <html lang="en">
 	<head>
-		<style is:inline>html, body { background-color: #396e3a; }</style>
 		<BaseHead
 			title={`${SITE_TITLE} — New Music Friday, Album Reviews & Release Calendar`}
 			description={SITE_DESCRIPTION}
 			structuredData={structuredData}
 		/>
 		<style>
-			body {
-				background: var(--bg);
+			.collage-section {
+				margin: 0;
+				padding: clamp(1rem, 2.5vw, 2.5rem);
 			}
 
-			/* Tactile Green Desktop Hero: Featured Window LEFT + Desktop Icons RIGHT */
-			.hero {
-				position: relative;
-				width: 100%;
-				min-height: min(82svh, 680px);
-				background-color: #396e3a;
-				display: grid;
-				place-items: center;
-				padding: 6.25rem 1.5rem 3.25rem;
-				overflow: hidden;
+			/* Full-Width Featured Hero Header (imagery LEFT + heading/copy RIGHT) */
+			.hero-feature-band {
+				padding-top: 1.55rem;
+				margin-bottom: clamp(1.35rem, 2.6vw, 2.4rem);
 			}
 
-			.hero-scene {
-				position: absolute;
-				inset: 0;
-				background: radial-gradient(circle at 42% 45%, #4a8249 0%, #396e3a 58%, #2c592e 100%);
-			}
-
-			.hero::before {
-				content: '';
-				position: absolute;
-				inset: 0;
-				z-index: 4;
-				background-image: radial-gradient(rgba(182, 232, 178, 0.14) 1px, transparent 1px);
-				background-size: 16px 16px;
-				pointer-events: none;
-			}
-
-			.hero::after {
-				content: '';
-				position: absolute;
-				inset: 0;
-				z-index: 5;
-				background-image: url('/noise-sigil-white.png');
-				background-repeat: repeat;
-				opacity: 0.26;
-				pointer-events: none;
-				mix-blend-mode: screen;
-			}
-
-			.desk {
-				--d-ink: #245224;
-				--d-paper: #f7f6f1;
-				position: relative;
-				z-index: 10;
-				width: min(100%, 1180px);
-				display: grid;
-				grid-template-columns: minmax(0, 1fr) 252px;
-				gap: 2.25rem;
-				align-items: center;
-			}
-
-			/* Classic Mac OS System 7 Featured Window */
-			.desk-window {
+			.hero-window {
 				position: relative;
 				display: block;
 				width: 100%;
-				color: var(--d-ink);
+				color: var(--ink);
 				text-decoration: none;
-				background: var(--d-paper);
-				border: 2px solid var(--d-ink);
-				border-radius: 0 7px 7px 7px;
-				box-shadow:
-					8px 8px 0 rgba(22, 60, 22, 0.36),
-					0 20px 40px -14px rgba(10, 32, 12, 0.35);
-				font-family: var(--font-mono);
+				background: var(--surface);
+				border: 1.5px solid var(--ink);
+				border-radius: 0 5px 5px 5px;
+				box-shadow: 5px 5px 0 var(--ink);
 				transition:
 					transform var(--dur-base) var(--ease-out),
 					box-shadow var(--dur-base) var(--ease-out);
 			}
 
 			@media (hover: hover) and (pointer: fine) {
-				.desk-window:hover,
-				.desk-window:focus-visible {
-					transform: translateY(-2px);
-					box-shadow:
-						10px 10px 0 rgba(18, 52, 18, 0.44),
-						0 28px 48px -14px rgba(10, 32, 12, 0.42);
+				.hero-window:hover,
+				.hero-window:focus-visible {
+					transform: translate(-2px, -2px);
+					box-shadow: 7px 7px 0 var(--ink);
 					transition-duration: var(--dur-fast);
+				}
+
+				.hero-window:hover .hero-art :global(.poster-art-wrap img) {
+					transform: scale(1.025);
 				}
 			}
 
-			.desk-window:active {
-				transform: scale(0.992);
+			.hero-window:active {
+				transform: translate(2px, 2px);
+				box-shadow: 2px 2px 0 var(--ink);
 				transition-duration: var(--dur-press);
 			}
 
-			.desk-window:focus-visible {
-				outline: 2px solid #ffffff;
+			.hero-window:focus-visible {
+				outline: 2px solid var(--green);
 				outline-offset: 4px;
 			}
 
-			.desk-tab {
+			.hero-tab {
 				position: absolute;
-				left: -2px;
+				left: -1.5px;
 				bottom: 100%;
-				padding: 0.28rem 1rem 0.18rem 0.78rem;
-				background: var(--d-paper);
-				border: 2px solid var(--d-ink);
+				padding: 0.24rem 0.95rem 0.16rem 0.72rem;
+				background: var(--surface);
+				border: 1.5px solid var(--ink);
 				border-bottom: none;
-				border-radius: 6px 14px 0 0;
-				font-size: 11px;
+				border-radius: 5px 12px 0 0;
+				font-family: var(--font-mono);
+				font-size: 10.5px;
 				font-weight: 500;
 				letter-spacing: 0.14em;
 				text-transform: uppercase;
 				line-height: 1.4;
+				color: var(--ink);
 			}
 
-			.desk-titlebar {
+			.hero-titlebar {
 				display: flex;
 				align-items: center;
-				gap: 0.6rem;
-				height: 2rem;
-				padding: 0 0.6rem;
-				border-bottom: 1.5px solid var(--d-ink);
+				gap: 0.65rem;
+				height: 1.95rem;
+				padding: 0 0.65rem;
+				border-bottom: 1.5px solid var(--ink);
+				background: var(--bg);
 			}
 
-			.desk-box {
+			.hero-box {
 				flex: none;
-				width: 0.74rem;
-				height: 0.74rem;
-				border: 1.5px solid var(--d-ink);
-				background: var(--d-paper);
+				width: 0.7rem;
+				height: 0.7rem;
+				border: 1.5px solid var(--ink);
+				background: var(--surface);
 			}
 
-			.desk-stripes {
+			.hero-stripes {
 				flex: 1;
-				height: 0.74rem;
-				background: repeating-linear-gradient(to bottom, var(--d-ink) 0 1px, transparent 1px 4px);
+				height: 0.7rem;
+				background: repeating-linear-gradient(to bottom, var(--ink) 0 1px, transparent 1px 4px);
+				opacity: 0.75;
 			}
 
-			.desk-name {
+			.hero-bar-name {
 				flex: none;
-				font-size: 11.5px;
+				font-family: var(--font-mono);
+				font-size: 11px;
 				font-weight: 500;
-				letter-spacing: 0.04em;
+				letter-spacing: 0.06em;
+				text-transform: uppercase;
 				white-space: nowrap;
+				color: var(--ink);
 			}
 
-			.desk-body {
+			.hero-body {
 				display: grid;
 				grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
 			}
 
-			.desk-art {
-				border-right: 1.5px solid var(--d-ink);
+			.hero-art {
+				border-right: 1.5px solid var(--ink);
 				aspect-ratio: 16 / 10;
 				overflow: hidden;
 				background: #0f110f;
 			}
 
-			.desk-art > :global(img) {
+			.hero-art > :global(img) {
 				width: 100%;
 				height: 100%;
 				object-fit: cover;
 			}
 
-			@media (hover: hover) and (pointer: fine) {
-				.desk-window:hover .desk-art :global(.poster-art-wrap img) {
-					transform: scale(1.025);
-				}
-			}
-
-			.desk-copy {
+			.hero-copy {
 				display: flex;
 				flex-direction: column;
 				justify-content: center;
-				gap: 0.65rem;
-				padding: clamp(1.1rem, 2.2vw, 1.65rem);
+				gap: 0.85rem;
+				padding: clamp(1.35rem, 2.8vw, 2.5rem);
 				min-width: 0;
+				background: var(--surface);
 			}
 
-			.desk-kicker {
+			.hero-kicker {
+				font-family: var(--font-mono);
 				font-size: 11px;
 				font-weight: 500;
 				letter-spacing: 0.13em;
@@ -278,887 +279,673 @@ const structuredData = [
 				color: var(--green);
 			}
 
-			.desk-title {
+			.hero-title {
 				margin: 0;
 				font-family: var(--font-display);
-				font-size: clamp(1.55rem, 2.6vw, 2.25rem);
+				font-size: clamp(1.75rem, 3.1vw, 2.85rem);
 				font-weight: 700;
 				line-height: 0.96;
 				letter-spacing: -0.04em;
-				color: var(--d-ink);
+				color: var(--ink);
 			}
 
-			.desk-desc {
+			.hero-desc {
 				margin: 0;
 				font-family: var(--font-sans);
-				font-size: 15px;
+				font-size: clamp(0.95rem, 1.15vw, 1.04rem);
 				line-height: 1.58;
-				color: #3c4a40;
+				color: var(--ink-soft);
 				display: -webkit-box;
 				-webkit-box-orient: vertical;
 				-webkit-line-clamp: 3;
 				overflow: hidden;
 			}
 
-			.desk-footer-row {
+			.hero-footer-row {
 				display: flex;
 				align-items: center;
 				justify-content: space-between;
-				gap: 0.75rem;
-				margin-top: 0.35rem;
+				gap: 0.85rem;
+				margin-top: 0.45rem;
+				flex-wrap: wrap;
 			}
 
-			.desk-open {
+			.hero-open {
 				display: inline-flex;
 				align-items: center;
-				gap: 0.35rem;
-				padding: 0.42rem 0.9rem;
-				border: 1.5px solid var(--d-ink);
-				border-radius: 5px;
-				background: var(--d-paper);
-				box-shadow: 3px 3px 0 var(--d-ink);
+				gap: 0.4rem;
+				padding: 0.48rem 1rem;
+				border: 1.5px solid var(--ink);
+				border-radius: 4px;
+				background: var(--surface);
+				box-shadow: 3px 3px 0 var(--ink);
+				font-family: var(--font-mono);
 				font-size: 12px;
 				font-weight: 500;
-				letter-spacing: 0.04em;
-				transition: background 0.14s ease, color 0.14s ease;
-			}
-
-			.desk-window:hover .desk-open {
-				background: var(--d-ink);
-				color: var(--d-paper);
-			}
-
-			.desk-mini-covers {
-				display: flex;
-				align-items: center;
-			}
-
-			.desk-mini-covers :global(img) {
-				width: 26px;
-				height: 26px;
-				border-radius: 3px;
-				object-fit: cover;
-				border: 1.5px solid var(--d-ink);
-				margin-left: -6px;
-			}
-
-			.desk-mini-covers :global(img:first-child) {
-				margin-left: 0;
-			}
-
-			.desk-status {
-				display: flex;
-				justify-content: space-between;
-				gap: 1rem;
-				padding: 0.34rem 0.75rem;
-				border-top: 1.5px solid var(--d-ink);
-				font-size: 11px;
-				letter-spacing: 0.04em;
-				color: #3c4a40;
-				white-space: nowrap;
-				overflow: hidden;
-			}
-
-			.desk-status span:last-child {
-				overflow: hidden;
-				text-overflow: ellipsis;
-			}
-
-			/* Right-side Mac Desktop Icons Grid (stacked images + peeking folder + calendar) */
-			.desk-icons {
-				display: grid;
-				grid-template-columns: repeat(2, minmax(0, 1fr));
-				gap: 1.35rem 0.9rem;
-				list-style: none;
-				margin: 0;
-				padding: 0;
-				align-content: center;
-			}
-
-			.desk-icons li {
-				margin: 0;
-				min-width: 0;
-			}
-
-			.desk-file {
-				display: flex;
-				flex-direction: column;
-				align-items: center;
-				gap: 0.5rem;
-				color: #ffffff;
-				text-decoration: none;
-			}
-
-			.desk-icon-stage {
-				position: relative;
-				width: 64px;
-				height: 60px;
-				display: grid;
-				place-items: center;
-			}
-
-			/* Stacked image desktop icon (albums fanned like desktop photos) */
-			.img-stack {
-				position: relative;
-				width: 52px;
-				height: 52px;
-			}
-
-			.img-stack-card {
-				position: absolute;
-				inset: 0;
-				border-radius: 4px;
-				overflow: hidden;
-				background: var(--d-paper);
-				border: 1.5px solid var(--d-ink);
-				box-shadow: 0 2px 6px rgba(12, 28, 16, 0.28);
-				transition:
-					transform 240ms var(--ease-out),
-					box-shadow 220ms var(--ease-out);
-			}
-
-			.img-stack-card :global(img) {
-				width: 100%;
-				height: 100%;
-				object-fit: cover;
-			}
-
-			.img-stack-card.layer-2 {
-				transform: translate(-6px, -4px) rotate(-8deg);
-				transition-delay: 40ms;
-				z-index: 1;
-			}
-
-			.img-stack-card.layer-1 {
-				transform: translate(6px, -2px) rotate(7deg);
-				transition-delay: 20ms;
-				z-index: 2;
-			}
-
-			.img-stack-card.layer-0 {
-				transform: translate(0, 2px) rotate(-1deg);
-				z-index: 3;
-				box-shadow: 0 4px 10px rgba(12, 28, 16, 0.34);
-			}
-
-			@media (hover: hover) and (pointer: fine) {
-				.desk-file:hover .img-stack-card.layer-2 {
-					transform: translate(-11px, -7px) rotate(-13deg);
-				}
-
-				.desk-file:hover .img-stack-card.layer-1 {
-					transform: translate(11px, -5px) rotate(11deg);
-				}
-
-				.desk-file:hover .img-stack-card.layer-0 {
-					transform: translate(0, -1px) rotate(0deg);
-					box-shadow: 0 8px 18px rgba(12, 28, 16, 0.38);
-				}
-			}
-
-			/* Desktop folder icon with album sleeves peeking out from inside */
-			.folder-stack {
-				position: relative;
-				width: 60px;
-				height: 52px;
-				filter: drop-shadow(3px 3px 0 rgba(12, 28, 16, 0.44));
-			}
-
-			.folder-back {
-				position: absolute;
-				left: 0;
-				right: 0;
-				bottom: 0;
-				height: 44px;
-				background: #d8d5c9;
-				border: 1.5px solid var(--d-ink);
-				border-radius: 3px;
-			}
-
-			.folder-back::before {
-				content: '';
-				position: absolute;
-				left: -1.5px;
-				bottom: 100%;
-				width: 24px;
-				height: 7px;
-				background: #d8d5c9;
-				border: 1.5px solid var(--d-ink);
-				border-bottom: none;
-				border-radius: 3px 6px 0 0;
-			}
-
-			.folder-peek {
-				position: absolute;
-				width: 28px;
-				height: 28px;
-				border-radius: 3px;
-				overflow: hidden;
-				border: 1.5px solid var(--d-ink);
-				background: #ffffff;
-				transition: transform 240ms var(--ease-out);
-			}
-
-			.folder-peek :global(img) {
-				width: 100%;
-				height: 100%;
-				object-fit: cover;
-			}
-
-			.folder-peek.p0 {
-				left: 5px;
-				top: 6px;
-				transform: rotate(-9deg);
-				transition-delay: 0ms;
-				z-index: 2;
-			}
-
-			.folder-peek.p1 {
-				left: 16px;
-				top: 2px;
-				transform: rotate(2deg);
-				transition-delay: 25ms;
-				z-index: 3;
-			}
-
-			.folder-peek.p2 {
-				right: 5px;
-				top: 7px;
-				transform: rotate(10deg);
-				transition-delay: 50ms;
-				z-index: 2;
-			}
-
-			@media (hover: hover) and (pointer: fine) {
-				.desk-file:hover .folder-peek.p0 {
-					transform: translate(-3px, -7px) rotate(-13deg);
-				}
-
-				.desk-file:hover .folder-peek.p1 {
-					transform: translate(0, -9px) rotate(0deg);
-				}
-
-				.desk-file:hover .folder-peek.p2 {
-					transform: translate(3px, -7px) rotate(14deg);
-				}
-			}
-
-			.folder-front {
-				position: absolute;
-				left: 0;
-				right: 0;
-				bottom: 0;
-				height: 31px;
-				background: var(--d-paper);
-				border: 1.5px solid var(--d-ink);
-				border-radius: 3px;
-				z-index: 4;
-				display: flex;
-				align-items: center;
-				justify-content: center;
-				font-family: var(--font-mono);
-				font-size: 9px;
-				font-weight: 500;
-				letter-spacing: 0.08em;
-				color: var(--d-ink);
-			}
-
-			/* Hardware Calendar Tile Icon */
-			.cal-tile-icon {
-				width: 50px;
-				height: 52px;
-				background: var(--d-paper);
-				border: 1.5px solid var(--d-ink);
-				border-radius: 5px;
-				box-shadow: 0 4px 10px rgba(12, 28, 16, 0.3);
-				overflow: hidden;
-				display: flex;
-				flex-direction: column;
-				transition:
-					transform var(--dur-base) var(--ease-out),
-					box-shadow var(--dur-base) var(--ease-out);
-			}
-
-			@media (hover: hover) and (pointer: fine) {
-				.desk-file:hover .cal-tile-icon {
-					transform: translateY(-2px);
-					box-shadow: 0 8px 18px rgba(12, 28, 16, 0.36);
-				}
-			}
-
-			.desk-file:active .desk-icon-stage {
-				transform: scale(0.94);
-				transition: transform var(--dur-press) var(--ease-out);
-			}
-
-			.cal-tile-head {
-				background: var(--green);
-				color: #f7f6f1;
-				font-family: var(--font-mono);
-				font-size: 9px;
-				font-weight: 500;
-				letter-spacing: 0.1em;
+				letter-spacing: 0.06em;
 				text-transform: uppercase;
-				text-align: center;
-				padding: 3px 0;
-				line-height: 1;
-			}
-
-			.cal-tile-num {
-				flex: 1;
-				display: grid;
-				place-items: center;
-				font-family: var(--font-display);
-				font-size: 22px;
-				font-weight: 700;
-				letter-spacing: -0.04em;
-				color: var(--d-ink);
-				line-height: 1;
-			}
-
-			/* Classic doc SVG fallback (for posts with no album covers) */
-			.desk-file-svg {
-				width: 44px;
-				height: auto;
-				overflow: visible;
-				filter: drop-shadow(3px 3px 0 rgba(12, 28, 16, 0.44));
-				transition: translate 0.14s ease, filter 0.14s ease;
-			}
-
-			.desk-file:hover .desk-file-svg {
-				translate: -2px -2px;
-				filter: drop-shadow(5px 5px 0 rgba(12, 28, 16, 0.48));
-			}
-
-			.desk-file-name {
-				padding: 0.14rem 0.44rem;
-				border-radius: 4px;
-				font-family: var(--font-mono);
-				font-size: 11px;
-				font-weight: 500;
-				line-height: 1.3;
-				text-align: center;
-				display: -webkit-box;
-				-webkit-box-orient: vertical;
-				-webkit-line-clamp: 2;
-				overflow: hidden;
+				color: var(--ink);
 				transition:
 					background-color var(--dur-fast) var(--ease-out),
 					color var(--dur-fast) var(--ease-out);
 			}
 
-			@media (hover: hover) and (pointer: fine) {
-				.desk-file:hover .desk-file-name,
-				.desk-file:focus-visible .desk-file-name {
-					background: var(--d-ink);
-					color: var(--d-paper);
-				}
+			.hero-window:hover .hero-open {
+				background: var(--ink);
+				color: var(--surface);
 			}
 
-			/* Main Editorial Sections — Crisp 1px Hairlines & Swiss Breathing Room */
-			main {
-				padding-top: 3.75rem;
+			.hero-mini-covers {
+				display: flex;
+				align-items: center;
 			}
 
-			.section-head {
+			.hero-mini-covers :global(img) {
+				width: 30px;
+				height: 30px;
+				border-radius: 3px;
+				object-fit: cover;
+				border: 1.5px solid var(--ink);
+				margin-left: -6px;
+				background: var(--surface);
+			}
+
+			.hero-mini-covers :global(img:first-child) {
+				margin-left: 0;
+			}
+
+			.hero-status {
 				display: flex;
 				justify-content: space-between;
-				align-items: flex-end;
 				gap: 1rem;
+				padding: 0.38rem 0.8rem;
+				border-top: 1.5px solid var(--ink);
+				background: var(--bg);
+				font-family: var(--font-mono);
+				font-size: 11px;
+				letter-spacing: 0.05em;
+				color: var(--gray);
+				white-space: nowrap;
+				overflow: hidden;
+			}
+
+			.hero-status span:last-child {
+				overflow: hidden;
+				text-overflow: ellipsis;
+			}
+
+			.collage-grid {
+				list-style: none;
+				margin: 0;
+				padding: 0;
+				display: grid;
+				grid-template-columns: repeat(4, minmax(0, 1fr));
+				grid-auto-rows: minmax(clamp(230px, 21vw, 333px), auto);
+				grid-auto-flow: dense;
+				gap: clamp(1rem, 2.3vw, 2.25rem);
+			}
+
+			.collage-grid li {
+				margin: 0;
+				min-width: 0;
+				min-height: 0;
+			}
+
+			.span-1x1 { grid-column: span 1; grid-row: span 1; }
+			.span-2x1 { grid-column: span 2; grid-row: span 1; }
+			.span-1x2 { grid-column: span 1; grid-row: span 2; }
+			.span-2x2 { grid-column: span 2; grid-row: span 2; }
+			.span-2x3 { grid-column: span 2; grid-row: span 3; }
+			.span-3x2 { grid-column: span 3; grid-row: span 2; }
+			.span-4x1 { grid-column: 1 / -1; grid-row: span 1; }
+			.is-calendar-cell { position: relative; }
+
+			.manifesto-island {
+				height: 100%;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				justify-content: center;
+				text-align: center;
+				padding: clamp(0.75rem, 2vw, 1.5rem) clamp(0.5rem, 2vw, 1.75rem);
+				gap: 1.15rem;
+			}
+
+			.manifesto-heading {
+				margin: 0;
+				font-family: var(--font-display);
+				font-weight: 700;
+				font-size: clamp(1.18rem, 1.75vw, 1.55rem);
+				line-height: 1.18;
+				letter-spacing: -0.015em;
+				text-transform: uppercase;
+				color: var(--ink);
+				max-width: 34ch;
+			}
+
+			.manifesto-actions {
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				gap: 0.75rem;
 				flex-wrap: wrap;
-				margin-bottom: 1.5rem;
-				padding-bottom: 1rem;
-				border-bottom: 1px solid var(--green);
 			}
 
-			.section-head h2 {
-				margin: 0.35rem 0 0;
-			}
-
-			.section-head-link {
+			.manifesto-btn {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.45rem;
+				padding: 0.55rem 1.05rem;
+				background: var(--surface);
+				color: var(--ink);
+				border: 1px solid var(--ink);
+				box-shadow: 2px 2px 0 var(--ink);
 				font-family: var(--font-mono);
 				font-size: 12px;
 				font-weight: 500;
-				color: var(--green);
-			}
-
-			.section-head-actions {
-				display: flex;
-				align-items: center;
-				gap: 0.75rem;
-			}
-
-			.carousel-controls {
-				display: inline-flex;
-				align-items: center;
-				gap: 0.3rem;
-			}
-
-			.carousel-btn {
-				width: 30px;
-				height: 30px;
-				display: inline-grid;
-				place-items: center;
-				border: 1px solid var(--rule-strong);
-				border-radius: 5px;
-				background: var(--paper-card);
-				color: var(--ink);
-				font-family: var(--font-mono);
-				font-size: 13px;
-				cursor: pointer;
+				letter-spacing: 0.08em;
+				text-transform: uppercase;
+				text-decoration: none;
 				transition:
 					transform var(--dur-press) var(--ease-out),
-					border-color var(--dur-fast) var(--ease-out),
-					background-color var(--dur-fast) var(--ease-out),
-					color var(--dur-fast) var(--ease-out),
-					opacity var(--dur-fast) var(--ease-out);
+					box-shadow var(--dur-fast) var(--ease-out),
+					background-color var(--dur-fast) var(--ease-out);
 			}
 
 			@media (hover: hover) and (pointer: fine) {
-				.carousel-btn:not(:disabled):hover {
-					border-color: var(--green);
-					background: var(--green);
-					color: #f7f6f1;
+				.manifesto-btn:hover {
+					background: var(--wash-nmf);
+					color: var(--ink);
+					box-shadow: 3px 3px 0 var(--ink);
 				}
 			}
 
-			.carousel-btn:not(:disabled):active {
-				transform: scale(0.93);
+			.manifesto-btn:active {
+				transform: translate(2px, 2px);
+				box-shadow: 0 0 0 var(--ink);
 			}
 
-			.carousel-btn:disabled {
-				opacity: 0.35;
-				cursor: default;
+			.manifesto-footnote {
+				font-family: var(--font-mono);
+				font-size: 10.5px;
+				letter-spacing: 0.12em;
+				text-transform: uppercase;
+				color: var(--gray);
 			}
 
-			/* Inside this week's crate (4-col grid, becomes scroll-snap carousel if > 4 albums) */
-			.crate-shelf {
-				display: grid;
-				grid-template-columns: repeat(4, minmax(0, 1fr));
-				gap: 1.25rem;
-			}
-
-			.crate-shelf.is-carousel {
-				grid-template-columns: none;
-				grid-auto-flow: column;
-				grid-auto-columns: calc((100% - 3.75rem) / 4);
-				overflow-x: auto;
-				scroll-snap-type: x mandatory;
-				scroll-padding-inline: 2px;
-				padding: 2px 2px 10px;
-				margin: -2px -2px -10px;
-				scrollbar-width: none;
-			}
-
-			.crate-shelf.is-carousel::-webkit-scrollbar {
-				display: none;
-			}
-
-			.crate-shelf.is-carousel .crate-tile {
-				scroll-snap-align: start;
-			}
-
-			.crate-tile {
-				display: flex;
-				flex-direction: column;
-				text-decoration: none;
-				color: inherit;
-				background: var(--paper-card);
-				border-radius: 7px;
-				box-shadow: var(--shadow-card);
-				overflow: hidden;
-				transition:
-					transform var(--dur-base) var(--ease-out),
-					box-shadow var(--dur-base) var(--ease-out);
-			}
-
-			@media (hover: hover) and (pointer: fine) {
-				.crate-tile:hover {
-					box-shadow: var(--shadow-card-hover);
-					transition-duration: var(--dur-fast);
-				}
-			}
-
-			.crate-tile:active {
-				transform: scale(0.985);
-				transition-duration: var(--dur-press);
-			}
-
-			.crate-sleeve {
+			/* Floating Spinning Diamond Sigil Rotator over Sigil-green dot grid */
+			.sigil-rotator-island {
 				position: relative;
-				aspect-ratio: 1 / 1;
-				overflow: hidden;
-				border-bottom: 1px solid var(--rule);
-				background: var(--gray-lighter);
-			}
-
-			.crate-sleeve :global(img) {
 				width: 100%;
 				height: 100%;
-				object-fit: cover;
-				transition: transform 320ms var(--ease-out);
-			}
-
-			@media (hover: hover) and (pointer: fine) {
-				.crate-tile:hover .crate-sleeve :global(img) {
-					transform: scale(1.025);
-				}
-			}
-
-			.crate-info {
-				padding: 0.9rem 1rem 1rem;
-				display: flex;
-				flex-direction: column;
-				flex: 1;
-			}
-
-			.crate-artist {
-				font-family: var(--font-mono);
-				font-size: 11px;
-				font-weight: 500;
-				text-transform: uppercase;
-				letter-spacing: 0.11em;
-				color: var(--green);
-				margin-bottom: 0.2rem;
-			}
-
-			.crate-album {
-				font-family: var(--font-display);
-				font-size: 1.08rem;
-				font-weight: 600;
-				letter-spacing: -0.02em;
-				line-height: 1.15;
-				color: var(--ink);
-				margin: 0 0 0.6rem;
-			}
-
-			.crate-tasting {
-				margin: auto 0 0;
-				padding-top: 0.6rem;
-				border-top: 1px solid var(--rule);
-				font-family: var(--font-sans);
-				font-style: italic;
-				font-size: 14px;
-				line-height: 1.48;
-				color: var(--ink-soft);
-			}
-
-			/* Recent Issues 3-Column Grid */
-			.desk-grid {
+				min-height: 220px;
+				overflow: hidden;
 				display: grid;
-				grid-template-columns: repeat(3, minmax(0, 1fr));
-				gap: 1.35rem;
+				place-items: center;
+				background-color: transparent;
+				background-image: radial-gradient(rgba(57, 110, 58, 0.34) 1.15px, transparent 1.15px);
+				background-size: 10px 10px;
+				background-position: center;
 			}
 
-			@media (max-width: 1040px) {
-				.desk {
-					grid-template-columns: 1fr;
-					gap: 1.75rem;
-				}
-
-				.desk-icons {
-					grid-template-columns: repeat(6, minmax(0, 1fr));
-					gap: 1rem;
-				}
+			.sigil-rotator-stage {
+				position: absolute;
+				inset: 0;
+				width: 100%;
+				height: 100%;
 			}
 
-			@media (max-width: 960px) {
-				.crate-shelf {
+			.sigil-rotator-stage :global(canvas) {
+				width: 100% !important;
+				height: 100% !important;
+				display: block;
+			}
+
+			.sigil-rotator-caption {
+				position: absolute;
+				bottom: 0.5rem;
+				left: 0.55rem;
+				z-index: 2;
+				pointer-events: none;
+				font-family: var(--font-mono);
+				font-size: 9.5px;
+				letter-spacing: 0.12em;
+				text-transform: uppercase;
+				color: var(--gray);
+				background: var(--bg);
+				padding: 1px 5px;
+			}
+
+			@media (max-width: 1080px) {
+				.collage-grid {
 					grid-template-columns: repeat(2, minmax(0, 1fr));
+					grid-auto-rows: minmax(250px, auto);
 				}
 
-				.crate-shelf.is-carousel {
-					grid-auto-columns: calc((100% - 1.25rem) / 2.15);
-				}
-
-				.desk-grid {
-					grid-template-columns: repeat(2, minmax(0, 1fr));
+				.span-3x2,
+				.span-2x3 {
+					grid-column: span 2;
+					grid-row: span 2;
 				}
 			}
 
-			@media (max-width: 820px) {
-				.hero {
-					min-height: auto;
-					padding: 5.5rem 1rem 2.5rem;
-				}
-
-				.desk-window {
-					box-shadow: 6px 6px 0 rgba(12, 28, 16, 0.4);
-				}
-
-				.desk-body {
+			@media (max-width: 860px) {
+				.hero-body {
 					grid-template-columns: 1fr;
 				}
 
-				.desk-art {
+				.hero-art {
 					border-right: none;
-					border-bottom: 1.5px solid var(--d-ink);
+					border-bottom: 1.5px solid var(--ink);
 				}
 
-				.desk-icons {
-					grid-template-columns: repeat(3, minmax(0, 1fr));
+				.hero-window {
+					box-shadow: 4px 4px 0 var(--ink);
 				}
 			}
 
-			@media (max-width: 600px) {
-				.crate-shelf,
-				.desk-grid {
-					grid-template-columns: 1fr;
+			@media (max-width: 640px) {
+				.collage-section {
+					padding: 0.9rem;
 				}
 
-				.crate-shelf.is-carousel {
-					grid-auto-columns: 82%;
+				.hero-feature-band {
+					padding-top: 1.4rem;
+					margin-bottom: 1.15rem;
+				}
+
+				.collage-grid {
+					grid-template-columns: 1fr;
+					grid-auto-rows: auto;
+					gap: 1.1rem;
+				}
+
+				.span-1x1,
+				.span-2x1,
+				.span-1x2,
+				.span-2x2,
+				.span-2x3,
+				.span-3x2 {
+					grid-column: span 1;
+					grid-row: span 1;
+				}
+
+				.collage-grid li :global(.collage-card) {
+					aspect-ratio: 1 / 1.06;
+				}
+
+				.collage-grid li.span-1x2 :global(.collage-card),
+				.collage-grid li.span-2x3 :global(.collage-card) {
+					aspect-ratio: 4 / 5;
+				}
+
+				.collage-grid li.span-3x2 :global(.collage-card),
+				.collage-grid li.span-2x1 :global(.collage-card) {
+					aspect-ratio: 4 / 3.4;
+				}
+
+				.manifesto-island {
+					padding: 1.75rem 0.5rem 1.25rem;
+				}
+
+				.sigil-rotator-island {
+					aspect-ratio: 1 / 1;
+					min-height: 240px;
+				}
+
+				.halftone-island {
+					display: none;
+				}
+
+				.wave-band {
+					margin: 0 0.9rem 2rem;
+					min-height: 7.5rem;
 				}
 			}
 		</style>
 	</head>
-	<body>
-		<Header transparent={true} />
-
-		<section class="hero">
-			<div class="hero-scene" data-us-project="iIayA4bIeBzePlqd5Bab"></div>
-
-			{featured && (
-				<div class="desk">
-					<a class="desk-window" href={`/blog/${featured.id}`}>
-						<span class="desk-tab">Featured</span>
-						<div class="desk-titlebar" aria-hidden="true">
-							<span class="desk-box"></span>
-							<span class="desk-stripes"></span>
-							<span class="desk-name">{categoryLabel(featured)}</span>
-							<span class="desk-stripes"></span>
-						</div>
-
-						<div class="desk-body">
-							<div class="desk-art">
-								{featuredCat === 'nmf' ? (
-									<NmfPoster
-										image={featuredSpotlight}
-										title={featured.data.title}
-										slug={featured.id}
-										dateLabel={formatShortDate(featured.data.pubDate)}
-										size="hero"
-									/>
-								) : featured.data.heroImage ? (
-									<Image src={featured.data.heroImage} alt={featured.data.title} width={960} loading="eager" />
-								) : null}
-							</div>
-
-							<div class="desk-copy">
-								<span class="desk-kicker">
-									{categoryLabel(featured)} · <FormattedDate date={featured.data.pubDate} />
-								</span>
-								<h1 class="desk-title">{featured.data.title}</h1>
-								<p class="desk-desc">{featured.data.description}</p>
-								<div class="desk-footer-row">
-									<span class="desk-open">Open →</span>
-									{featuredPicks.length > 0 && (
-										<div class="desk-mini-covers" aria-hidden="true">
-											{featuredPicks.map(
-												(p) => p.image && <Image src={p.image} alt="" width={56} height={56} />,
-											)}
-										</div>
-									)}
-								</div>
-							</div>
-						</div>
-
-						<div class="desk-status" aria-hidden="true">
-							<span>
-								{featuredPicks.length > 0 ? `${featuredPicks.length} albums · ` : ''}
-								{estimateReadTime(featured.body)} min read
-							</span>
-							<span>Sigil HD / Music / {featured.id}</span>
-						</div>
-					</a>
-
-					<ul class="desk-icons" aria-label="Quick desktop shortcuts">
-						{desktopItems.map(({ post, stack }) => (
-							<li>
-								<a class="desk-file" href={`/blog/${post.id}`}>
-									<div class="desk-icon-stage" aria-hidden="true">
-										{stack.length > 0 ? (
-											<div class="img-stack">
-												{stack
-													.slice()
-													.reverse()
-													.map((img, revIdx, arr) => {
-														const layer = arr.length - 1 - revIdx;
-														return (
-															<div class:list={['img-stack-card', `layer-${layer}`]}>
-																<Image src={img} alt="" width={112} height={112} />
-															</div>
-														);
-													})}
-											</div>
-										) : (
-											<svg class="desk-file-svg" viewBox="0 0 44 54">
-												<path
-													d="M2 2h27l13 13v37H2z"
-													fill="var(--d-paper)"
-													stroke="var(--d-ink)"
-													stroke-width="2"
-													stroke-linejoin="round"
-												/>
-												<path d="M29 2v13h13" fill="none" stroke="var(--d-ink)" stroke-width="2" stroke-linejoin="round" />
-												<path d="M17.5 40V27l10-2.5V37" fill="none" stroke="var(--d-ink)" stroke-width="2" />
-												<path d="M17.5 27l10-2.5" fill="none" stroke="var(--d-ink)" stroke-width="4" />
-												<circle cx="14.8" cy="40" r="3" fill="var(--d-ink)" />
-												<circle cx="24.8" cy="37" r="3" fill="var(--d-ink)" />
-											</svg>
-										)}
-									</div>
-									<span class="desk-file-name">
-										{post.data.title.replace(/^Favorite Albums from /, 'NMF · ')}
-									</span>
-								</a>
-							</li>
-						))}
-
-						<li>
-							<a class="desk-file" href="/albums">
-								<div class="desk-icon-stage" aria-hidden="true">
-									<div class="folder-stack">
-										<div class="folder-back"></div>
-										{crateFolderThumbs.map((img, i) => (
-											<div class:list={['folder-peek', `p${i}`]}>
-												<Image src={img} alt="" width={64} height={64} />
-											</div>
-										))}
-										<div class="folder-front">INDEX</div>
-									</div>
-								</div>
-								<span class="desk-file-name">Album Index ({allCratePicks.length})</span>
-							</a>
-						</li>
-
-						<li>
-							<a class="desk-file" href="/calendar">
-								<div class="desk-icon-stage" aria-hidden="true">
-									<div class="cal-tile-icon">
-										<span class="cal-tile-head">{nextDropParts[0]}</span>
-										<span class="cal-tile-num">{nextDropParts[1] ?? '•'}</span>
-									</div>
-								</div>
-								<span class="desk-file-name">Radar ({upcoming.length})</span>
-							</a>
-						</li>
-					</ul>
-				</div>
-			)}
-		</section>
+	<body class="is-collage-home">
+		<Header isHome={true} />
 
 		<main>
-			{latestNmf && latestPicks.length > 0 && (
-				<section aria-label="Latest Friday picks">
-					<div class="section-head">
-						<div>
-							<span class="kicker">Spinning now · {formatShortDate(latestNmf.data.pubDate)}</span>
-							<h2>This week’s picks</h2>
-						</div>
-						<div class="section-head-actions">
-							{isCrateCarousel && (
-								<div class="carousel-controls" aria-label="Scroll weekly picks">
-									<button type="button" class="carousel-btn" data-crate-prev aria-label="Previous album" disabled>
-										←
-									</button>
-									<button type="button" class="carousel-btn" data-crate-next aria-label="Next album">
-										→
-									</button>
+			<div class="home-feed-wrap">
+				<section class="collage-section" aria-label="Featured issues, album picks, and archive">
+					{leadIssue ? (
+						<div class="hero-feature-band">
+							<a class="hero-window" href={`/blog/${leadIssue.id}`}>
+								<span class="hero-tab">Featured</span>
+								<div class="hero-titlebar" aria-hidden="true">
+									<span class="hero-box"></span>
+									<span class="hero-stripes"></span>
+									<span class="hero-bar-name">{categoryLabel(leadIssue)}</span>
+									<span class="hero-stripes"></span>
 								</div>
-							)}
-							<a href="/albums" class="section-head-link">All {allCratePicks.length} records →</a>
-						</div>
-					</div>
-					<div class:list={['crate-shelf', { 'is-carousel': isCrateCarousel }]} data-crate-track>
-						{latestPicks.map((pick) => (
-							<a href={`/blog/${latestNmf.id}#pick-${pick.index}`} class="crate-tile">
-								<div class="crate-sleeve">
-									{pick.image && (
-										<Image src={pick.image} alt={`${pick.artist} — ${pick.album}`} width={380} height={380} />
-									)}
+
+								<div class="hero-body">
+									<div class="hero-art">
+										{leadCat === 'nmf' ? (
+											<NmfPoster
+												image={leadSpotlight}
+												title={leadIssue.data.title}
+												slug={leadIssue.id}
+												dateLabel={formatShortDate(leadIssue.data.pubDate)}
+												size="hero"
+											/>
+										) : leadIssue.data.heroImage ? (
+											<Image src={leadIssue.data.heroImage} alt={leadIssue.data.title} width={960} loading="eager" />
+										) : null}
+									</div>
+
+									<div class="hero-copy">
+										<span class="hero-kicker">
+											{categoryLabel(leadIssue)} · <FormattedDate date={leadIssue.data.pubDate} />
+										</span>
+										<h1 class="hero-title">{leadIssue.data.title}</h1>
+										<p class="hero-desc">{leadIssue.data.description}</p>
+										<div class="hero-footer-row">
+											<span class="hero-open">Open →</span>
+											{leadPicks.length > 0 && (
+												<div class="hero-mini-covers" aria-hidden="true">
+													{leadPicks
+														.slice(0, 4)
+														.map((p) => p.image && <Image src={p.image} alt="" width={64} height={64} />)}
+												</div>
+											)}
+										</div>
+									</div>
 								</div>
-								<div class="crate-info">
-									<span class="crate-artist">{pick.artist}</span>
-									<h3 class="crate-album">{pick.album}</h3>
-									{pick.tastingNote && <p class="crate-tasting">“{pick.tastingNote}”</p>}
+
+								<div class="hero-status" aria-hidden="true">
+									<span>
+										{leadPicks.length > 0 ? `${leadPicks.length} albums · ` : ''}
+										{estimateReadTime(leadIssue.body)} min read
+									</span>
+									<span>Sigil HD / Music / {leadIssue.id}</span>
 								</div>
 							</a>
-						))}
-					</div>
-				</section>
-			)}
-
-			<section aria-label="Recent music posts">
-				<div class="section-head">
-					<div>
-						<span class="kicker">Issues</span>
-						<h2>Recent issues & lists</h2>
-					</div>
-					<a href="/blog" class="section-head-link">All {posts.length} issues →</a>
-				</div>
-				<div class="desk-grid">
-					{recentGridPosts.map((post) => (
-						<PostCard post={post} variant="grid" />
-					))}
-				</div>
-			</section>
-
-			{/* In the news — paused for now
-			{latestNews.length > 0 && (
-				<section aria-label="In the news">
-					<div class="section-head">
-						<div>
-							<span class="kicker">Around the Web</span>
-							<h2>In the news</h2>
 						</div>
-						<a href="/news" class="section-head-link">All headlines →</a>
-					</div>
-					<NewsList stories={latestNews} />
+					) : (
+						<h1 class="sr-only">{SITE_TITLE} — New Music Friday, Album Reviews & Release Calendar</h1>
+					)}
+
+					<ul class="collage-grid">
+						<li class="span-2x1">
+							<div class="manifesto-island">
+								<p class="manifesto-heading">
+									We dig through every Friday’s release calendar so you can skip straight to the albums worth playing
+									front to back.
+								</p>
+								<div class="manifesto-actions">
+									<a href="/about" class="manifesto-btn">Read more →</a>
+								</div>
+								<span class="manifesto-footnote">
+									{SITE_TITLE} · {SITE_LOCATION} · {posts.length} issues · {allCratePicks.length} picks
+								</span>
+							</div>
+						</li>
+
+						{secondIssue && secondSpec && (
+							<li class="span-2x2">
+								<CollageCard
+									href={`/blog/${secondIssue.id}`}
+									title={secondIssue.data.title}
+									badgeLabel={secondSpec.badgeLabel}
+									badgeTone={secondSpec.badgeTone}
+								>
+									<ArtifactCover
+										variant="zine"
+										titleLines={secondSpec.titleLines}
+										accentLine={secondSpec.accentLine}
+										kicker={secondSpec.kicker}
+										image={secondSpotlight}
+										secondaryImages={secondMosaic.filter((img) => img !== secondSpotlight)}
+										palette="sage"
+										loading="eager"
+										alt={secondIssue.data.title}
+									/>
+								</CollageCard>
+							</li>
+						)}
+
+						{spotlightPick1 && leadIssue && (
+							<li class="span-1x2">
+								<CollageCard
+									href={`/blog/${leadIssue.id}#pick-${spotlightPick1.index}`}
+									title={`${spotlightPick1.artist} — ${spotlightPick1.album}`}
+									badgeLabel="Spinning"
+									badgeTone="pick"
+								>
+									<ArtifactCover
+										variant="sticker"
+										titleLines={pick1Labels.lines}
+										accentLine={pick1Labels.accent}
+										image={spotlightPick1.image}
+										loading="eager"
+										alt={`${spotlightPick1.artist} — ${spotlightPick1.album}`}
+									/>
+								</CollageCard>
+							</li>
+						)}
+
+						{listPost && listSpec && (
+							<li class="span-1x1">
+								<CollageCard
+									href={`/blog/${listPost.id}`}
+									title={listPost.data.title}
+									badgeLabel={listSpec.badgeLabel}
+									badgeTone={listSpec.badgeTone}
+								>
+									<ArtifactCover
+										variant="torn"
+										titleLines={['TOP 10', 'SONGS', 'OF 2025']}
+										kicker="YEAR-END LIST"
+										palette="ink"
+										loading="eager"
+										alt={listPost.data.title}
+									/>
+								</CollageCard>
+							</li>
+						)}
+
+						{thirdIssue && thirdSpec && (
+							<li class="span-2x3">
+								<CollageCard
+									href={`/blog/${thirdIssue.id}`}
+									title={thirdIssue.data.title}
+									badgeLabel={thirdSpec.badgeLabel}
+									badgeTone={thirdSpec.badgeTone}
+								>
+									<ArtifactCover
+										variant="poster"
+										titleLines={thirdSpec.titleLines}
+										accentLine={thirdSpec.accentLine}
+										kicker={thirdSpec.kicker}
+										image={thirdSpotlight}
+										palette="ink"
+										loading="eager"
+										alt={thirdIssue.data.title}
+									/>
+								</CollageCard>
+							</li>
+						)}
+
+						{spotlightPick3 && leadIssue && (
+							<li class="span-1x2">
+								<CollageCard
+									href={`/blog/${leadIssue.id}#pick-${'index' in spotlightPick3 ? spotlightPick3.index : 3}`}
+									title={`${spotlightPick3.artist} — ${spotlightPick3.album}`}
+									badgeLabel="Spinning"
+									badgeTone="pick"
+								>
+									<ArtifactCover
+										variant="sticker"
+										titleLines={pick3Labels.lines}
+										accentLine={pick3Labels.accent}
+										image={spotlightPick3.image}
+										alt={`${spotlightPick3.artist} — ${spotlightPick3.album}`}
+									/>
+								</CollageCard>
+							</li>
+						)}
+
+						<li class="span-1x1">
+							<CollageCard
+								href="/calendar"
+								title={`Release Radar — ${upcoming.length} upcoming`}
+								badgeLabel="Radar"
+								badgeTone="radar"
+							>
+								<ArtifactCover
+									variant="folder"
+									titleLines={['THE', 'RELEASE', 'RADAR']}
+									accentLine="2026"
+									stampText={['SIGIL', `${nextDropParts[0]} ${nextDropParts[1] ?? ''}`.trim(), 'LIVE']}
+									palette="kraft"
+									alt="Sigil Release Calendar Dossier"
+								/>
+							</CollageCard>
+						</li>
+
+						<li class="span-1x1" aria-hidden="true">
+							<div class="sigil-rotator-island">
+								<div class="sigil-rotator-stage" data-us-project="1gZ78oMwFslywIWp10dt"></div>
+							</div>
+						</li>
+
+						<li class="span-1x1">
+							<CollageCard
+								href="/albums"
+								title={`Album Index — ${allCratePicks.length} records`}
+								badgeLabel="Index"
+								badgeTone="index"
+							>
+								<ArtifactCover
+									variant="folder"
+									titleLines={['THE', 'ALBUM']}
+									accentLine="INDEX"
+									stampText={['SIGIL', String(allCratePicks.length), 'RECORDS']}
+									secondaryImages={crateFolderThumbs}
+									palette="sage"
+									alt="Sigil Album Index Folder"
+								/>
+							</CollageCard>
+						</li>
+
+						<li class="span-3x2 is-calendar-cell">
+							<UpcomingStrip maxGroups={8} eyebrow="Albums in the fore" heading="Release calendar" embedded={true} />
+						</li>
+
+						{leadIssue && (
+							<li class="span-1x1">
+								<CollageCard
+									href={`/blog/${leadIssue.id}`}
+									title="This Week’s Crate Slip"
+									badgeLabel="Picks"
+									badgeTone="pick"
+								>
+									<ArtifactCover
+										variant="receipt"
+										titleLines={['CRATE SLIP']}
+										accentLine="NMF"
+										kicker={leadSpec?.kicker ?? 'TACOMA DESK'}
+										receiptItems={leadPicks.map((p) => ({ artist: p.artist, album: p.album }))}
+										stampText={['SIGIL', 'PICKS']}
+										alt="This week's Sigil album receipt"
+									/>
+								</CollageCard>
+							</li>
+						)}
+
+						{spotlightPick2 && leadIssue && (
+							<li class="span-1x2">
+								<CollageCard
+									href={`/blog/${leadIssue.id}#pick-${'index' in spotlightPick2 ? spotlightPick2.index : 2}`}
+									title={`${spotlightPick2.artist} — ${spotlightPick2.album}`}
+									badgeLabel="Spinning"
+									badgeTone="pick"
+								>
+									<ArtifactCover
+										variant="sticker"
+										titleLines={pick2Labels.lines}
+										accentLine={pick2Labels.accent}
+										image={spotlightPick2.image}
+										alt={`${spotlightPick2.artist} — ${spotlightPick2.album}`}
+									/>
+								</CollageCard>
+							</li>
+						)}
+
+						{vinylShowcaseIssue && vinylSpec && (
+							<li class="span-2x2">
+								<CollageCard
+									href={`/blog/${vinylShowcaseIssue.id}`}
+									title={vinylShowcaseIssue.data.title}
+									badgeLabel={vinylSpec.badgeLabel}
+									badgeTone={vinylSpec.badgeTone}
+								>
+									<ArtifactCover
+										variant="vinyl"
+										titleLines={vinylSpec.titleLines}
+										accentLine={vinylSpec.accentLine}
+										kicker={vinylSpec.kicker}
+										image={getSpotlightCover(vinylShowcaseIssue)}
+										palette="sage"
+										alt={vinylShowcaseIssue.data.title}
+									/>
+								</CollageCard>
+							</li>
+						)}
+
+						{quietIssue && quietSpec && (
+							<li class="span-1x1">
+								<CollageCard
+									href={`/blog/${quietIssue.id}`}
+									title={quietIssue.data.title}
+									badgeLabel={quietSpec.badgeLabel}
+									badgeTone={quietSpec.badgeTone}
+								>
+									<ArtifactCover
+										variant="folder"
+										titleLines={quietSpec.titleLines}
+										accentLine={quietSpec.accentLine}
+										stampText={quietSpec.stampText}
+										palette="kraft"
+										alt={quietIssue.data.title}
+									/>
+								</CollageCard>
+							</li>
+						)}
+
+						{wideBannerIssue && wideSpec && (
+							<li class="span-2x1">
+								<CollageCard
+									href={`/blog/${wideBannerIssue.id}`}
+									title={wideBannerIssue.data.title}
+									badgeLabel={wideSpec.badgeLabel}
+									badgeTone={wideSpec.badgeTone}
+								>
+									<ArtifactCover
+										variant="contact"
+										titleLines={wideSpec.titleLines}
+										accentLine={wideSpec.accentLine}
+										kicker={wideSpec.kicker}
+										image={wideCovers[0]}
+										secondaryImages={wideCovers.slice(1)}
+										alt={wideBannerIssue.data.title}
+									/>
+								</CollageCard>
+							</li>
+						)}
+						<li class="span-4x1">
+							<NewsletterStrip />
+						</li>
+					</ul>
 				</section>
-			)}
-			*/}
-
-			<UpcomingStrip maxGroups={4} />
-
-			<section aria-label="Newsletter subscription">
-				<NewsletterStrip />
-			</section>
+			</div>
 		</main>
 
 		<Footer />
 
-		<script>
-			const track = document.querySelector<HTMLElement>('[data-crate-track].is-carousel');
-			const prevBtn = document.querySelector<HTMLButtonElement>('[data-crate-prev]');
-			const nextBtn = document.querySelector<HTMLButtonElement>('[data-crate-next]');
-
-			if (track && prevBtn && nextBtn) {
-				const syncButtons = () => {
-					const maxScroll = track.scrollWidth - track.clientWidth - 4;
-					prevBtn.disabled = track.scrollLeft <= 4;
-					nextBtn.disabled = track.scrollLeft >= maxScroll;
-				};
-
-				const step = () => {
-					const first = track.querySelector<HTMLElement>('.crate-tile');
-					return first ? first.getBoundingClientRect().width + 20 : track.clientWidth * 0.75;
-				};
-
-				prevBtn.addEventListener('click', () => {
-					track.scrollBy({ left: -step(), behavior: 'smooth' });
-				});
-
-				nextBtn.addEventListener('click', () => {
-					track.scrollBy({ left: step(), behavior: 'smooth' });
-				});
-
-				track.addEventListener('scroll', syncButtons, { passive: true });
-				window.addEventListener('resize', syncButtons, { passive: true });
-				syncButtons();
-			}
-		</script>
-
-		<script is:inline>!function(){var u=window.UnicornStudio;if(u&&u.init){if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",function(){u.init()})}else{u.init()}}else{window.UnicornStudio={isInitialized:!1};var i=document.createElement("script");i.src="https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v2.1.11/dist/unicornStudio.umd.js",i.onload=function(){if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",function(){UnicornStudio.init()})}else{UnicornStudio.init()}},(document.head||document.body).appendChild(i)}}();</script>
+		<script is:inline>!function(){var u=window.UnicornStudio;if(u&&u.init){if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",function(){u.init()})}else{u.init()}}else{window.UnicornStudio={isInitialized:!1};var i=document.createElement("script");i.src="https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v2.6.2/dist/unicornStudio.umd.js",i.onload=function(){if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",function(){UnicornStudio.init()})}else{UnicornStudio.init()}},(document.head||document.body).appendChild(i)}}();</script>
 	</body>
 </html>

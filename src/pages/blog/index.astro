@@ -35,9 +35,9 @@ const activeCategories = [...categoryCounts.entries()];
 		/>
 		<style>
 			.desk-hero {
-				padding-bottom: 2rem;
-				margin-bottom: 2.25rem;
-				border-bottom: 1px solid var(--green);
+				padding-bottom: 1.75rem;
+				margin-bottom: 2rem;
+				border-bottom: 1px solid var(--ink);
 			}
 
 			.desk-hero-grid {
@@ -100,14 +100,16 @@ const activeCategories = [...categoryCounts.entries()];
 			}
 
 			.filter-tab {
-				border: 1px solid var(--rule-strong);
-				background: transparent;
+				border: 1px solid var(--ink);
+				background: var(--surface);
 				color: var(--ink);
 				font-family: var(--font-mono);
-				font-size: 12px;
+				font-size: 11.5px;
 				font-weight: 500;
+				text-transform: uppercase;
+				letter-spacing: 0.06em;
 				padding: 0.44rem 0.9rem;
-				border-radius: 5px;
+				border-radius: 0;
 				cursor: pointer;
 				font-variant-numeric: tabular-nums;
 				transition:
@@ -119,8 +121,8 @@ const activeCategories = [...categoryCounts.entries()];
 
 			@media (hover: hover) and (pointer: fine) {
 				.filter-tab:hover {
-					border-color: var(--green);
-					color: var(--green-dark);
+					background: var(--wash-nmf);
+					color: var(--ink);
 				}
 			}
 
@@ -129,9 +131,9 @@ const activeCategories = [...categoryCounts.entries()];
 			}
 
 			.filter-tab.is-active {
-				background: var(--green);
-				border-color: var(--green);
-				color: var(--white);
+				background: var(--ink);
+				border-color: var(--ink);
+				color: var(--surface);
 			}
 
 			.desk-search {
@@ -143,9 +145,10 @@ const activeCategories = [...categoryCounts.entries()];
 			.desk-search input {
 				width: 100%;
 				padding: 0.52rem 0.9rem;
-				border: 1px solid var(--rule-strong);
-				border-radius: 999px;
-				background: var(--paper-card);
+				border: 1px solid var(--ink);
+				border-radius: 0;
+				box-shadow: 2px 2px 0 var(--ink);
+				background: var(--surface);
 				color: var(--ink);
 				font-family: var(--font-sans);
 				font-size: 0.9rem;

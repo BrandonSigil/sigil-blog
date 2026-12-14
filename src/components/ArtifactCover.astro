@@ -1,0 +1,1663 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import type { ArtifactPalette, ArtifactVariant } from '../lib/artifacts';
+
+interface ReceiptRow {
+	artist: string;
+	album: string;
+}
+
+interface Props {
+	variant: ArtifactVariant;
+	titleLines: string[];
+	accentLine?: string;
+	stampText?: string[];
+	kicker?: string;
+	note?: string;
+	image?: ImageMetadata;
+	secondaryImages?: ImageMetadata[];
+	receiptItems?: ReceiptRow[];
+	palette?: ArtifactPalette;
+	loading?: 'eager' | 'lazy';
+	alt?: string;
+}
+
+const {
+	variant,
+	titleLines = ['SIGIL'],
+	accentLine,
+	stampText = ['SIGIL', 'TACOMA', 'APPROVED'],
+	kicker = 'SIGIL PRESS',
+	note,
+	image,
+	secondaryImages = [],
+	receiptItems = [],
+	palette = 'kraft',
+	loading = 'lazy',
+	alt = titleLines.join(' '),
+} = Astro.props;
+
+const covers = [image, ...secondaryImages].filter((img): img is ImageMetadata => Boolean(img));
+const primaryImg = covers[0];
+const secondImg = covers[1] ?? covers[0];
+const thirdImg = covers[2] ?? covers[1] ?? covers[0];
+---
+
+<div class:list={['artifact', `art-${variant}`, `pal-${palette}`]}>
+	{variant === 'folder' && (
+		<div class="folder-stage">
+			<div class="folder-dossier">
+				<div class="folder-tab" aria-hidden="true"></div>
+				<div class="folder-back" aria-hidden="true"></div>
+
+				{secondaryImages.length > 0 ? (
+					<div class="folder-peek-sleeves" aria-hidden="true">
+						{secondaryImages.slice(0, 3).map((img, idx) => (
+							<div class:list={['folder-sleeve-peek', `sp-${idx}`]}>
+								<Image src={img} alt="" width={220} height={220} loading={loading} />
+							</div>
+						))}
+					</div>
+				) : (
+					<div class="folder-sheets" aria-hidden="true">
+						<span class="sheet s-back"></span>
+						<span class="sheet s-mid"></span>
+						<span class="sheet s-front"></span>
+					</div>
+				)}
+
+				<div class="folder-front">
+					<div class="folder-spine" aria-hidden="true"></div>
+					<div class="folder-grain" aria-hidden="true"></div>
+
+					<div class="folder-stamp" aria-hidden="true">
+						<svg viewBox="0 0 100 100" class="stamp-ring">
+							<path
+								d="M50 4 L57 9 L66 6 L71 13 L80 13 L83 22 L91 26 L91 35 L97 42 L94 50 L97 58 L91 65 L91 74 L83 78 L80 87 L71 87 L66 94 L57 91 L50 96 L43 91 L34 94 L29 87 L20 87 L17 78 L9 74 L9 65 L3 58 L6 50 L3 42 L9 35 L9 26 L17 22 L20 13 L29 13 L34 6 L43 9 Z"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2.6"
+							/>
+							<circle cx="50" cy="50" r="35" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 2" />
+						</svg>
+						<div class="stamp-copy">
+							<span class="stamp-top">{stampText[0] ?? 'SIGIL'}</span>
+							<span class="stamp-mid">{stampText[1] ?? '2026'}</span>
+							<span class="stamp-bot">{stampText[2] ?? 'APPROVED'}</span>
+						</div>
+					</div>
+
+					<div class="folder-type">
+						{titleLines.map((line) => (
+							<span class="folder-line">{line}</span>
+						))}
+						{accentLine && <span class="folder-line is-accent">{accentLine}</span>}
+					</div>
+				</div>
+			</div>
+		</div>
+	)}
+
+	{variant === 'torn' && (
+		<div class="torn-stage">
+			<div class="torn-grain" aria-hidden="true"></div>
+			<div class="torn-halftone" aria-hidden="true"></div>
+			<div class="torn-strips">
+				{titleLines.slice(0, 3).map((line, i) => (
+					<div class:list={['torn-strip', `strip-${i}`]}>
+						<span class="torn-text">{line}</span>
+					</div>
+				))}
+			</div>
+			{kicker && <span class="torn-kicker" aria-hidden="true">{kicker}</span>}
+		</div>
+	)}
+
+	{variant === 'zine' && (
+		<div class="zine-stage">
+			<div class="zine-sheet zine-back-2" aria-hidden="true">
+				{thirdImg && <Image src={thirdImg} alt="" width={420} height={420} loading={loading} />}
+			</div>
+			<div class="zine-sheet zine-back-1" aria-hidden="true">
+				<div class="zine-sheet-inner">
+					{secondImg && <Image src={secondImg} alt="" width={520} height={520} loading={loading} />}
+					<span class="zine-peek-head">SIGIL PRESS</span>
+				</div>
+			</div>
+			<div class="zine-sheet zine-front">
+				<div class="zine-front-art">
+					{primaryImg && <Image src={primaryImg} alt={alt} width={760} height={760} loading={loading} />}
+					<div class="zine-riso-tint" aria-hidden="true"></div>
+					<div class="zine-dots" aria-hidden="true"></div>
+					<div class="zine-cover-type">
+						{titleLines.map((line) => (
+							<span>{line}</span>
+						))}
+						{accentLine && <span class="zine-accent">{accentLine}</span>}
+					</div>
+					{kicker && <span class="zine-kicker" aria-hidden="true">{kicker}</span>}
+				</div>
+			</div>
+		</div>
+	)}
+
+	{variant === 'receipt' && (
+		<div class="receipt-stage">
+			<div class="platter-disc" aria-hidden="true">
+				<div class="platter-inner">
+					<div class="platter-spindle"></div>
+				</div>
+			</div>
+
+			<div class="receipt-paper">
+				<div class="receipt-head">
+					<span class="receipt-brand">THE SIGIL DESK</span>
+					<span class="receipt-sub">{kicker}</span>
+				</div>
+				<div class="receipt-rule" aria-hidden="true"></div>
+				<ul class="receipt-rows">
+					{(receiptItems.length > 0
+						? receiptItems.slice(0, 5)
+						: titleLines.map((t, i) => ({ artist: `0${i + 1}`, album: t }))
+					).map((row, idx) => (
+						<li>
+							<span class="r-idx">{String(idx + 1).padStart(2, '0')}</span>
+							<span class="r-item">
+								<strong>{row.artist}</strong>
+								{row.album && <span> — {row.album}</span>}
+							</span>
+						</li>
+					))}
+				</ul>
+				<div class="receipt-rule" aria-hidden="true"></div>
+				<div class="receipt-total">
+					<span>TOTAL SPINS</span>
+					<span>{String(receiptItems.length || titleLines.length).padStart(2, '0')} LPS</span>
+				</div>
+				<div class="receipt-barcode" aria-hidden="true">
+					<svg viewBox="0 0 180 28" preserveAspectRatio="none">
+						<rect x="2" y="0" width="3" height="28" />
+						<rect x="7" y="0" width="1.5" height="28" />
+						<rect x="11" y="0" width="4" height="28" />
+						<rect x="18" y="0" width="2" height="28" />
+						<rect x="22" y="0" width="1.5" height="28" />
+						<rect x="27" y="0" width="5" height="28" />
+						<rect x="35" y="0" width="2" height="28" />
+						<rect x="40" y="0" width="3.5" height="28" />
+						<rect x="47" y="0" width="1.5" height="28" />
+						<rect x="52" y="0" width="4" height="28" />
+						<rect x="59" y="0" width="2" height="28" />
+						<rect x="64" y="0" width="5" height="28" />
+						<rect x="72" y="0" width="1.5" height="28" />
+						<rect x="76" y="0" width="3" height="28" />
+						<rect x="83" y="0" width="2" height="28" />
+						<rect x="88" y="0" width="4.5" height="28" />
+						<rect x="96" y="0" width="1.5" height="28" />
+						<rect x="100" y="0" width="3" height="28" />
+						<rect x="106" y="0" width="5" height="28" />
+						<rect x="114" y="0" width="2" height="28" />
+						<rect x="119" y="0" width="3.5" height="28" />
+						<rect x="126" y="0" width="1.5" height="28" />
+						<rect x="131" y="0" width="4" height="28" />
+						<rect x="138" y="0" width="2.5" height="28" />
+						<rect x="144" y="0" width="5" height="28" />
+						<rect x="152" y="0" width="2" height="28" />
+						<rect x="157" y="0" width="3" height="28" />
+						<rect x="163" y="0" width="1.5" height="28" />
+						<rect x="168" y="0" width="4" height="28" />
+						<rect x="175" y="0" width="2.5" height="28" />
+					</svg>
+				</div>
+			</div>
+
+			<div class="receipt-corner-badge" aria-hidden="true">
+				<span class="rcb-top">{stampText[0] ?? 'SIGIL'}</span>
+				<span class="rcb-big">{accentLine ?? 'CRATE'}</span>
+			</div>
+		</div>
+	)}
+
+	{variant === 'vinyl' && (
+		<div class="vinyl-stage">
+			<div class="vinyl-assembly">
+				<div class="vinyl-disc" aria-hidden="true">
+					<div class="vinyl-sheen"></div>
+					<div class="vinyl-label">
+						<span>SIGIL</span>
+					</div>
+				</div>
+				<div class="vinyl-jacket">
+					{primaryImg && <Image src={primaryImg} alt={alt} width={640} height={640} loading={loading} />}
+					<div class="vinyl-jacket-crease" aria-hidden="true"></div>
+					<div class="vinyl-hype-sticker" aria-hidden="true">
+						<span class="vhs-top">{kicker}</span>
+						<span class="vhs-main">{accentLine ?? titleLines[titleLines.length - 1]}</span>
+					</div>
+				</div>
+			</div>
+		</div>
+	)}
+
+	{variant === 'poster' && (
+		<div class="poster-stage">
+			{primaryImg && <Image src={primaryImg} alt={alt} width={960} height={1200} loading={loading} />}
+			<div class="poster-scrim" aria-hidden="true"></div>
+			<div class="poster-grain" aria-hidden="true"></div>
+			<div class="poster-copy">
+				<div class="poster-top-row">
+					<span class="poster-kicker">{kicker}</span>
+					<span class="poster-sigil-badge" aria-hidden="true">SIGIL</span>
+				</div>
+				<div class="poster-headline">
+					{titleLines.map((line) => (
+						<span>{line}</span>
+					))}
+					{accentLine && <span class="poster-accent">{accentLine}</span>}
+				</div>
+			</div>
+		</div>
+	)}
+
+	{variant === 'sticker' && (
+		<div class="sticker-stage">
+			{primaryImg && <Image src={primaryImg} alt={alt} width={720} height={960} loading={loading} />}
+			<div class="sticker-grain" aria-hidden="true"></div>
+			<div class="sticker-blocks">
+				{titleLines.map((line) => (
+					<span class="sticker-block">{line}</span>
+				))}
+				{accentLine && <span class="sticker-block is-accent">{accentLine}</span>}
+			</div>
+		</div>
+	)}
+
+	{variant === 'contact' && (
+		<div class="contact-stage">
+			<div class="contact-strip-head" aria-hidden="true">
+				<span>{kicker}</span>
+				<span>SIGIL 35MM PROOF</span>
+				<span>{covers.length} SLEEVES</span>
+			</div>
+			<div class="contact-body">
+				<div class="contact-title-col">
+					<div class="contact-big-type">
+						{titleLines.map((line) => (
+							<span>{line}</span>
+						))}
+						{accentLine && <span class="contact-accent">{accentLine}</span>}
+					</div>
+					{note && <p class="contact-note">“{note}”</p>}
+				</div>
+				<div class:list={['contact-frames', `count-${Math.min(covers.length, 4)}`]}>
+					{covers.slice(0, 4).map((img, i) => (
+						<div class="contact-frame">
+							<Image src={img} alt="" width={360} height={360} loading={loading} />
+							<span class="frame-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}A</span>
+						</div>
+					))}
+				</div>
+			</div>
+		</div>
+	)}
+
+	{variant === 'photo' && (
+		<div class="photo-stage">
+			{primaryImg && <Image src={primaryImg} alt={alt} width={800} height={1000} loading={loading} />}
+			{kicker && <span class="photo-stamp" aria-hidden="true">{kicker}</span>}
+		</div>
+	)}
+
+	{variant === 'duet' && (
+		<div class="duet-stage">
+			<div class="duet-frame">
+				{primaryImg && <Image src={primaryImg} alt={titleLines[0] ?? alt} width={540} height={540} loading={loading} />}
+				{titleLines[0] && <span class="duet-tag" aria-hidden="true">{titleLines[0]}</span>}
+			</div>
+			<div class="duet-frame">
+				{secondImg && <Image src={secondImg} alt={titleLines[1] ?? alt} width={540} height={540} loading={loading} />}
+				{titleLines[1] && <span class="duet-tag" aria-hidden="true">{titleLines[1]}</span>}
+			</div>
+			{kicker && <span class="duet-kicker" aria-hidden="true">{kicker}</span>}
+		</div>
+	)}
+</div>
+
+<style>
+	.artifact {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		overflow: hidden;
+		container-type: size;
+		user-select: none;
+		isolation: isolate;
+	}
+
+	/* 1. MANILA / ARCHIVAL PRESS FOLDER */
+	.folder-stage {
+		position: relative;
+		width: 100%;
+		height: 100%;
+		background: radial-gradient(circle at 48% 36%, #efece2 0%, #e4dfd2 68%, #d8d3c4 100%);
+		display: grid;
+		place-items: center;
+		padding: 9% 11% 0;
+		overflow: hidden;
+	}
+
+	.folder-dossier {
+		position: relative;
+		width: min(88%, 88cqh);
+		height: 94%;
+		transform: rotate(-1.4deg) translateY(3%);
+		filter:
+			drop-shadow(0 14px 20px rgba(21, 34, 22, 0.22))
+			drop-shadow(0 3px 5px rgba(21, 34, 22, 0.14));
+		transition: transform 280ms var(--ease-out);
+	}
+
+	:global(a:hover) .folder-dossier,
+	:global(.collage-card:hover) .folder-dossier,
+	:global(.post-card:hover) .folder-dossier {
+		transform: rotate(-0.3deg) translateY(0%);
+	}
+
+	.folder-tab {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 44%;
+		height: 10%;
+		background: linear-gradient(180deg, #b8905f 0%, #a8804f 100%);
+		border-radius: 4px 10px 0 0;
+		z-index: 1;
+	}
+
+	.folder-back {
+		position: absolute;
+		top: 2.5%;
+		left: 0;
+		right: 2%;
+		bottom: 0;
+		background: linear-gradient(180deg, #a67f50 0%, #946f43 100%);
+		border-radius: 3px 8px 0 0;
+		z-index: 1;
+	}
+
+	.pal-sage .folder-tab,
+	.pal-sage .folder-back {
+		background: linear-gradient(180deg, #356037 0%, #274a29 100%);
+	}
+
+	.pal-slate .folder-tab,
+	.pal-slate .folder-back {
+		background: linear-gradient(180deg, #4f6678 0%, #3e5262 100%);
+	}
+
+	.folder-sheets {
+		position: absolute;
+		top: 4%;
+		left: 16%;
+		right: 5%;
+		height: 22%;
+		z-index: 2;
+		transition: transform 280ms var(--ease-out);
+	}
+
+	:global(a:hover) .folder-sheets,
+	:global(.collage-card:hover) .folder-sheets,
+	:global(.post-card:hover) .folder-sheets {
+		transform: translateY(-4px);
+	}
+
+	.folder-sheets .sheet {
+		position: absolute;
+		inset: 0;
+		background: #fdfcf8;
+		border: 1px solid rgba(21, 34, 22, 0.14);
+		box-shadow: 0 -1px 2px rgba(21, 34, 22, 0.08);
+	}
+
+	.folder-sheets .s-back {
+		transform: translate(3px, -3px) rotate(1.1deg);
+		background: #f3f1e9;
+	}
+
+	.folder-sheets .s-mid {
+		transform: translate(1px, -1px) rotate(-0.6deg);
+		background: #f8f6ef;
+	}
+
+	.folder-sheets .s-front {
+		transform: translate(0, 2px);
+		background: #ffffff;
+	}
+
+	.folder-peek-sleeves {
+		position: absolute;
+		top: -2%;
+		left: 14%;
+		right: 6%;
+		height: 36%;
+		z-index: 2;
+		transition: transform 280ms var(--ease-out);
+	}
+
+	:global(a:hover) .folder-peek-sleeves,
+	:global(.collage-card:hover) .folder-peek-sleeves {
+		transform: translateY(-6px);
+	}
+
+	.folder-sleeve-peek {
+		position: absolute;
+		width: 44%;
+		aspect-ratio: 1;
+		border: 1.5px solid #152216;
+		background: #fffdf8;
+		box-shadow: 0 3px 8px rgba(21, 34, 22, 0.25);
+		overflow: hidden;
+		transition: transform 280ms var(--ease-out);
+	}
+
+	.folder-sleeve-peek :global(img) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.folder-sleeve-peek.sp-0 {
+		left: 2%;
+		top: 8%;
+		transform: rotate(-8deg);
+	}
+
+	.folder-sleeve-peek.sp-1 {
+		left: 28%;
+		top: 0%;
+		transform: rotate(2deg);
+		z-index: 2;
+	}
+
+	.folder-sleeve-peek.sp-2 {
+		right: 2%;
+		top: 10%;
+		transform: rotate(9deg);
+	}
+
+	.folder-front {
+		position: absolute;
+		top: 11%;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		z-index: 3;
+		background: linear-gradient(155deg, #c69f6f 0%, #b58c5a 54%, #a17948 100%);
+		border-radius: 2px 10px 0 0;
+		box-shadow:
+			inset 1px 1px 0 rgba(255, 250, 236, 0.34),
+			inset -2px 0 0 rgba(56, 36, 14, 0.28);
+		overflow: hidden;
+		padding: 8% 8% 10% 9%;
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-end;
+	}
+
+	.pal-sage .folder-front {
+		background: linear-gradient(155deg, #437645 0%, #346036 56%, #284d2a 100%);
+	}
+
+	.pal-slate .folder-front {
+		background: linear-gradient(155deg, #627d91 0%, #4e687b 56%, #3f5566 100%);
+	}
+
+	.folder-spine {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		left: 0;
+		width: 4.5%;
+		background: linear-gradient(90deg, rgba(255, 255, 255, 0.14) 0%, rgba(21, 34, 22, 0.16) 55%, transparent 100%);
+		pointer-events: none;
+	}
+
+	.folder-grain {
+		position: absolute;
+		inset: 0;
+		background-image: url('/noise-sigil-white.png');
+		background-repeat: repeat;
+		opacity: 0.22;
+		mix-blend-mode: overlay;
+		pointer-events: none;
+	}
+
+	.folder-stamp {
+		position: absolute;
+		top: 7%;
+		right: 8%;
+		width: min(29%, 28cqmin);
+		aspect-ratio: 1;
+		color: #9b261c;
+		mix-blend-mode: multiply;
+		opacity: 0.86;
+		transform: rotate(-11deg);
+		display: grid;
+		place-items: center;
+		pointer-events: none;
+	}
+
+	.pal-sage .folder-stamp,
+	.pal-slate .folder-stamp {
+		color: #f3d778;
+		mix-blend-mode: normal;
+		opacity: 0.88;
+	}
+
+	.stamp-ring {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+	}
+
+	.stamp-copy {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+		line-height: 1.05;
+		font-family: var(--font-mono);
+		font-weight: 600;
+		text-transform: uppercase;
+	}
+
+	.stamp-top,
+	.stamp-bot {
+		font-size: clamp(6px, 2.3cqmin, 10px);
+		letter-spacing: 0.08em;
+	}
+
+	.stamp-mid {
+		font-family: var(--font-poster);
+		font-size: clamp(9px, 3.6cqmin, 16px);
+		letter-spacing: 0.03em;
+	}
+
+	.folder-type {
+		position: relative;
+		z-index: 2;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		margin-top: 6%;
+		gap: 0.02em;
+	}
+
+	.folder-line {
+		font-family: var(--font-poster);
+		font-weight: 800;
+		font-size: clamp(1.45rem, 17.2cqmin, 5.2rem);
+		line-height: 0.85;
+		letter-spacing: -0.02em;
+		text-transform: uppercase;
+		color: #fbf9f2;
+		text-shadow: 0 1px 0 rgba(21, 34, 22, 0.14);
+	}
+
+	.folder-line.is-accent {
+		color: #151d16;
+		text-shadow: none;
+	}
+
+	.pal-sage .folder-line.is-accent {
+		color: #f3d778;
+	}
+
+	/* 2. WHEATPASTE TORN-PAPER GIG FLYER */
+	.torn-stage {
+		position: relative;
+		width: 100%;
+		height: 100%;
+		background: #101711;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		padding: 10% 7%;
+		overflow: hidden;
+	}
+
+	.pal-sage .torn-stage {
+		background: #1b3b1e;
+	}
+
+	.torn-grain {
+		position: absolute;
+		inset: 0;
+		background-image: url('/noise-sigil-white.png');
+		opacity: 0.18;
+		mix-blend-mode: screen;
+		pointer-events: none;
+	}
+
+	.torn-halftone {
+		position: absolute;
+		inset: 0;
+		background-image: radial-gradient(rgba(250, 248, 240, 0.09) 1px, transparent 1px);
+		background-size: 8px 8px;
+		pointer-events: none;
+	}
+
+	.torn-strips {
+		position: relative;
+		z-index: 2;
+		width: 100%;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 4cqmin;
+	}
+
+	.torn-strip {
+		position: relative;
+		max-width: 94%;
+		background: #faf8f0;
+		color: #101711;
+		padding: 3.2cqmin 6.5cqmin 2.6cqmin;
+		box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+		transition: transform 260ms var(--ease-out);
+	}
+
+	.torn-strip.strip-0 {
+		transform: rotate(-2.1deg);
+		clip-path: polygon(
+			1% 6%, 8% 1%, 19% 5%, 31% 0%, 44% 4%, 58% 1%, 72% 5%, 86% 0%, 99% 4%,
+			100% 34%, 98% 68%, 99% 96%,
+			89% 99%, 75% 95%, 61% 100%, 46% 96%, 32% 99%, 17% 95%, 4% 99%, 0% 94%,
+			1% 52%
+		);
+	}
+
+	.torn-strip.strip-1 {
+		transform: rotate(1.7deg);
+		clip-path: polygon(
+			0% 3%, 14% 0%, 27% 5%, 41% 1%, 55% 4%, 69% 0%, 84% 5%, 99% 2%,
+			98% 48%, 100% 94%,
+			91% 100%, 78% 95%, 64% 99%, 49% 96%, 34% 100%, 20% 95%, 6% 99%, 1% 95%,
+			0% 45%
+		);
+	}
+
+	.torn-strip.strip-2 {
+		transform: rotate(-1.2deg);
+		background: #cde5c4;
+		clip-path: polygon(
+			2% 5%, 16% 0%, 33% 4%, 51% 1%, 68% 5%, 85% 0%, 98% 4%,
+			100% 52%, 98% 96%,
+			84% 99%, 67% 95%, 49% 100%, 31% 96%, 14% 99%, 1% 94%, 0% 48%
+		);
+	}
+
+	:global(a:hover) .torn-strip.strip-0,
+	:global(.collage-card:hover) .torn-strip.strip-0,
+	:global(.post-card:hover) .torn-strip.strip-0 {
+		transform: rotate(-0.8deg) scale(1.02);
+	}
+
+	:global(a:hover) .torn-strip.strip-1,
+	:global(.collage-card:hover) .torn-strip.strip-1,
+	:global(.post-card:hover) .torn-strip.strip-1 {
+		transform: rotate(0.6deg) scale(1.02);
+	}
+
+	.torn-text {
+		display: block;
+		font-family: var(--font-poster);
+		font-weight: 800;
+		font-size: clamp(1.35rem, 16cqmin, 4.8rem);
+		line-height: 0.88;
+		letter-spacing: -0.01em;
+		text-transform: uppercase;
+		text-align: center;
+		white-space: nowrap;
+	}
+
+	.torn-kicker {
+		position: absolute;
+		bottom: 5%;
+		right: 6%;
+		z-index: 3;
+		font-family: var(--font-mono);
+		font-size: clamp(9px, 3cqmin, 12px);
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: rgba(250, 248, 240, 0.56);
+	}
+
+	/* 3. STACKED RISOGRAPH ZINE SPREAD */
+	.zine-stage {
+		position: relative;
+		width: 100%;
+		height: 100%;
+		background: radial-gradient(circle at 30% 20%, #273328 0%, #141c15 72%, #0e140f 100%);
+		overflow: hidden;
+	}
+
+	.zine-sheet {
+		position: absolute;
+		background: #faf8f0;
+		padding: 3.5cqmin;
+		box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+		transition: transform 320ms var(--ease-out);
+	}
+
+	.zine-back-2 {
+		top: -4%;
+		left: 8%;
+		width: 78%;
+		height: 78%;
+		transform: rotate(-8deg);
+		opacity: 0.86;
+		z-index: 1;
+	}
+
+	.zine-back-2 :global(img) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		filter: saturate(0.75) contrast(1.1);
+	}
+
+	.zine-back-1 {
+		top: 6%;
+		right: -6%;
+		width: 76%;
+		height: 86%;
+		transform: rotate(-3.5deg);
+		z-index: 2;
+	}
+
+	.zine-sheet-inner {
+		position: relative;
+		width: 100%;
+		height: 100%;
+		overflow: hidden;
+		background: #1b281c;
+	}
+
+	.zine-sheet-inner :global(img) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		filter: contrast(1.12) saturate(0.95);
+	}
+
+	.zine-peek-head {
+		position: absolute;
+		top: 6%;
+		right: 8%;
+		font-family: var(--font-poster);
+		font-weight: 800;
+		font-size: clamp(1rem, 11cqmin, 3.6rem);
+		line-height: 0.9;
+		color: #faf8f0;
+		text-transform: uppercase;
+		text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+	}
+
+	.zine-front {
+		bottom: -6%;
+		left: -4%;
+		width: 72%;
+		height: 82%;
+		transform: rotate(-9.5deg);
+		z-index: 3;
+	}
+
+	:global(a:hover) .zine-front,
+	:global(.collage-card:hover) .zine-front,
+	:global(.post-card:hover) .zine-front {
+		transform: rotate(-6.5deg) translate(2%, -2%);
+	}
+
+	:global(a:hover) .zine-back-1,
+	:global(.collage-card:hover) .zine-back-1,
+	:global(.post-card:hover) .zine-back-1 {
+		transform: rotate(-1.5deg) translate(1%, -1%);
+	}
+
+	.zine-front-art {
+		position: relative;
+		width: 100%;
+		height: 100%;
+		overflow: hidden;
+		background: #19261b;
+	}
+
+	.zine-front-art :global(img) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		filter: contrast(1.14) saturate(0.92);
+	}
+
+	.zine-riso-tint {
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(160deg, rgba(24, 52, 28, 0.12) 0%, rgba(16, 30, 18, 0.72) 100%);
+		pointer-events: none;
+	}
+
+	.zine-dots {
+		position: absolute;
+		inset: 0;
+		background-image:
+			radial-gradient(rgba(250, 248, 240, 0.16) 1px, transparent 1px),
+			url('/noise-sigil-white.png');
+		background-size: 6px 6px, auto;
+		opacity: 0.55;
+		mix-blend-mode: screen;
+		pointer-events: none;
+	}
+
+	.zine-cover-type {
+		position: absolute;
+		left: 8%;
+		bottom: 12%;
+		right: 8%;
+		z-index: 4;
+		display: flex;
+		flex-direction: column;
+		font-family: var(--font-poster);
+		font-weight: 800;
+		font-size: clamp(1.6rem, 15.5cqmin, 5.2rem);
+		line-height: 0.84;
+		letter-spacing: -0.01em;
+		text-transform: uppercase;
+		color: #faf8f0;
+		text-shadow: 0 3px 16px rgba(0, 0, 0, 0.55);
+	}
+
+	.zine-accent {
+		color: #cde5c4;
+	}
+
+	.zine-kicker {
+		position: absolute;
+		top: 6%;
+		left: 8%;
+		z-index: 4;
+		padding: 0.15rem 0.45rem;
+		background: #faf8f0;
+		color: #152216;
+		font-family: var(--font-mono);
+		font-size: clamp(8px, 2.5cqmin, 11px);
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	/* 4. RECORD-SHOP THERMAL RECEIPT ON TURNTABLE PLATTER */
+	.receipt-stage {
+		position: relative;
+		width: 100%;
+		height: 100%;
+		background: radial-gradient(circle at 50% 45%, #eeeae0 0%, #e1dccd 100%);
+		display: grid;
+		place-items: center;
+		overflow: hidden;
+		padding: 8%;
+	}
+
+	.platter-disc {
+		position: absolute;
+		width: 78cqmin;
+		height: 78cqmin;
+		border-radius: 50%;
+		background:
+			radial-gradient(circle at 50% 50%, #d4d2cb 0%, #a9a8a2 48%, #777772 52%, #e6e4de 56%, #b2b1ab 78%, #595955 96%, #2b2c29 100%);
+		box-shadow:
+			0 12px 24px rgba(21, 34, 22, 0.25),
+			inset 0 2px 6px rgba(255, 255, 255, 0.7);
+		display: grid;
+		place-items: center;
+	}
+
+	.platter-inner {
+		width: 72%;
+		height: 72%;
+		border-radius: 50%;
+		background: repeating-radial-gradient(
+			circle at center,
+			rgba(255, 255, 255, 0.14) 0 1px,
+			rgba(21, 34, 22, 0.08) 1px 4px
+		);
+		border: 1px solid rgba(21, 34, 22, 0.24);
+		display: grid;
+		place-items: center;
+	}
+
+	.platter-spindle {
+		width: 10%;
+		height: 10%;
+		border-radius: 50%;
+		background: #2b2c29;
+		border: 2px solid #e6e4de;
+	}
+
+	.receipt-paper {
+		position: relative;
+		z-index: 3;
+		width: min(64%, 58cqmin);
+		background: #fdfcf9;
+		color: #152216;
+		padding: 5.5cqmin 4.8cqmin 4.5cqmin;
+		transform: rotate(7.5deg);
+		box-shadow:
+			0 10px 22px rgba(21, 34, 22, 0.26),
+			0 1px 3px rgba(21, 34, 22, 0.16);
+		font-family: var(--font-mono);
+		transition: transform 280ms var(--ease-out);
+		clip-path: polygon(
+			0% 1.5%, 4% 0%, 8% 1.5%, 12% 0%, 16% 1.5%, 20% 0%, 24% 1.5%, 28% 0%, 32% 1.5%, 36% 0%, 40% 1.5%, 44% 0%, 48% 1.5%, 52% 0%, 56% 1.5%, 60% 0%, 64% 1.5%, 68% 0%, 72% 1.5%, 76% 0%, 80% 1.5%, 84% 0%, 88% 1.5%, 92% 0%, 96% 1.5%, 100% 0%,
+			100% 98.5%, 96% 100%, 92% 98.5%, 88% 100%, 84% 98.5%, 80% 100%, 76% 98.5%, 72% 100%, 68% 98.5%, 64% 100%, 60% 98.5%, 56% 100%, 52% 98.5%, 48% 100%, 44% 98.5%, 40% 100%, 36% 98.5%, 32% 100%, 28% 98.5%, 24% 100%, 20% 98.5%, 16% 100%, 12% 98.5%, 8% 100%, 4% 98.5%, 0% 100%
+		);
+	}
+
+	:global(a:hover) .receipt-paper,
+	:global(.collage-card:hover) .receipt-paper,
+	:global(.post-card:hover) .receipt-paper {
+		transform: rotate(3.5deg) translateY(-3px);
+	}
+
+	.receipt-head {
+		text-align: center;
+		display: flex;
+		flex-direction: column;
+		gap: 0.1rem;
+		margin-bottom: 2.5cqmin;
+	}
+
+	.receipt-brand {
+		font-family: var(--font-display);
+		font-weight: 700;
+		font-size: clamp(9px, 3.8cqmin, 15px);
+		letter-spacing: 0.04em;
+	}
+
+	.receipt-sub {
+		font-size: clamp(6.5px, 2.2cqmin, 9px);
+		color: #59685a;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+	}
+
+	.receipt-rule {
+		border-top: 1px dashed rgba(21, 34, 22, 0.35);
+		margin: 2cqmin 0;
+	}
+
+	.receipt-rows {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 1.4cqmin;
+	}
+
+	.receipt-rows li {
+		margin: 0;
+		display: flex;
+		gap: 1.8cqmin;
+		font-size: clamp(6.5px, 2.3cqmin, 9.5px);
+		line-height: 1.2;
+		text-transform: uppercase;
+	}
+
+	.r-idx {
+		color: #2f6f34;
+		font-weight: 600;
+		flex-shrink: 0;
+	}
+
+	.r-item {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.receipt-total {
+		display: flex;
+		justify-content: space-between;
+		font-size: clamp(7px, 2.4cqmin, 10px);
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		margin-bottom: 2.5cqmin;
+	}
+
+	.receipt-barcode svg {
+		width: 100%;
+		height: clamp(12px, 6cqmin, 24px);
+		fill: #152216;
+		display: block;
+	}
+
+	.receipt-corner-badge {
+		position: absolute;
+		right: 5%;
+		bottom: 5%;
+		z-index: 4;
+		background: #fffdf8;
+		border: 1.5px solid #152216;
+		padding: 1.5cqmin 2.5cqmin;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		box-shadow: 2px 2px 0 #152216;
+		transform: rotate(-3deg);
+	}
+
+	.rcb-top {
+		font-family: var(--font-mono);
+		font-size: clamp(6px, 2.2cqmin, 9px);
+		font-weight: 600;
+		letter-spacing: 0.1em;
+		color: #9b261c;
+	}
+
+	.rcb-big {
+		font-family: var(--font-poster);
+		font-weight: 800;
+		font-size: clamp(12px, 6.2cqmin, 26px);
+		line-height: 0.88;
+		color: #152216;
+		text-transform: uppercase;
+	}
+
+	/* 5. 12" LP VINYL JACKET + PEEKING RECORD + HYPE STICKER */
+	.vinyl-stage {
+		position: relative;
+		width: 100%;
+		height: 100%;
+		background: radial-gradient(circle at 42% 45%, #f1eee4 0%, #e4dfd1 100%);
+		display: grid;
+		place-items: center;
+		padding: 10% 8%;
+		overflow: hidden;
+	}
+
+	.pal-sage .vinyl-stage {
+		background: radial-gradient(circle at 42% 45%, #e6efe2 0%, #d4e3ce 100%);
+	}
+
+	.vinyl-assembly {
+		position: relative;
+		width: min(86%, 82cqmin);
+		aspect-ratio: 1.24 / 1;
+		display: flex;
+		align-items: center;
+	}
+
+	.vinyl-disc {
+		position: absolute;
+		right: 0;
+		width: 75%;
+		aspect-ratio: 1;
+		border-radius: 50%;
+		background: repeating-radial-gradient(circle at 50% 50%, #151916 0 2px, #202621 2px 4px);
+		box-shadow: 0 10px 22px rgba(16, 23, 17, 0.35);
+		display: grid;
+		place-items: center;
+		overflow: hidden;
+		transition: transform 360ms var(--ease-out);
+	}
+
+	:global(a:hover) .vinyl-disc,
+	:global(.collage-card:hover) .vinyl-disc,
+	:global(.post-card:hover) .vinyl-disc {
+		transform: translateX(9%) rotate(22deg);
+	}
+
+	.vinyl-sheen {
+		position: absolute;
+		inset: 0;
+		border-radius: 50%;
+		background: conic-gradient(
+			from 35deg,
+			transparent 0deg,
+			rgba(255, 255, 255, 0.14) 24deg,
+			transparent 55deg,
+			transparent 185deg,
+			rgba(255, 255, 255, 0.1) 210deg,
+			transparent 245deg
+		);
+	}
+
+	.vinyl-label {
+		position: relative;
+		z-index: 2;
+		width: 34%;
+		aspect-ratio: 1;
+		border-radius: 50%;
+		background: #2f6f34;
+		border: 2px solid #faf8f0;
+		display: grid;
+		place-items: center;
+		color: #faf8f0;
+		font-family: var(--font-mono);
+		font-size: clamp(6px, 2.2cqmin, 9px);
+		font-weight: 600;
+		letter-spacing: 0.12em;
+	}
+
+	.vinyl-label::after {
+		content: '';
+		position: absolute;
+		width: 18%;
+		height: 18%;
+		border-radius: 50%;
+		background: #e4dfd1;
+		border: 1px solid #152216;
+	}
+
+	.vinyl-jacket {
+		position: relative;
+		z-index: 3;
+		width: 76%;
+		aspect-ratio: 1;
+		border: 1.5px solid #152216;
+		background: #152216;
+		box-shadow:
+			6px 8px 18px rgba(21, 34, 22, 0.28),
+			2px 2px 0 #152216;
+		overflow: hidden;
+		transition: transform 280ms var(--ease-out);
+	}
+
+	:global(a:hover) .vinyl-jacket,
+	:global(.collage-card:hover) .vinyl-jacket,
+	:global(.post-card:hover) .vinyl-jacket {
+		transform: translateX(-2%);
+	}
+
+	.vinyl-jacket :global(img) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.vinyl-jacket-crease {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		left: 0;
+		width: 6%;
+		background: linear-gradient(90deg, rgba(255, 255, 255, 0.25) 0%, rgba(0, 0, 0, 0.22) 45%, transparent 100%);
+		pointer-events: none;
+	}
+
+	.vinyl-hype-sticker {
+		position: absolute;
+		top: 7%;
+		right: 7%;
+		background: #f3d778;
+		color: #152216;
+		border: 1.5px solid #152216;
+		padding: 1.6cqmin 2.8cqmin;
+		transform: rotate(5deg);
+		box-shadow: 2px 2px 0 #152216;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+		line-height: 1;
+	}
+
+	.vhs-top {
+		font-family: var(--font-mono);
+		font-size: clamp(6px, 2cqmin, 8.5px);
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+	}
+
+	.vhs-main {
+		font-family: var(--font-poster);
+		font-weight: 800;
+		font-size: clamp(11px, 5.2cqmin, 22px);
+		text-transform: uppercase;
+		margin-top: 0.1em;
+	}
+
+	/* 6. FULL-BLEED EDITORIAL MAGAZINE COVER POSTER */
+	.poster-stage {
+		position: relative;
+		width: 100%;
+		height: 100%;
+		background: #141c15;
+		overflow: hidden;
+	}
+
+	.poster-stage :global(img) {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		filter: contrast(1.06) saturate(1.05);
+		transition: transform 380ms var(--ease-out);
+	}
+
+	:global(a:hover) .poster-stage :global(img),
+	:global(.collage-card:hover) .poster-stage :global(img),
+	:global(.post-card:hover) .poster-stage :global(img) {
+		transform: scale(1.035);
+	}
+
+	.poster-scrim {
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(
+			180deg,
+			rgba(16, 23, 17, 0.28) 0%,
+			rgba(16, 23, 17, 0.08) 38%,
+			rgba(16, 23, 17, 0.84) 100%
+		);
+		z-index: 1;
+	}
+
+	.poster-grain {
+		position: absolute;
+		inset: 0;
+		background-image: url('/noise-sigil-white.png');
+		opacity: 0.22;
+		mix-blend-mode: screen;
+		z-index: 2;
+		pointer-events: none;
+	}
+
+	.poster-copy {
+		position: relative;
+		z-index: 3;
+		height: 100%;
+		padding: 6% 6.5% 5.5%;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+	}
+
+	.poster-top-row {
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-start;
+		gap: 0.5rem;
+	}
+
+	.poster-kicker {
+		padding: 0.2rem 0.5rem;
+		background: rgba(21, 34, 22, 0.82);
+		color: #faf8f0;
+		font-family: var(--font-mono);
+		font-size: clamp(9px, 2.5cqmin, 12px);
+		font-weight: 500;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+	}
+
+	.poster-sigil-badge {
+		padding: 0.2rem 0.48rem;
+		background: #faf8f0;
+		color: #152216;
+		border: 1px solid #152216;
+		font-family: var(--font-display);
+		font-weight: 700;
+		font-size: clamp(9px, 2.5cqmin, 12px);
+		letter-spacing: 0.08em;
+	}
+
+	.poster-headline {
+		display: flex;
+		flex-direction: column;
+		font-family: var(--font-poster);
+		font-weight: 800;
+		font-size: clamp(2.2rem, 19cqmin, 6.8rem);
+		line-height: 0.83;
+		letter-spacing: -0.015em;
+		text-transform: uppercase;
+		color: #fffdf8;
+		text-shadow: 0 4px 24px rgba(0, 0, 0, 0.48);
+	}
+
+	.poster-accent {
+		color: #cde5c4;
+	}
+
+	/* 7. PHOTO + HIGH-CONTRAST LABEL BLOCK COLLAGE */
+	.sticker-stage {
+		position: relative;
+		width: 100%;
+		height: 100%;
+		background: #172018;
+		overflow: hidden;
+	}
+
+	.sticker-stage :global(img) {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 360ms var(--ease-out);
+	}
+
+	:global(a:hover) .sticker-stage :global(img),
+	:global(.collage-card:hover) .sticker-stage :global(img),
+	:global(.post-card:hover) .sticker-stage :global(img) {
+		transform: scale(1.035);
+	}
+
+	.sticker-grain {
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(180deg, rgba(16, 23, 17, 0.08) 0%, rgba(16, 23, 17, 0.34) 100%);
+		pointer-events: none;
+		z-index: 1;
+	}
+
+	.sticker-blocks {
+		position: absolute;
+		right: 5%;
+		bottom: 7%;
+		z-index: 2;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-end;
+		gap: 1.5cqmin;
+		max-width: 86%;
+	}
+
+	.sticker-block {
+		background: #101711;
+		color: #fffdf8;
+		padding: 1.6cqmin 3.4cqmin 1.2cqmin;
+		font-family: var(--font-poster);
+		font-weight: 800;
+		font-size: clamp(1.3rem, 13.5cqmin, 4.2rem);
+		line-height: 0.88;
+		letter-spacing: 0.01em;
+		text-transform: uppercase;
+		box-shadow: 3px 3px 0 rgba(255, 253, 248, 0.85);
+	}
+
+	.sticker-block.is-accent {
+		background: #cde5c4;
+		color: #101711;
+		box-shadow: 3px 3px 0 #101711;
+	}
+
+	/* 8. PANORAMIC 35MM RECORD-SHOP CONTACT SHEET */
+	.contact-stage {
+		position: relative;
+		width: 100%;
+		height: 100%;
+		background: #f2efe5;
+		color: #152216;
+		display: flex;
+		flex-direction: column;
+		overflow: hidden;
+	}
+
+	.contact-strip-head {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.42rem 0.85rem;
+		background: #152216;
+		color: #faf8f0;
+		font-family: var(--font-mono);
+		font-size: clamp(8.5px, 2cqmin, 11px);
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		flex-shrink: 0;
+	}
+
+	.contact-body {
+		flex: 1;
+		min-height: 0;
+		padding: 4.5% 4.5% 4.5%;
+		display: grid;
+		grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.45fr);
+		gap: 4%;
+		align-items: center;
+	}
+
+	.contact-title-col {
+		display: flex;
+		flex-direction: column;
+		gap: 3cqmin;
+		min-width: 0;
+	}
+
+	.contact-big-type {
+		display: flex;
+		flex-direction: column;
+		font-family: var(--font-poster);
+		font-weight: 800;
+		font-size: clamp(1.7rem, 15.5cqmin, 5.2rem);
+		line-height: 0.84;
+		letter-spacing: -0.015em;
+		text-transform: uppercase;
+		color: #152216;
+	}
+
+	.contact-accent {
+		color: #2f6f34;
+	}
+
+	.contact-note {
+		margin: 0;
+		font-family: var(--font-sans);
+		font-style: italic;
+		font-size: clamp(11px, 3cqmin, 15px);
+		line-height: 1.42;
+		color: #3c4a3d;
+		display: -webkit-box;
+		-webkit-line-clamp: 3;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+
+	.contact-frames {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 3cqmin;
+		height: 100%;
+		align-content: center;
+	}
+
+	.contact-frames.count-3 {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.contact-frame {
+		position: relative;
+		aspect-ratio: 1;
+		border: 1.5px solid #152216;
+		background: #fffdf8;
+		padding: 4%;
+		box-shadow: 2px 2px 0 #152216;
+		overflow: hidden;
+		transition: transform 260ms var(--ease-out);
+	}
+
+	:global(a:hover) .contact-frame,
+	:global(.collage-card:hover) .contact-frame {
+		transform: translateY(-2px);
+	}
+
+	.contact-frame :global(img) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.frame-num {
+		position: absolute;
+		bottom: 4%;
+		right: 4%;
+		padding: 1px 4px;
+		background: rgba(21, 34, 22, 0.86);
+		color: #faf8f0;
+		font-family: var(--font-mono);
+		font-size: clamp(7px, 1.9cqmin, 10px);
+		letter-spacing: 0.06em;
+	}
+
+	@container (min-aspect-ratio: 1.75 / 1) {
+		.contact-body {
+			grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.55fr);
+			padding: 3% 4%;
+		}
+
+		.contact-note {
+			display: none;
+		}
+
+		.contact-frames,
+		.contact-frames.count-3 {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 2.5cqmin;
+		}
+
+		.contact-frames .contact-frame:nth-child(4) {
+			display: none;
+		}
+	}
+
+	@container (max-width: 480px) {
+		.contact-body {
+			grid-template-columns: 1fr;
+			gap: 4%;
+		}
+
+		.contact-note {
+			display: none;
+		}
+
+		.contact-frames,
+		.contact-frames.count-3 {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+
+		.contact-frames .contact-frame:nth-child(4) {
+			display: block;
+		}
+	}
+
+	/* 9. FULL-BLEED EDITORIAL PHOTOGRAPH */
+	.photo-stage {
+		position: relative;
+		width: 100%;
+		height: 100%;
+		background: #172018;
+		overflow: hidden;
+	}
+
+	.photo-stage :global(img) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: center 22%;
+		transition: transform 360ms var(--ease-out);
+	}
+
+	:global(a:hover) .photo-stage :global(img),
+	:global(.collage-card:hover) .photo-stage :global(img) {
+		transform: scale(1.03);
+	}
+
+	.photo-stamp {
+		position: absolute;
+		top: 0.65rem;
+		left: 0.65rem;
+		padding: 0.16rem 0.48rem;
+		background: #fffdf8;
+		color: #152216;
+		border: 1px solid #152216;
+		font-family: var(--font-mono);
+		font-size: 10px;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	/* 10. STACKED DUAL EDITORIAL PORTRAIT */
+	.duet-stage {
+		position: relative;
+		width: 100%;
+		height: 100%;
+		background: #ece8dc;
+		padding: 4%;
+		display: grid;
+		grid-template-rows: 1fr 1fr;
+		gap: 3%;
+		overflow: hidden;
+	}
+
+	.duet-frame {
+		position: relative;
+		width: 100%;
+		height: 100%;
+		min-height: 0;
+		border: 1px solid #152216;
+		background: #172018;
+		overflow: hidden;
+	}
+
+	.duet-frame :global(img) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: center 20%;
+		transition: transform 360ms var(--ease-out);
+	}
+
+	:global(a:hover) .duet-frame :global(img),
+	:global(.collage-card:hover) .duet-frame :global(img) {
+		transform: scale(1.03);
+	}
+
+	.duet-tag {
+		position: absolute;
+		left: 0.45rem;
+		bottom: 0.45rem;
+		padding: 0.12rem 0.4rem;
+		background: rgba(21, 34, 22, 0.84);
+		color: #fffdf8;
+		font-family: var(--font-mono);
+		font-size: 9.5px;
+		font-weight: 500;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.duet-kicker {
+		position: absolute;
+		top: 0.7rem;
+		right: 0.7rem;
+		z-index: 3;
+		padding: 0.14rem 0.42rem;
+		background: #fffdf8;
+		color: #152216;
+		border: 1px solid #152216;
+		font-family: var(--font-mono);
+		font-size: 9.5px;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+</style>

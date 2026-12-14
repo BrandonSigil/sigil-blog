@@ -1,8 +1,9 @@
 ---
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
-import NmfPoster from './NmfPoster.astro';
+import ArtifactCover from './ArtifactCover.astro';
 import TastingNote from './TastingNote.astro';
+import { getPostArtifactSpec } from '../lib/artifacts';
 import {
 	categoryLabel,
 	estimateReadTime,
@@ -30,6 +31,9 @@ const albumCount = albums.length;
 const firstTasting = albums.find((a) => a.tastingNote)?.tastingNote;
 const isSigilPick = post.data.sigilPick || (post.data.rating !== undefined && post.data.rating >= 8.5);
 const href = `/blog/${post.id}`;
+const hasCovers = Boolean(spotlight || mosaic.length > 0);
+const spec = getPostArtifactSpec(post, hasCovers);
+
 const searchBlob = [
 	post.data.title,
 	post.data.artist,
@@ -51,27 +55,20 @@ const searchBlob = [
 	<a href={href} class="card-link">
 		{variant !== 'compact' && (
 			<div class="card-media">
-				{cat === 'nmf' ? (
-					<NmfPoster
-						image={spotlight}
-						title={post.data.title}
-						slug={post.id}
-						dateLabel={formatShortDate(post.data.pubDate)}
-						size={variant === 'lead' ? 'hero' : 'card'}
-					/>
-				) : post.data.heroImage ? (
-					<Image
-						src={post.data.heroImage}
-						alt={post.data.title}
-						width={variant === 'lead' ? 880 : 640}
-						height={variant === 'lead' ? 550 : 400}
-					/>
-				) : (
-					<div class="media-fallback">
-						<span class="fallback-kicker">{label}</span>
-						<span class="fallback-title">{post.data.title}</span>
-					</div>
-				)}
+				<ArtifactCover
+					variant={spec.variant}
+					titleLines={spec.titleLines}
+					accentLine={spec.accentLine}
+					stampText={spec.stampText}
+					kicker={spec.kicker}
+					note={firstTasting}
+					image={spotlight}
+					secondaryImages={mosaic.filter((img) => img !== spotlight)}
+					receiptItems={albums.map((a) => ({ artist: a.artist, album: a.album }))}
+					palette={spec.palette}
+					loading={variant === 'lead' ? 'eager' : 'lazy'}
+					alt={post.data.title}
+				/>
 
 				{post.data.rating !== undefined && (
 					<div class="score-badge">
@@ -84,7 +81,7 @@ const searchBlob = [
 
 		<div class="card-body">
 			<div class="card-meta-top">
-				<span class="kicker">{label}</span>
+				<span class:list={['cat-sticker', `tone-${spec.badgeTone}`]}>{spec.badgeLabel}</span>
 				<span class="mono-meta">{formatShortDate(post.data.pubDate)}</span>
 			</div>
 
@@ -128,25 +125,24 @@ const searchBlob = [
 
 <style>
 	.post-card {
-		background: var(--paper-card);
-		border-radius: 7px;
-		box-shadow: var(--shadow-card);
+		background: var(--surface);
+		border: 1px solid var(--ink);
+		box-shadow: 2px 2px 0 var(--ink);
 		overflow: hidden;
 		transition:
-			transform var(--dur-base) var(--ease-out),
-			box-shadow var(--dur-base) var(--ease-out);
+			transform var(--dur-press) var(--ease-out),
+			box-shadow var(--dur-fast) var(--ease-out);
 	}
 
 	@media (hover: hover) and (pointer: fine) {
 		.post-card:hover {
-			box-shadow: var(--shadow-card-hover);
-			transition-duration: var(--dur-fast);
+			box-shadow: 4px 4px 0 var(--ink);
 		}
 	}
 
 	.post-card:active {
-		transform: scale(0.988);
-		transition-duration: var(--dur-press);
+		transform: translate(2px, 2px);
+		box-shadow: 0 0 0 var(--ink);
 	}
 
 	.card-link {
@@ -157,23 +153,8 @@ const searchBlob = [
 		text-decoration: none;
 	}
 
-	/* Lead editorial card — tight, balanced, zero dead space */
 	.variant-lead {
-		box-shadow:
-			0 0 0 1.5px var(--green),
-			0 6px 20px -6px rgba(36, 74, 35, 0.14);
-	}
-
-	@media (hover: hover) and (pointer: fine) {
-		.variant-lead:hover {
-			box-shadow:
-				0 0 0 1.5px var(--green),
-				0 14px 32px -8px rgba(36, 74, 35, 0.2);
-		}
-	}
-
-	.variant-lead:active {
-		transform: scale(0.992);
+		box-shadow: 4px 4px 0 var(--ink);
 	}
 
 	.variant-lead .card-link {
@@ -187,8 +168,9 @@ const searchBlob = [
 		width: 100%;
 		min-width: 0;
 		height: 100%;
-		min-height: 300px;
-		border-right: 1.5px solid var(--green);
+		min-height: 340px;
+		border-right: 1px solid var(--ink);
+		border-bottom: none;
 	}
 
 	.variant-lead .card-body {
@@ -218,7 +200,7 @@ const searchBlob = [
 		display: flex;
 		flex-direction: column;
 		gap: 0.3rem;
-		font-size: 0.85rem;
+		font-size: 0.86rem;
 		color: var(--ink-soft);
 	}
 
@@ -232,13 +214,6 @@ const searchBlob = [
 		text-overflow: ellipsis;
 	}
 
-	.tl-num {
-		font-family: var(--font-mono);
-		font-size: 0.7rem;
-		font-weight: 600;
-		color: var(--green);
-	}
-
 	.lead-tracklist strong {
 		color: var(--ink);
 		font-weight: 600;
@@ -248,53 +223,12 @@ const searchBlob = [
 		color: var(--gray);
 	}
 
-	/* Media container */
 	.card-media {
 		position: relative;
-		aspect-ratio: 16 / 10;
+		aspect-ratio: 4 / 3.4;
 		overflow: hidden;
-		background: #141413;
-	}
-
-	.card-media > :global(img) {
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		object-position: center;
-		transition: transform 320ms var(--ease-out);
-	}
-
-	@media (hover: hover) and (pointer: fine) {
-		.post-card:hover .card-media > :global(img) {
-			transform: scale(1.025);
-		}
-	}
-
-	.media-fallback {
-		width: 100%;
-		height: 100%;
-		background: linear-gradient(135deg, #1b3a1c 0%, #3e7d3c 100%);
-		color: #f7f6f1;
-		padding: 1.35rem;
-		display: flex;
-		flex-direction: column;
-		justify-content: flex-end;
-		gap: 0.35rem;
-	}
-
-	.fallback-kicker {
-		font-family: var(--font-mono);
-		font-size: 0.7rem;
-		text-transform: uppercase;
-		letter-spacing: 0.12em;
-		opacity: 0.8;
-	}
-
-	.fallback-title {
-		font-family: var(--font-display);
-		font-size: 1.4rem;
-		font-weight: 700;
-		line-height: 1.1;
+		background: var(--putty);
+		border-bottom: 1px solid var(--ink);
 	}
 
 	.score-badge {
@@ -302,11 +236,11 @@ const searchBlob = [
 		top: 0.75rem;
 		right: 0.75rem;
 		z-index: 6;
-		background: var(--green);
-		color: #f7f6f1;
-		padding: 0.38rem 0.6rem;
-		border-radius: 4px;
-		border: 1.5px solid #f7f6f1;
+		background: var(--surface);
+		color: var(--ink);
+		padding: 0.35rem 0.58rem;
+		border: 1.5px solid var(--ink);
+		box-shadow: 2px 2px 0 var(--ink);
 		display: flex;
 		flex-direction: column;
 		align-items: center;
@@ -315,7 +249,7 @@ const searchBlob = [
 
 	.score-num {
 		font-family: var(--font-display);
-		font-size: 1.2rem;
+		font-size: 1.25rem;
 		font-weight: 700;
 	}
 
@@ -324,13 +258,12 @@ const searchBlob = [
 		font-size: 0.58rem;
 		text-transform: uppercase;
 		letter-spacing: 0.08em;
-		color: #9ed29c;
+		color: var(--green);
 		margin-top: 0.18rem;
 	}
 
-	/* Card text */
 	.card-body {
-		padding: 1.05rem 1.15rem 1rem;
+		padding: 0.95rem 1.05rem 0.9rem;
 		display: flex;
 		flex-direction: column;
 		flex: 1;
@@ -341,12 +274,12 @@ const searchBlob = [
 		align-items: center;
 		justify-content: space-between;
 		gap: 0.5rem;
-		margin-bottom: 0.45rem;
+		margin-bottom: 0.55rem;
 	}
 
 	.card-artist {
 		font-family: var(--font-mono);
-		font-size: 0.75rem;
+		font-size: 0.74rem;
 		text-transform: uppercase;
 		letter-spacing: 0.06em;
 		color: var(--gray);
@@ -355,7 +288,7 @@ const searchBlob = [
 
 	.card-title {
 		font-family: var(--font-display);
-		font-size: 1.22rem;
+		font-size: 1.18rem;
 		line-height: 1.16;
 		color: var(--ink);
 		margin: 0 0 0.4rem;
@@ -368,7 +301,7 @@ const searchBlob = [
 
 	.card-desc {
 		margin: 0 0 0.85rem;
-		font-size: 0.9rem;
+		font-size: 0.88rem;
 		line-height: 1.48;
 		color: var(--ink-soft);
 		display: -webkit-box;
@@ -401,10 +334,9 @@ const searchBlob = [
 	.mini-pips :global(img) {
 		width: 22px;
 		height: 22px;
-		border-radius: 3px;
 		object-fit: cover;
-		border: 1.5px solid var(--paper-card);
-		margin-left: -5px;
+		border: 1px solid var(--ink);
+		margin-left: -4px;
 	}
 
 	.mini-pips :global(img:first-child) {
@@ -416,9 +348,11 @@ const searchBlob = [
 		align-items: center;
 		gap: 0.25rem;
 		font-family: var(--font-mono);
-		font-size: 12px;
-		font-weight: 500;
-		color: var(--green);
+		font-size: 11.5px;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		color: var(--ink);
 		transition: color var(--dur-fast) var(--ease-out);
 	}
 
@@ -429,7 +363,7 @@ const searchBlob = [
 
 	@media (hover: hover) and (pointer: fine) {
 		.post-card:hover .card-read-cta {
-			color: var(--green-dark);
+			color: var(--green);
 		}
 
 		.post-card:hover .cta-arrow {
@@ -443,14 +377,14 @@ const searchBlob = [
 		}
 
 		.variant-lead .card-media {
-			aspect-ratio: 16 / 10;
-			min-height: 220px;
+			aspect-ratio: 4 / 3.4;
+			min-height: 250px;
 			border-right: none;
-			border-bottom: 1.5px solid var(--green);
+			border-bottom: 1px solid var(--ink);
 		}
 
 		.variant-lead .card-body {
-			padding: 1.25rem;
+			padding: 1.2rem;
 		}
 	}
 </style>

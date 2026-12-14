@@ -8,17 +8,15 @@ import { SITE_TITLE } from '../consts';
 import { buildSearchLinks, getUpcomingReleases, groupUpcomingByDate } from '../lib/music';
 
 const allReleases = await getUpcomingReleases({ scope: 'all' });
-const radarReleases = allReleases.filter((r) => r.isRadar);
+const radarCount = allReleases.filter((r) => r.isRadar).length;
 const grouped = groupUpcomingByDate(allReleases);
-const lanes = [...new Set(allReleases.map((r) => r.lane).filter(Boolean))].sort();
 
 const seenMonths = new Set<string>();
 const groupedWithAnchors = grouped.map((group) => {
 	const month = group.date.slice(0, 7);
 	const monthAnchor = !seenMonths.has(month) ? `m-${month}` : undefined;
 	seenMonths.add(month);
-	const hasRadar = group.items.some((item) => item.isRadar);
-	return { ...group, monthAnchor, hasRadar };
+	return { ...group, monthAnchor };
 });
 ---
 
@@ -27,13 +25,13 @@ const groupedWithAnchors = grouped.map((group) => {
 	<head>
 		<BaseHead
 			title={`Release Calendar | ${SITE_TITLE}`}
-			description="Upcoming albums on Sigil’s release calendar — updated daily, grouped by date with lane filters and a subscribable .ics feed."
+			description="Upcoming albums on Sigil’s release calendar — updated daily, grouped by release date with genre lane filters."
 		/>
 		<style>
 			.cal-hero {
-				padding-bottom: 2rem;
+				padding-bottom: 1.75rem;
 				margin-bottom: 1.75rem;
-				border-bottom: 1px solid var(--green);
+				border-bottom: 1px solid var(--ink);
 			}
 
 			.cal-hero-row {
@@ -70,49 +68,28 @@ const groupedWithAnchors = grouped.map((group) => {
 				align-items: center;
 				gap: 1rem 1.5rem;
 				flex-wrap: wrap;
-				margin-bottom: 2rem;
+				margin-bottom: 1.75rem;
 			}
 
-			.scope-switch {
+			.radar-legend {
 				display: inline-flex;
 				align-items: center;
-				gap: 0.25rem;
-				padding: 0.22rem;
-				border: 1px solid var(--rule-strong);
-				border-radius: 7px;
-				background: var(--paper-card);
-			}
-
-			.scope-btn {
-				border: none;
-				background: transparent;
-				color: var(--ink-soft);
+				gap: 0.45rem;
 				font-family: var(--font-mono);
-				font-size: 11.5px;
+				font-size: 11px;
 				font-weight: 500;
-				padding: 0.36rem 0.78rem;
-				border-radius: 5px;
-				cursor: pointer;
-				font-variant-numeric: tabular-nums;
-				transition:
-					transform var(--dur-press) var(--ease-out),
-					color var(--dur-fast) var(--ease-out),
-					background-color var(--dur-fast) var(--ease-out);
+				letter-spacing: 0.06em;
+				text-transform: uppercase;
+				color: var(--ink-soft);
+				white-space: nowrap;
 			}
 
-			@media (hover: hover) and (pointer: fine) {
-				.scope-btn:hover {
-					color: var(--green-dark);
-				}
-			}
-
-			.scope-btn:active {
-				transform: scale(0.96);
-			}
-
-			.scope-btn.is-active {
-				background: var(--green);
-				color: var(--white);
+			.radar-legend-swatch {
+				width: 14px;
+				height: 14px;
+				background: rgba(57, 110, 58, 0.14);
+				border: 1px solid var(--green);
+				display: inline-block;
 			}
 
 			.lane-bar {
@@ -122,14 +99,16 @@ const groupedWithAnchors = grouped.map((group) => {
 			}
 
 			.lane-pill {
-				border: 1px solid var(--rule-strong);
-				background: transparent;
+				border: 1px solid var(--ink);
+				background: var(--surface);
 				color: var(--ink);
 				font-family: var(--font-mono);
-				font-size: 11.5px;
+				font-size: 11px;
 				font-weight: 500;
-				padding: 0.38rem 0.8rem;
-				border-radius: 5px;
+				text-transform: uppercase;
+				letter-spacing: 0.05em;
+				padding: 0.38rem 0.75rem;
+				border-radius: 0;
 				cursor: pointer;
 				font-variant-numeric: tabular-nums;
 				transition:
@@ -141,8 +120,8 @@ const groupedWithAnchors = grouped.map((group) => {
 
 			@media (hover: hover) and (pointer: fine) {
 				.lane-pill:hover {
-					border-color: var(--green);
-					color: var(--green-dark);
+					background: var(--wash-radar);
+					color: var(--ink);
 				}
 			}
 
@@ -151,23 +130,24 @@ const groupedWithAnchors = grouped.map((group) => {
 			}
 
 			.lane-pill.is-active {
-				background: var(--green);
-				border-color: var(--green);
-				color: var(--white);
+				background: var(--ink);
+				border-color: var(--ink);
+				color: var(--surface);
 			}
 
 			.calendar-ledger {
-				background: var(--paper-card);
-				border-radius: 7px;
-				box-shadow: var(--shadow-card);
+				background: var(--surface);
+				border: 1px solid var(--ink);
+				border-radius: 0;
+				box-shadow: 2px 2px 0 var(--ink);
 				overflow: hidden;
 			}
 
 			.release-day-group {
 				display: grid;
 				grid-template-columns: 120px minmax(0, 1fr);
-				border-top: 1px solid var(--rule-strong);
-				scroll-margin-top: 5.5rem;
+				border-top: 1px solid var(--ink);
+				scroll-margin-top: 6rem;
 			}
 
 			.release-day-group:first-child {
@@ -176,22 +156,22 @@ const groupedWithAnchors = grouped.map((group) => {
 
 			.day-col {
 				padding: 1rem 1.1rem;
-				border-right: 1px solid var(--rule);
-				background: var(--green-tint);
+				border-right: 1px solid var(--ink);
+				background: var(--wash-radar);
 			}
 
 			.day-sticky {
 				position: sticky;
-				top: 5.5rem;
+				top: 6rem;
 			}
 
 			.day-date {
 				font-family: var(--font-mono);
 				font-size: 13px;
-				font-weight: 500;
+				font-weight: 600;
 				text-transform: uppercase;
 				letter-spacing: 0.08em;
-				color: var(--green);
+				color: var(--ink);
 				line-height: 1.2;
 				margin: 0;
 				font-variant-numeric: tabular-nums;
@@ -213,6 +193,10 @@ const groupedWithAnchors = grouped.map((group) => {
 
 			.release-row:first-child {
 				border-top: none;
+			}
+
+			.release-row.is-radar {
+				background: rgba(57, 110, 58, 0.09);
 			}
 
 			.release-info {
@@ -302,36 +286,19 @@ const groupedWithAnchors = grouped.map((group) => {
 						<span class="kicker">Release Calendar</span>
 						<h1>Upcoming releases</h1>
 						<p>
-							Forthcoming albums tracked daily, bundled by release date. Subscribe to the radar feed in Apple Calendar
-							or Google Calendar.
+							Forthcoming albums tracked daily and grouped by release date. Highlighted rows are picks on our radar.
 						</p>
 					</div>
 					<div class="cal-hero-actions">
-						<a href="/releases.ics" class="btn" download>↓ Subscribe (.ics)</a>
 						<a href="/blog" class="btn btn-outline">Latest NMF →</a>
 					</div>
 				</div>
 			</section>
 
 			<div class="cal-controls">
-				<div class="scope-switch" role="group" aria-label="Calendar scope" data-glide-group>
-					<button type="button" class="scope-btn is-active" data-scope-btn="radar" aria-pressed="true">
-						On our radar ({radarReleases.length})
-					</button>
-					<button type="button" class="scope-btn" data-scope-btn="all" aria-pressed="false">
-						All releases ({allReleases.length})
-					</button>
-				</div>
-
-				<div class="lane-bar" role="tablist" aria-label="Filter releases by lane" data-glide-group>
-					<button type="button" class="lane-pill is-active" data-lane-filter="all">
-						All lanes
-					</button>
-					{lanes.map((lane) => (
-						<button type="button" class="lane-pill" data-lane-filter={lane}>
-							{lane}
-						</button>
-					))}
+				<div class="radar-legend" aria-label="Highlighted rows are on our radar">
+					<span class="radar-legend-swatch" aria-hidden="true"></span>
+					<span>On our radar ({radarCount} of {allReleases.length})</span>
 				</div>
 			</div>
 
@@ -339,8 +306,7 @@ const groupedWithAnchors = grouped.map((group) => {
 				{groupedWithAnchors.map((group) => (
 					<section
 						id={group.monthAnchor}
-						class:list={['release-day-group', { 'is-hidden': !group.hasRadar }]}
-						hidden={!group.hasRadar}
+						class="release-day-group"
 						data-day-group
 						style="margin-bottom:0;"
 					>
@@ -355,12 +321,9 @@ const groupedWithAnchors = grouped.map((group) => {
 								const metaParts = [item.type, item.label].filter(Boolean).join(' · ');
 								return (
 									<article
-										class:list={['release-row', { 'is-hidden': !item.isRadar }]}
-										hidden={!item.isRadar}
+										class:list={['release-row', { 'is-radar': item.isRadar }]}
 										data-release-row
 										data-glide-row
-										data-radar={item.isRadar ? '1' : '0'}
-										data-lane={item.lane}
 									>
 										<div class="release-info">
 											<div class="release-title-line">
@@ -371,7 +334,6 @@ const groupedWithAnchors = grouped.map((group) => {
 											</div>
 										</div>
 										<div class="release-right">
-											{item.lane && <span class="release-lane-tag">{item.lane}</span>}
 											<ListenIcons
 												spotifyUrl={links.spotifyUrl}
 												youtubeUrl={links.youtubeUrl}
@@ -394,51 +356,5 @@ const groupedWithAnchors = grouped.map((group) => {
 			</section>
 		</main>
 		<Footer />
-
-		<script>
-			const scopeBtns = document.querySelectorAll<HTMLButtonElement>('[data-scope-btn]');
-			const lanePills = document.querySelectorAll<HTMLButtonElement>('[data-lane-filter]');
-			const groups = document.querySelectorAll<HTMLElement>('[data-day-group]');
-
-			let activeScope: 'radar' | 'all' = 'radar';
-			let activeLane = 'all';
-
-			const applyFilters = () => {
-				groups.forEach((group) => {
-					const rows = group.querySelectorAll<HTMLElement>('[data-release-row]');
-					let visible = 0;
-					rows.forEach((row) => {
-						const matchesScope = activeScope === 'all' || row.dataset.radar === '1';
-						const matchesLane = activeLane === 'all' || row.dataset.lane === activeLane;
-						const show = matchesScope && matchesLane;
-						row.classList.toggle('is-hidden', !show);
-						row.hidden = !show;
-						if (show) visible++;
-					});
-					group.classList.toggle('is-hidden', visible === 0);
-					group.hidden = visible === 0;
-				});
-			};
-
-			scopeBtns.forEach((btn) => {
-				btn.addEventListener('click', () => {
-					activeScope = (btn.dataset.scopeBtn as 'radar' | 'all') ?? 'radar';
-					scopeBtns.forEach((b) => {
-						const isCurrent = b === btn;
-						b.classList.toggle('is-active', isCurrent);
-						b.setAttribute('aria-pressed', String(isCurrent));
-					});
-					applyFilters();
-				});
-			});
-
-			lanePills.forEach((pill) => {
-				pill.addEventListener('click', () => {
-					activeLane = pill.dataset.laneFilter ?? 'all';
-					lanePills.forEach((p) => p.classList.toggle('is-active', p === pill));
-					applyFilters();
-				});
-			});
-		</script>
 	</body>
 </html>

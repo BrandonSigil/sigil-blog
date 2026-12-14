@@ -1,175 +1,742 @@
 ---
-import { SITE_TITLE } from '../consts';
-import HeaderLink from './HeaderLink.astro';
-import logoSrc from '../assets/sigil-main.svg';
 import SpeedInsights from '@vercel/speed-insights/astro';
+import sigilLogo from '../assets/sigil.svg';
+import { SIGIL_PLAYLIST_URL, SITE_TITLE } from '../consts';
+import { getAllCratePicks, getPublishedPosts } from '../lib/music';
+
+interface Crumb {
+	label: string;
+	href?: string;
+}
 
 interface Props {
 	transparent?: boolean;
+	crumbs?: Crumb[];
+	isHome?: boolean;
 }
 
-const { transparent = false } = Astro.props;
+const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
+
+const posts = await getPublishedPosts();
+const allPicks = await getAllCratePicks();
+const latestPost = posts[0];
+
+const rouletteData = allPicks.slice(0, 48).map((p) => ({
+	a: p.artist,
+	t: p.album,
+	n: p.tastingNote ?? p.blurbExcerpt,
+	u: `/blog/${p.postId}`,
+	y: p.year,
+}));
+const rouletteJson = JSON.stringify(rouletteData).replace(/</g, '\\u003c');
+
+const navSections = [
+	{
+		id: 'issues',
+		label: 'Issues',
+		href: '/blog',
+		tone: 'nmf',
+		active:
+			pathname === '/blog' ||
+			pathname.startsWith('/blog/') ||
+			pathname === '/reviews' ||
+			pathname === '/new-music' ||
+			pathname === '/lists',
+		children: [
+			{ label: `All Issues (${posts.length})`, href: '/blog' },
+			...(latestPost
+				? [
+						{
+							label: `Latest: ${latestPost.data.title.replace(/^Favorite Albums from /, 'NMF ')}`,
+							href: `/blog/${latestPost.id}`,
+						},
+					]
+				: []),
+			{ label: 'New Music Friday', href: '/new-music' },
+			{ label: 'Best Of & Lists', href: '/lists' },
+		],
+	},
+	{
+		id: 'index',
+		label: 'Album Index',
+		href: '/albums',
+		tone: 'pick',
+		active: pathname === '/albums' || pathname.startsWith('/albums/'),
+		children: [
+			{ label: `All ${allPicks.length} Records`, href: '/albums' },
+			{ label: '2026 Picks', href: '/albums/2026' },
+			{ label: '2024 Picks', href: '/albums/2024' },
+			{ label: '2023 Picks', href: '/albums/2023' },
+			{ label: 'Browse by Genre', href: '/genres' },
+		],
+	},
+	{
+		id: 'calendar',
+		label: 'Calendar',
+		href: '/calendar',
+		tone: 'radar',
+		active: pathname === '/calendar',
+		children: [
+			{ label: 'Release Calendar', href: '/calendar' },
+			{ label: 'Search Upcoming & Archive', href: '/search' },
+		],
+	},
+	{
+		id: 'artists',
+		label: 'Artists',
+		href: '/artists',
+		tone: 'index',
+		active:
+			pathname === '/artists' ||
+			pathname.startsWith('/artists/') ||
+			pathname === '/genres' ||
+			pathname.startsWith('/genres/'),
+		children: [
+			{ label: 'Artists A–Z', href: '/artists' },
+			{ label: 'Genres', href: '/genres' },
+			{ label: 'Search Archive', href: '/search' },
+		],
+	},
+	{
+		id: 'about',
+		label: 'About',
+		href: '/about',
+		tone: 'about',
+		active: pathname === '/about',
+		children: [
+			{ label: 'Who We Are', href: '/about' },
+			{ label: 'Sigil Picks on Spotify ↗', href: SIGIL_PLAYLIST_URL, external: true },
+			{ label: 'RSS Feed', href: '/rss.xml' },
+		],
+	},
+];
 ---
 
-<header class:list={[{ transparent }]}>
+<header class="desk-header" data-desk-header>
 	<SpeedInsights />
-	<nav aria-label="Primary navigation">
-		<a href="/" class="logo">
-			<img src={logoSrc.src} alt={SITE_TITLE} width={logoSrc.width} height={logoSrc.height} />
+
+	<div class="header-bar">
+		<a href="/" class="rail-home" aria-label={`${SITE_TITLE} home`}>
+			<img src={sigilLogo.src} alt={SITE_TITLE} width={sigilLogo.width} height={sigilLogo.height} />
 		</a>
-		<div class="nav-links" data-glide-group>
-			<HeaderLink href="/blog">Issues</HeaderLink>
-			<HeaderLink href="/albums">Index</HeaderLink>
-			<HeaderLink href="/calendar">Calendar</HeaderLink>
-			{/* <HeaderLink href="/news">News</HeaderLink> */}
-			<HeaderLink href="/about">About</HeaderLink>
-			<a href="/search" class="nav-search" aria-label="Search">
-				<svg
-					viewBox="0 0 24 24"
-					width="17"
-					height="17"
-					fill="none"
-					stroke="currentColor"
-					stroke-width="2"
-					stroke-linecap="round"
-					aria-hidden="true"
-				>
-					<circle cx="11" cy="11" r="6.5" />
-					<path d="M16 16l4.5 4.5" />
+
+		<nav class="nav-rail" aria-label="Main navigation">
+			<ul class="nav-rail-list">
+				{navSections.map((sec) => (
+					<li class:list={['nav-rail-item', `tone-${sec.tone}`, { 'is-active': sec.active }]}>
+						<a href={sec.href} class="nav-rail-link" aria-current={sec.active ? 'page' : undefined}>
+							{sec.label}
+						</a>
+
+						{sec.children.length > 0 && (
+							<div class="nav-submenu" role="menu">
+								<ul>
+									{sec.children.map((child) => (
+										<li>
+											<a
+												href={child.href}
+												role="menuitem"
+												target={child.external ? '_blank' : undefined}
+												rel={child.external ? 'noopener noreferrer' : undefined}
+											>
+												{child.label}
+											</a>
+										</li>
+									))}
+								</ul>
+							</div>
+						)}
+					</li>
+				))}
+			</ul>
+		</nav>
+
+		<div class="header-utils">
+			<a href="/search" class="rail-btn" aria-label="Search archive" title="Search archive">
+				<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square">
+					<circle cx="10.5" cy="10.5" r="6.5" />
+					<path d="M15.5 15.5L21 21" />
 				</svg>
 			</a>
+
+			<button
+				type="button"
+				class="rail-btn"
+				data-panel-toggle="roulette"
+				aria-expanded="false"
+				aria-controls="panel-roulette"
+				aria-label="Random record pick"
+				title="Random spin from the crate"
+			>
+				<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+					<circle cx="12" cy="12" r="8.5" />
+					<circle cx="12" cy="12" r="2.6" />
+					<path d="M12 3.5v2M18 12h2.5" stroke-linecap="square" />
+				</svg>
+			</button>
+
+			<button
+				type="button"
+				class="rail-btn"
+				data-panel-toggle="feeds"
+				aria-expanded="false"
+				aria-controls="panel-feeds"
+				aria-label="Feeds and playlist"
+				title="Feeds, Calendar & Spotify"
+			>
+				<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square">
+					<circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none" />
+					<path d="M5 11.5a7.5 7.5 0 0 1 7.5 7.5" />
+					<path d="M5 5.5a13.5 13.5 0 0 1 13.5 13.5" />
+				</svg>
+			</button>
+
+			<button
+				type="button"
+				class="rail-btn rail-btn-mobile"
+				data-mobile-menu-toggle
+				aria-expanded="false"
+				aria-controls="mobile-nav-drawer"
+				aria-label="Open menu"
+			>
+				<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
+					<path d="M4 7h16M4 12h16M4 17h16" />
+				</svg>
+			</button>
 		</div>
-	</nav>
+
+		<div id="panel-roulette" class="util-panel" data-util-panel="roulette" hidden>
+			<div class="util-panel-head">
+				<span class="kicker">Crate Roulette · Random Pick</span>
+				<button type="button" class="panel-close" data-panel-close aria-label="Close panel">✕</button>
+			</div>
+			<div class="roulette-body" data-roulette-display>
+				<div class="roulette-meta">
+					<span class="roulette-artist" data-roulette-artist>—</span>
+					<span class="roulette-year" data-roulette-year></span>
+				</div>
+				<strong class="roulette-album" data-roulette-album>Pulling a record from the shelf…</strong>
+				<p class="roulette-note" data-roulette-note></p>
+				<div class="roulette-actions">
+					<a href="/albums" class="btn-outline btn-sm" data-roulette-link>Read Write-Up →</a>
+					<button type="button" class="btn-ghost btn-sm" data-roulette-spin>Spin Another ↻</button>
+				</div>
+			</div>
+		</div>
+
+		<div id="panel-feeds" class="util-panel" data-util-panel="feeds" hidden>
+			<div class="util-panel-head">
+				<span class="kicker">Sigil Feeds & Channels</span>
+				<button type="button" class="panel-close" data-panel-close aria-label="Close panel">✕</button>
+			</div>
+			<ul class="feeds-list">
+				<li>
+					<a href={SIGIL_PLAYLIST_URL} target="_blank" rel="noopener noreferrer">
+						<span>Sigil Picks on Spotify</span>
+						<span class="mono-meta">PLAYLIST ↗</span>
+					</a>
+				</li>
+				<li>
+					<a href="/rss.xml">
+						<span>RSS Feed</span>
+						<span class="mono-meta">/RSS.XML</span>
+					</a>
+				</li>
+				<li>
+					<a href="/search">
+						<span>Search Every Issue & Pick</span>
+						<span class="mono-meta">/SEARCH</span>
+					</a>
+				</li>
+			</ul>
+		</div>
+	</div>
+
+	<div id="mobile-nav-drawer" class="mobile-drawer" data-mobile-drawer hidden>
+		<ul class="mobile-nav-list">
+			{navSections.map((sec) => (
+				<li>
+					<a href={sec.href} class:list={['mobile-nav-link', { 'is-active': sec.active }]}>
+						<span>{sec.label}</span>
+						<span aria-hidden="true">→</span>
+					</a>
+				</li>
+			))}
+			<li>
+				<a href="/search" class="mobile-nav-link">
+					<span>Search Archive</span>
+					<span aria-hidden="true">→</span>
+				</a>
+			</li>
+		</ul>
+	</div>
+
+	<script type="application/json" id="sigil-roulette-data" set:html={rouletteJson} />
 </header>
 
 <style>
-	header {
-		position: fixed;
+	.desk-header {
+		position: sticky;
 		top: 0;
-		left: 0;
-		right: 0;
-		width: 100%;
-		z-index: 100;
-		background: rgba(247, 246, 241, 0.92);
-		backdrop-filter: blur(12px);
-		-webkit-backdrop-filter: blur(12px);
-		transition: background 0.35s ease, backdrop-filter 0.35s ease;
-		--link-color: var(--ink);
-		--link-hover-bg: transparent;
-		--link-hover-color: var(--green-dark);
-		--link-active-color: var(--green);
-		--glide-bg: var(--green-tint);
+		z-index: 90;
+		background: var(--surface);
+		border-bottom: 1px solid var(--ink);
 	}
 
-	header.transparent {
-		background: transparent;
-		backdrop-filter: none;
-		-webkit-backdrop-filter: none;
-		--link-color: rgba(255, 255, 255, 0.9);
-		--link-hover-bg: transparent;
-		--link-hover-color: #ffffff;
-		--link-active-color: #ffffff;
-		--glide-bg: rgba(255, 255, 255, 0.14);
-	}
-
-	nav {
+	.header-bar {
+		position: relative;
 		display: flex;
-		align-items: center;
+		align-items: stretch;
 		justify-content: space-between;
-		max-width: 1200px;
-		margin: 0 auto;
-		padding: 0.9rem 1.5rem;
-		border-bottom: 1px solid var(--rule-green);
-		transition: border-color 0.35s ease;
-		gap: 1rem;
+		min-height: 52px;
 	}
 
-	header.transparent nav {
-		border-bottom-color: rgba(255, 255, 255, 0.2);
+	.rail-home {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		padding: 0 1.25rem;
+		border-right: 1px solid var(--ink);
+		background: var(--surface);
+		flex-shrink: 0;
+		transition: background-color var(--dur-fast) var(--ease-out);
 	}
 
-	.logo {
+	.rail-home img {
+		height: 22px;
+		width: auto;
+		display: block;
+	}
+
+	.rail-home:hover {
+		background: var(--wash-nmf);
+	}
+
+	.nav-rail {
+		flex: 1 1 auto;
+		min-width: 0;
+		display: flex;
+		align-items: stretch;
+	}
+
+	.nav-rail-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		flex: 1;
+		display: grid;
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+	}
+
+	.nav-rail-item {
+		position: relative;
+		margin: 0;
+		display: flex;
+		transition: background-color var(--dur-fast) var(--ease-out);
+	}
+
+	.nav-rail-link {
+		flex: 1;
 		display: flex;
 		align-items: center;
+		justify-content: center;
+		padding: 0.75rem 0.65rem;
+		font-family: var(--font-mono);
+		font-size: 11.5px;
+		font-weight: 500;
+		letter-spacing: 0.09em;
+		text-transform: uppercase;
+		color: var(--ink);
 		text-decoration: none;
+		white-space: nowrap;
+	}
+
+	.nav-rail-item.tone-nmf:hover,
+	.nav-rail-item.tone-nmf.is-active {
+		background: var(--wash-nmf);
+	}
+
+	.nav-rail-item.tone-pick:hover,
+	.nav-rail-item.tone-pick.is-active {
+		background: var(--wash-pick);
+	}
+
+	.nav-rail-item.tone-radar:hover,
+	.nav-rail-item.tone-radar.is-active {
+		background: var(--wash-radar);
+	}
+
+	.nav-rail-item.tone-index:hover,
+	.nav-rail-item.tone-index.is-active {
+		background: var(--wash-index);
+	}
+
+	.nav-rail-item.tone-about:hover,
+	.nav-rail-item.tone-about.is-active {
+		background: var(--wash-about);
+	}
+
+	.nav-rail-item.is-active .nav-rail-link {
+		font-weight: 600;
+	}
+
+	.nav-submenu {
+		position: absolute;
+		top: calc(100% + 1px);
+		left: -1px;
+		right: -1px;
+		min-width: 210px;
+		background: var(--surface);
+		border: 1px solid var(--ink);
+		box-shadow: 3px 3px 0 var(--ink);
+		opacity: 0;
+		visibility: hidden;
+		transform: translateY(-4px);
+		transition:
+			opacity 140ms var(--ease-out),
+			transform 140ms var(--ease-out),
+			visibility 140ms;
+		z-index: 100;
+	}
+
+	.nav-rail-item:last-child .nav-submenu {
+		left: auto;
+		right: -1px;
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.nav-rail-item:hover .nav-submenu,
+		.nav-rail-item:focus-within .nav-submenu {
+			opacity: 1;
+			visibility: visible;
+			transform: translateY(0);
+		}
+	}
+
+	.nav-submenu ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.nav-submenu li {
+		margin: 0;
+		border-top: 1px solid var(--rule);
+	}
+
+	.nav-submenu li:first-child {
+		border-top: none;
+	}
+
+	.nav-submenu a {
+		display: block;
+		padding: 0.65rem 0.9rem;
+		font-family: var(--font-mono);
+		font-size: 11px;
+		font-weight: 500;
+		letter-spacing: 0.05em;
+		color: var(--ink);
+		text-decoration: none;
+	}
+
+	.nav-submenu a:hover {
+		background: var(--wash-nmf);
+		color: var(--ink);
+	}
+
+	.header-utils {
+		display: flex;
+		align-items: stretch;
 		flex-shrink: 0;
 	}
 
-	.logo img {
-		height: 2.2rem;
-		width: auto;
-		transition: filter 0.35s ease;
-	}
-
-	header.transparent .logo img {
-		filter: brightness(0) invert(1);
-	}
-
-	.nav-links {
-		display: flex;
-		align-items: center;
-		gap: 0.2rem;
-	}
-
-	.nav-search {
+	.rail-btn {
+		width: 50px;
+		min-height: 52px;
 		display: inline-grid;
 		place-items: center;
-		width: 2rem;
-		height: 2rem;
-		border-radius: 5px;
-		color: var(--link-color, var(--ink));
+		border: none;
+		border-left: 1px solid var(--ink);
+		background: var(--surface);
+		color: var(--ink);
+		cursor: pointer;
+		padding: 0;
 		transition:
-			color var(--dur-fast) var(--ease-out),
-			transform var(--dur-press) var(--ease-out);
+			background-color var(--dur-fast) var(--ease-out),
+			color var(--dur-fast) var(--ease-out);
 	}
 
-	.nav-search:hover {
-		color: var(--link-hover-color, var(--green-dark));
+	@media (hover: hover) and (pointer: fine) {
+		.rail-btn:hover,
+		.rail-btn[aria-expanded='true'] {
+			background: var(--wash-nmf);
+			color: var(--ink);
+		}
 	}
 
-	.nav-search:active {
-		transform: scale(0.94);
+	.rail-btn-mobile {
+		display: none;
 	}
 
-	@media (max-width: 768px) {
-		nav {
-			padding: 0.75rem 1rem;
-		}
+	.util-panel {
+		position: absolute;
+		top: calc(100% + 1px);
+		right: 0;
+		width: min(360px, calc(100vw - 1.5rem));
+		background: var(--surface);
+		border: 1px solid var(--ink);
+		border-top: none;
+		box-shadow: 4px 4px 0 var(--ink);
+		z-index: 120;
+	}
 
-		.logo img {
-			height: 1.75rem;
-		}
+	.util-panel[hidden] {
+		display: none;
+	}
 
-		.nav-links {
-			gap: 0.05rem;
-			overflow-x: auto;
-			scrollbar-width: none;
-		}
+	.util-panel-head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 0.65rem 0.9rem;
+		border-bottom: 1px solid var(--ink);
+		background: var(--bg);
+	}
 
-		.nav-links::-webkit-scrollbar {
+	.panel-close {
+		border: none;
+		background: transparent;
+		color: var(--ink);
+		cursor: pointer;
+		font-size: 13px;
+		padding: 0.15rem 0.3rem;
+	}
+
+	.roulette-body {
+		padding: 1rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.45rem;
+	}
+
+	.roulette-meta {
+		display: flex;
+		justify-content: space-between;
+		gap: 0.5rem;
+		font-family: var(--font-mono);
+		font-size: 11px;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: var(--green);
+	}
+
+	.roulette-album {
+		font-family: var(--font-display);
+		font-size: 1.25rem;
+		line-height: 1.1;
+		color: var(--ink);
+	}
+
+	.roulette-note {
+		margin: 0.15rem 0 0.5rem;
+		font-size: 13.5px;
+		line-height: 1.5;
+		color: var(--ink-soft);
+	}
+
+	.roulette-actions {
+		display: flex;
+		gap: 0.5rem;
+		flex-wrap: wrap;
+	}
+
+	.feeds-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.feeds-list li {
+		margin: 0;
+		border-top: 1px solid var(--rule);
+	}
+
+	.feeds-list li:first-child {
+		border-top: none;
+	}
+
+	.feeds-list a {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 0.75rem;
+		padding: 0.75rem 0.95rem;
+		color: var(--ink);
+		font-size: 14px;
+		text-decoration: none;
+	}
+
+	.feeds-list a:hover {
+		background: var(--wash-nmf);
+	}
+
+	.mono-meta {
+		font-family: var(--font-mono);
+		font-size: 10.5px;
+		letter-spacing: 0.08em;
+		color: var(--gray);
+	}
+
+	.mobile-drawer {
+		border-top: 1px solid var(--ink);
+		background: var(--surface);
+	}
+
+	.mobile-drawer[hidden] {
+		display: none;
+	}
+
+	.mobile-nav-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.mobile-nav-list li {
+		margin: 0;
+		border-top: 1px solid var(--rule);
+	}
+
+	.mobile-nav-list li:first-child {
+		border-top: none;
+	}
+
+	.mobile-nav-link {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 0.9rem 1.1rem;
+		font-family: var(--font-mono);
+		font-size: 12px;
+		font-weight: 500;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: var(--ink);
+		text-decoration: none;
+	}
+
+	.mobile-nav-link.is-active,
+	.mobile-nav-link:hover {
+		background: var(--wash-nmf);
+	}
+
+	@media (max-width: 880px) {
+		.nav-rail {
 			display: none;
 		}
+
+		.rail-btn-mobile {
+			display: inline-grid;
+		}
 	}
 
-	@media (max-width: 420px) {
-		.nav-search {
-			display: none;
+	@media (max-width: 520px) {
+		.rail-home {
+			padding: 0 0.9rem;
+		}
+
+		.rail-btn {
+			width: 44px;
 		}
 	}
 </style>
 
 <script>
-	const header = document.querySelector('header') as HTMLElement | null;
-	const hero = document.querySelector('.hero') as HTMLElement | null;
+	const header = document.querySelector<HTMLElement>('[data-desk-header]');
 
-	if (header && hero) {
-		document.body.classList.add('has-hero');
+	if (header) {
+		const toggles = [...header.querySelectorAll<HTMLButtonElement>('[data-panel-toggle]')];
+		const panels = [...header.querySelectorAll<HTMLElement>('[data-util-panel]')];
 
-		const update = () => {
-			header.classList.toggle('transparent', hero.getBoundingClientRect().bottom > header.offsetHeight / 2);
+		interface SpinPick {
+			a: string;
+			t: string;
+			n: string;
+			u: string;
+			y: number;
+		}
+
+		const picksEl = document.getElementById('sigil-roulette-data');
+		const picks: SpinPick[] = picksEl ? JSON.parse(picksEl.textContent || '[]') : [];
+		let lastIdx = -1;
+
+		const spinRecord = () => {
+			if (picks.length === 0) return;
+			let idx = Math.floor(Math.random() * picks.length);
+			if (picks.length > 1 && idx === lastIdx) idx = (idx + 1) % picks.length;
+			lastIdx = idx;
+			const p = picks[idx];
+			const artistEl = header.querySelector('[data-roulette-artist]');
+			const yearEl = header.querySelector('[data-roulette-year]');
+			const albumEl = header.querySelector('[data-roulette-album]');
+			const noteEl = header.querySelector('[data-roulette-note]');
+			const linkEl = header.querySelector<HTMLAnchorElement>('[data-roulette-link]');
+			if (artistEl) artistEl.textContent = p.a;
+			if (yearEl) yearEl.textContent = String(p.y);
+			if (albumEl) albumEl.textContent = p.t;
+			if (noteEl) noteEl.textContent = p.n ? `“${p.n}”` : '';
+			if (linkEl) linkEl.href = p.u;
 		};
 
-		update();
-		window.addEventListener('scroll', update, { passive: true });
+		const closeAllPanels = () => {
+			panels.forEach((p) => (p.hidden = true));
+			toggles.forEach((b) => b.setAttribute('aria-expanded', 'false'));
+		};
+
+		toggles.forEach((btn) => {
+			btn.addEventListener('click', (e) => {
+				e.stopPropagation();
+				const targetName = btn.dataset.panelToggle;
+				const target = panels.find((p) => p.dataset.utilPanel === targetName);
+				const wasOpen = target ? !target.hidden : false;
+				closeAllPanels();
+				if (target && !wasOpen) {
+					if (targetName === 'roulette' && lastIdx === -1) spinRecord();
+					target.hidden = false;
+					btn.setAttribute('aria-expanded', 'true');
+				}
+			});
+		});
+
+		header.querySelectorAll('[data-panel-close]').forEach((btn) => {
+			btn.addEventListener('click', closeAllPanels);
+		});
+
+		header.querySelector('[data-roulette-spin]')?.addEventListener('click', spinRecord);
+
+		document.addEventListener('click', (e) => {
+			if (!header.contains(e.target as Node)) closeAllPanels();
+		});
+
+		const mobileBtn = header.querySelector<HTMLButtonElement>('[data-mobile-menu-toggle]');
+		const mobileDrawer = header.querySelector<HTMLElement>('[data-mobile-drawer]');
+
+		document.addEventListener('keydown', (e) => {
+			if (e.key === 'Escape') {
+				closeAllPanels();
+				if (mobileDrawer && !mobileDrawer.hidden) {
+					mobileDrawer.hidden = true;
+					mobileBtn?.setAttribute('aria-expanded', 'false');
+				}
+			}
+		});
+
+		mobileBtn?.addEventListener('click', () => {
+			if (!mobileDrawer) return;
+			const open = mobileDrawer.hidden;
+			mobileDrawer.hidden = !open;
+			mobileBtn.setAttribute('aria-expanded', String(open));
+			closeAllPanels();
+		});
 	}
 </script>

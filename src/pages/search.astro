@@ -38,7 +38,7 @@ const indexJson = JSON.stringify(index).replace(/</g, '\\u003c');
 			.page-header {
 				margin-bottom: 2rem;
 				padding-bottom: 1.75rem;
-				border-bottom: 1px solid var(--green);
+				border-bottom: 1px solid var(--ink);
 			}
 
 			.page-header h1 {
@@ -49,13 +49,13 @@ const indexJson = JSON.stringify(index).replace(/</g, '\\u003c');
 				width: 100%;
 				max-width: 42rem;
 				padding: 0.78rem 1rem;
-				border: 1px solid var(--rule-strong);
-				border-radius: 6px;
-				background: var(--paper-card);
+				border: 1px solid var(--ink);
+				border-radius: 0;
+				background: var(--surface);
 				color: var(--ink);
 				font-family: var(--font-sans);
 				font-size: 16px;
-				box-shadow: var(--shadow-card);
+				box-shadow: 2px 2px 0 var(--ink);
 				transition:
 					border-color var(--dur-fast) var(--ease-out),
 					box-shadow var(--dur-fast) var(--ease-out);
@@ -64,7 +64,7 @@ const indexJson = JSON.stringify(index).replace(/</g, '\\u003c');
 			.search-input:focus-visible {
 				outline: none;
 				border-color: var(--green);
-				box-shadow: 0 0 0 3px rgba(62, 125, 60, 0.16);
+				box-shadow: 3px 3px 0 var(--green);
 			}
 
 			.status:empty {
@@ -85,9 +85,10 @@ const indexJson = JSON.stringify(index).replace(/</g, '\\u003c');
 				margin: 0;
 				padding: 0;
 				max-width: 48rem;
-				background: var(--paper-card);
-				border-radius: 7px;
-				box-shadow: var(--shadow-card);
+				background: var(--surface);
+				border: 1px solid var(--ink);
+				border-radius: 0;
+				box-shadow: 2px 2px 0 var(--ink);
 				overflow: hidden;
 			}
 

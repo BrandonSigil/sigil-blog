@@ -59,12 +59,15 @@ const is = (href: string) => (current === href ? 'page' : undefined);
 
 	.hub-row a {
 		padding: 0.3rem 0.72rem;
-		border: 1px solid var(--rule-strong);
-		border-radius: 5px;
+		border: 1px solid var(--ink);
+		border-radius: 0;
+		background: var(--surface);
 		color: var(--ink);
 		font-family: var(--font-mono);
-		font-size: 11.5px;
+		font-size: 11px;
 		font-weight: 500;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
 		text-decoration: none;
 		white-space: nowrap;
 		font-variant-numeric: tabular-nums;
@@ -77,8 +80,8 @@ const is = (href: string) => (current === href ? 'page' : undefined);
 
 	@media (hover: hover) and (pointer: fine) {
 		.hub-row a:hover {
-			border-color: var(--green);
-			color: var(--green-dark);
+			background: var(--wash-pick);
+			color: var(--ink);
 		}
 	}
 
@@ -87,9 +90,9 @@ const is = (href: string) => (current === href ? 'page' : undefined);
 	}
 
 	.hub-row a[aria-current='page'] {
-		background: var(--green);
-		border-color: var(--green);
-		color: var(--white);
+		background: var(--ink);
+		border-color: var(--ink);
+		color: var(--surface);
 	}
 
 	@media (max-width: 480px) {

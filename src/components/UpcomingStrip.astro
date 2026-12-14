@@ -5,22 +5,28 @@ import { buildSearchLinks, getUpcomingReleases, groupUpcomingByDate } from '../l
 interface Props {
 	maxGroups?: number;
 	heading?: string;
+	eyebrow?: string;
+	embedded?: boolean;
 }
 
-const { maxGroups = 4, heading = 'On our radar' } = Astro.props;
+const {
+	maxGroups = 4,
+	heading = 'On our radar',
+	eyebrow = 'Release Radar',
+	embedded = false,
+} = Astro.props;
 
 const allReleases = await getUpcomingReleases();
 const groups = groupUpcomingByDate(allReleases).slice(0, maxGroups);
 ---
 
-<section class="radar-section" aria-label="Upcoming album releases">
+<section class:list={['radar-section', { 'is-embedded': embedded }]} aria-label="Upcoming album releases">
 	<div class="radar-header">
 		<div>
-			<span class="kicker">Release Radar</span>
+			<span class="kicker">{eyebrow}</span>
 			<h2>{heading}</h2>
 		</div>
 		<div class="radar-header-actions">
-			<a href="/releases.ics" class="btn-ghost" download>↓ .ics Feed</a>
 			<a href="/calendar" class="radar-all-link">All {allReleases.length} drops →</a>
 		</div>
 	</div>
@@ -71,15 +77,73 @@ const groups = groupUpcomingByDate(allReleases).slice(0, maxGroups);
 </section>
 
 <style>
+	.radar-section.is-embedded {
+		position: absolute;
+		inset: 0;
+		height: 100%;
+		display: flex;
+		flex-direction: column;
+		margin: 0;
+		background: var(--surface);
+		border: 1px solid var(--ink);
+		box-shadow: 2px 2px 0 var(--ink);
+		overflow: hidden;
+	}
+
+	@media (max-width: 640px) {
+		.radar-section.is-embedded {
+			position: static;
+			height: auto;
+			max-height: 520px;
+		}
+	}
+
+	.radar-section.is-embedded .radar-header {
+		margin-bottom: 0;
+		padding: 0.9rem 1.15rem;
+		border-bottom: 1px solid var(--ink);
+		background: var(--bg);
+		flex-shrink: 0;
+	}
+
+	.radar-section.is-embedded .radar-header h2 {
+		font-size: clamp(1.3rem, 2vw, 1.7rem);
+		margin: 0.15rem 0 0;
+	}
+
+	.radar-section.is-embedded .radar-ledger {
+		flex: 1 1 auto;
+		min-height: 0;
+		overflow-y: auto;
+		border: none;
+		box-shadow: none;
+	}
+
+	.radar-section.is-embedded .ledger-date-col {
+		padding: 0.68rem 0.85rem;
+	}
+
+	.radar-section.is-embedded .ledger-date {
+		position: static;
+	}
+
+	.radar-section.is-embedded .ledger-row {
+		padding: 0.52rem 0.95rem;
+	}
+
+	.radar-section.is-embedded .ledger-title-line {
+		font-size: 14px;
+	}
+
 	.radar-header {
 		display: flex;
 		justify-content: space-between;
 		align-items: flex-end;
 		gap: 1.25rem;
 		flex-wrap: wrap;
-		margin-bottom: 1.5rem;
-		padding-bottom: 1rem;
-		border-bottom: 1px solid var(--green);
+		margin-bottom: 1.35rem;
+		padding-bottom: 0.9rem;
+		border-bottom: 1px solid var(--ink);
 	}
 
 	.radar-header h2 {
@@ -94,22 +158,28 @@ const groups = groupUpcomingByDate(allReleases).slice(0, maxGroups);
 
 	.radar-all-link {
 		font-family: var(--font-mono);
-		font-size: 12px;
-		font-weight: 500;
+		font-size: 11.5px;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		color: var(--ink);
+	}
+
+	.radar-all-link:hover {
 		color: var(--green);
 	}
 
 	.radar-ledger {
-		background: var(--paper-card);
-		border-radius: 7px;
-		box-shadow: var(--shadow-card);
+		background: var(--surface);
+		border: 1px solid var(--ink);
+		box-shadow: 2px 2px 0 var(--ink);
 		overflow: hidden;
 	}
 
 	.ledger-group {
 		display: grid;
-		grid-template-columns: 108px minmax(0, 1fr);
-		border-top: 1px solid var(--rule-strong);
+		grid-template-columns: 112px minmax(0, 1fr);
+		border-top: 1px solid var(--ink);
 	}
 
 	.ledger-group:first-child {
@@ -118,20 +188,20 @@ const groups = groupUpcomingByDate(allReleases).slice(0, maxGroups);
 
 	.ledger-date-col {
 		padding: 0.9rem 1rem;
-		border-right: 1px solid var(--rule);
-		background: rgba(62, 125, 60, 0.045);
+		border-right: 1px solid var(--ink);
+		background: var(--wash-radar);
 	}
 
 	.ledger-date {
 		position: sticky;
-		top: 5.5rem;
+		top: 6rem;
 		display: inline-block;
 		font-family: var(--font-mono);
 		font-size: 12px;
-		font-weight: 500;
+		font-weight: 600;
 		text-transform: uppercase;
 		letter-spacing: 0.1em;
-		color: var(--green);
+		color: var(--ink);
 		white-space: nowrap;
 		font-variant-numeric: tabular-nums;
 	}
@@ -209,12 +279,13 @@ const groups = groupUpcomingByDate(allReleases).slice(0, maxGroups);
 
 	.ledger-lane {
 		font-family: var(--font-mono);
-		font-size: 11px;
-		letter-spacing: 0.04em;
-		padding: 0.16rem 0.5rem;
-		border-radius: 999px;
-		background: var(--gray-lighter);
-		color: var(--ink-soft);
+		font-size: 10.5px;
+		font-weight: 500;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		padding: 0.16rem 0.48rem;
+		background: var(--tag-about);
+		color: var(--ink);
 		white-space: nowrap;
 	}
 

@@ -1,0 +1,125 @@
+---
+import type { BadgeTone } from '../lib/artifacts';
+
+interface Props {
+	href: string;
+	title: string;
+	badgeLabel: string;
+	badgeTone?: BadgeTone;
+	external?: boolean;
+	class?: string;
+}
+
+const {
+	href,
+	title,
+	badgeLabel,
+	badgeTone = 'nmf',
+	external = false,
+	class: className,
+} = Astro.props;
+---
+
+<article class:list={['collage-card', className]}>
+	<div class="collage-visual">
+		<slot />
+	</div>
+
+	<div class="collage-meta">
+		<h2 class="collage-title">
+			<a
+				href={href}
+				class="collage-link"
+				target={external ? '_blank' : undefined}
+				rel={external ? 'noopener noreferrer' : undefined}
+			>
+				{title}
+			</a>
+		</h2>
+		<span class:list={['cat-sticker', `tone-${badgeTone}`]}>{badgeLabel}</span>
+	</div>
+</article>
+
+<style>
+	.collage-card {
+		position: relative;
+		width: 100%;
+		height: 100%;
+		display: flex;
+		flex-direction: column;
+		border: 1px solid var(--ink);
+		background: var(--surface);
+		box-shadow: 2px 2px 0 var(--ink);
+		transition:
+			transform var(--dur-press) var(--ease-out),
+			box-shadow var(--dur-fast) var(--ease-out);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.collage-card:hover {
+			box-shadow: 4px 4px 0 var(--ink);
+		}
+	}
+
+	.collage-card:active {
+		transform: translate(2px, 2px);
+		box-shadow: 0 0 0 var(--ink);
+	}
+
+	.collage-visual {
+		position: relative;
+		flex: 1 1 auto;
+		min-height: 0;
+		width: 100%;
+		overflow: hidden;
+		background: var(--putty);
+	}
+
+	.collage-meta {
+		flex: 0 0 auto;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.65rem;
+		padding: 0.45rem 0.6rem;
+		min-height: 38px;
+		background: var(--surface);
+		border-top: 1px solid var(--ink);
+	}
+
+	.collage-title {
+		margin: 0;
+		min-width: 0;
+		font-family: var(--font-mono);
+		font-size: 12px;
+		font-weight: 500;
+		line-height: 1.25;
+		letter-spacing: 0.03em;
+		text-transform: uppercase;
+		color: var(--ink);
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.collage-link {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.collage-link::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: 5;
+	}
+
+	.collage-link:focus-visible {
+		outline: none;
+	}
+
+	.collage-link:focus-visible::after {
+		outline: 3px solid var(--green);
+		outline-offset: -3px;
+	}
+</style>

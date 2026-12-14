@@ -36,8 +36,8 @@ const structuredData = {
 		/>
 		<style>
 			.about-hero {
-				padding: 1rem 0 2.5rem;
-				border-bottom: 1px solid var(--green);
+				padding: 0.5rem 0 2.25rem;
+				border-bottom: 1px solid var(--ink);
 			}
 
 			.eyebrow {
@@ -99,9 +99,10 @@ const structuredData = {
 
 			.manifesto-couple {
 				margin: 0 0 2rem 0;
-				border-radius: 8px;
+				border: 1px solid var(--ink);
+				border-radius: 0;
 				overflow: hidden;
-				box-shadow: var(--shadow-card);
+				box-shadow: 3px 3px 0 var(--ink);
 			}
 
 			.manifesto-couple :global(img) {
@@ -131,20 +132,19 @@ const structuredData = {
 			}
 
 			.duo-card {
-				border-radius: 8px;
-				padding: 1.15rem;
-				background: var(--paper-card);
-				box-shadow: var(--shadow-card);
+				border: 1px solid var(--ink);
+				border-radius: 0;
+				padding: 1rem;
+				background: var(--surface);
+				box-shadow: 2px 2px 0 var(--ink);
 				transition:
-					transform var(--dur-base) var(--ease-out),
-					box-shadow var(--dur-base) var(--ease-out);
+					transform var(--dur-press) var(--ease-out),
+					box-shadow var(--dur-fast) var(--ease-out);
 			}
 
 			@media (hover: hover) and (pointer: fine) {
 				.duo-card:hover {
-					transform: translateY(-2px);
-					box-shadow: var(--shadow-card-hover);
-					transition-duration: var(--dur-fast);
+					box-shadow: 4px 4px 0 var(--ink);
 				}
 
 				.duo-card:hover .duo-image :global(img) {
@@ -154,10 +154,11 @@ const structuredData = {
 			}
 
 			.duo-image {
-				border-radius: 6px;
+				border: 1px solid var(--ink);
+				border-radius: 0;
 				overflow: hidden;
 				aspect-ratio: 1 / 1;
-				margin-bottom: 0.9rem;
+				margin-bottom: 0.85rem;
 				background: var(--gray-lighter);
 			}
 
@@ -187,13 +188,14 @@ const structuredData = {
 			}
 
 			.cta-band {
-				--cta-tan: #f7f6f1;
+				--cta-tan: #faf8f0;
 				margin: 3.5rem 0 0;
-				border-radius: 8px;
+				border: 1px solid var(--ink);
+				border-radius: 0;
 				padding: 2rem 2.25rem;
-				background: var(--green);
+				background: var(--ink);
 				color: var(--cta-tan);
-				box-shadow: 0 12px 28px -12px rgba(36, 74, 35, 0.35);
+				box-shadow: 4px 4px 0 var(--green);
 				display: flex;
 				align-items: center;
 				justify-content: space-between;
@@ -207,16 +209,17 @@ const structuredData = {
 
 			.cta-band .btn {
 				background: var(--cta-tan);
-				color: var(--green-dark);
+				color: var(--ink);
 				border-color: var(--cta-tan);
+				box-shadow: 2px 2px 0 var(--green);
 				flex-shrink: 0;
 			}
 
 			@media (hover: hover) and (pointer: fine) {
 				.cta-band .btn:hover {
-					background: #ffffff;
-					border-color: #ffffff;
-					color: var(--green-deep);
+					background: var(--tag-nmf);
+					border-color: var(--tag-nmf);
+					color: var(--ink);
 				}
 			}
 
@@ -228,7 +231,7 @@ const structuredData = {
 
 			@media (max-width: 768px) {
 				.about-hero {
-					padding-top: 5.5rem;
+					padding-top: 0.5rem;
 				}
 
 				.section {
