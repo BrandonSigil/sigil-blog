@@ -2,6 +2,26 @@
   "_note": "Written by scripts/fetch-news.mjs. Add a one-line \"take\" to any story by hand; it is kept on later runs. Set \"hidden\": true to hide a story that matched the wrong artist (deleting it would let it come back while it is still in its feed); add the artist to \"ignore\" in news-sources.json if it keeps happening.",
   "items": [
     {
+      "url": "https://stereogum.com/2540729/tracy-marander-who-shot-nirvanas-bleach-cover-and-inspired-about-a-girl-dead-at-61/news/",
+      "title": "Tracy Marander, Who Shot Nirvana’s Bleach Cover And Inspired “About A Girl,” Dead At 61",
+      "source": "Stereogum",
+      "date": "2026-12-14T16:00:27.000Z",
+      "artists": [
+        "Nirvana"
+      ],
+      "take": ""
+    },
+    {
+      "url": "https://consequence.net/2026/12/tracy-marander-dies/",
+      "title": "Tracy Marander, Ex-Girlfriend of Kurt Cobain Who Took the Photograph on Nirvana’s Bleach, Dead at 61",
+      "source": "Consequence",
+      "date": "2026-12-13T17:04:21.000Z",
+      "artists": [
+        "Nirvana"
+      ],
+      "take": ""
+    },
+    {
       "url": "https://www.rollingstone.com/music/music-news/tracy-marander-kurt-cobain-girlfriend-bleach-cover-dead-1235662081/",
       "title": "Tracy Marander, ‘The Unsung Hero of Nirvana’ Who Photographed ‘Bleach’ Cover, Dead at 61",
       "source": "Rolling Stone",
