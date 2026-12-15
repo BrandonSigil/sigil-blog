@@ -3543,6 +3543,16 @@
 			]
 		},
 		{
+			"artist": "Asia",
+			"title": "Alpha – Live in England",
+			"releaseDate": "2027-02-19",
+			"genre": "",
+			"label": "Frontiers",
+			"outlets": [
+				"The Music Universe"
+			]
+		},
+		{
 			"artist": "Beabadoobee",
 			"title": "Bananas 4 Cats",
 			"releaseDate": "2027-02-19",
@@ -4433,6 +4443,16 @@
 			]
 		},
 		{
+			"artist": "Unto Others",
+			"title": "Nothing Lasts Forever",
+			"releaseDate": "2027-03-19",
+			"genre": "",
+			"label": "",
+			"outlets": [
+				"Metal Injection"
+			]
+		},
+		{
 			"artist": "Mo Pitney",
 			"title": "Outskirts of Town",
 			"releaseDate": "2027-03-26",
@@ -4590,6 +4610,16 @@
 			"label": "Savage Mob Records, Sony Music",
 			"outlets": [
 				"Exclaim!"
+			]
+		},
+		{
+			"artist": "The Cat Empire",
+			"title": "Bells of Midnight",
+			"releaseDate": "2027-04-09",
+			"genre": "",
+			"label": "BMG Music Australia",
+			"outlets": [
+				"Noise11"
 			]
 		},
 		{

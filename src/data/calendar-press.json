@@ -1,6 +1,62 @@
 {
 	"_note": "Written by scripts/fetch-releases.mjs. Headlines naming calendar artists, for buzz.",
 	"stories": {
+		"https://www.rollingstone.com/music/music-news/alanis-morissette-ex-staffer-denies-airport-drugs-hers-1235676159/": {
+			"date": "2026-12-15",
+			"source": "Rolling Stone",
+			"artists": [
+				"Alanis Morissette"
+			]
+		},
+		"https://consequence.net/2026/12/did-kerry-king-block-avenged-sevenfold-gta-6/": {
+			"date": "2026-12-14",
+			"source": "Consequence",
+			"artists": [
+				"Kerry King"
+			]
+		},
+		"https://pitchfork.com/story/oklou-mike-and-more-this-weeks-pitchfork-selects-playlist/": {
+			"date": "2026-12-14",
+			"source": "Pitchfork",
+			"artists": [
+				"Oklou"
+			]
+		},
+		"https://pitchfork.com/story/shygirl-lands-first-film-score/": {
+			"date": "2026-12-14",
+			"source": "Pitchfork",
+			"artists": [
+				"Shygirl"
+			]
+		},
+		"https://stereogum.com/2540865/dutch-uncles-chosen/music/": {
+			"date": "2026-12-14",
+			"source": "Stereogum",
+			"artists": [
+				"Dutch Uncles"
+			]
+		},
+		"https://www.nme.com/news/gaming-news/slayer-kerry-king-avenged-sevenfold-grand-theft-auto-6-chamber-radio-3978800": {
+			"date": "2026-12-14",
+			"source": "NME",
+			"artists": [
+				"Kerry King"
+			]
+		},
+		"https://www.rollingstone.com/music/music-news/noah-kahan-olivia-rodrigo-chappell-roan-great-divide-bill-1235675960/": {
+			"date": "2026-12-14",
+			"source": "Rolling Stone",
+			"artists": [
+				"Noah Kahan"
+			]
+		},
+		"https://consequence.net/2026/12/springsteen-mick-jagger-michael-stipe-patti-smith-played-a-tiny-nyc-club-show/": {
+			"date": "2026-12-13",
+			"source": "Consequence",
+			"artists": [
+				"Patti Smith"
+			]
+		},
 		"https://pitchfork.com/story/bruce-springsteen-mick-jagger-michael-stipe-and-patti-smith-play-nyc-show/": {
 			"date": "2026-12-13",
 			"source": "Pitchfork",

@@ -146,6 +146,11 @@
 			"status": "missing",
 			"tried": "2026-12-12"
 		},
+		"asia-alphaliveinengland": {
+			"status": "found",
+			"source": "itunes",
+			"tried": "2026-12-15"
+		},
 		"asia-indigo": {
 			"status": "found",
 			"source": "deezer",
@@ -400,6 +405,11 @@
 			"source": "deezer",
 			"tried": "2026-11-22"
 		},
+		"catempire-bellsofmidnight": {
+			"status": "found",
+			"source": "itunes",
+			"tried": "2026-12-15"
+		},
 		"chanmina-legend": {
 			"status": "found",
 			"source": "deezer",
@@ -505,7 +515,7 @@
 		},
 		"craigwedrenandannawaronker-bloodhive4": {
 			"status": "missing",
-			"tried": "2026-12-08"
+			"tried": "2026-12-15"
 		},
 		"cultofluna-intheshadowofyourshadow": {
 			"status": "found",
@@ -2024,7 +2034,7 @@
 		},
 		"shuddertothink-yesmachine": {
 			"status": "missing",
-			"tried": "2026-12-08"
+			"tried": "2026-12-15"
 		},
 		"shygirl-swallow": {
 			"status": "found",
@@ -2102,7 +2112,7 @@
 		},
 		"soundwalkcollectiveandpattismith-correspondencesvoliii": {
 			"status": "missing",
-			"tried": "2026-12-08"
+			"tried": "2026-12-15"
 		},
 		"southarcade-welcome2therealworld": {
 			"status": "missing",
@@ -2370,6 +2380,10 @@
 			"status": "found",
 			"source": "itunes",
 			"tried": "2026-11-28"
+		},
+		"untoothers-nothinglastsforever": {
+			"status": "missing",
+			"tried": "2026-12-15"
 		},
 		"valley-doyouneedtobeentertained": {
 			"status": "found",
