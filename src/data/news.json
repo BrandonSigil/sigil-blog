@@ -2,6 +2,26 @@
   "_note": "Written by scripts/fetch-news.mjs. Add a one-line \"take\" to any story by hand; it is kept on later runs. Set \"hidden\": true to hide a story that matched the wrong artist (deleting it would let it come back while it is still in its feed); add the artist to \"ignore\" in news-sources.json if it keeps happening.",
   "items": [
     {
+      "url": "https://pitchfork.com/story/twisted-teens-plot-2027-european-tour/",
+      "title": "Twisted Teens Plot 2027 European Tour",
+      "source": "Pitchfork",
+      "date": "2026-12-16T13:47:26.000Z",
+      "artists": [
+        "Twisted Teens"
+      ],
+      "take": ""
+    },
+    {
+      "url": "https://consequence.net/2026/12/2027-oscars-shortlist-song-taylor-swift-damon-albarn/",
+      "title": "2027 Oscars Song Shortlist Revealed: Taylor Swift, Damon Albarn, Charli XCX, Noah Kahan & More",
+      "source": "Consequence",
+      "date": "2026-12-15T19:29:38.000Z",
+      "artists": [
+        "Taylor Swift"
+      ],
+      "take": ""
+    },
+    {
       "url": "https://stereogum.com/2540729/tracy-marander-who-shot-nirvanas-bleach-cover-and-inspired-about-a-girl-dead-at-61/news/",
       "title": "Tracy Marander, Who Shot Nirvana’s Bleach Cover And Inspired “About A Girl,” Dead At 61",
       "source": "Stereogum",
