@@ -652,7 +652,7 @@
 		},
 		"divideanddissolve-forwheniforgettobreathe": {
 			"status": "missing",
-			"tried": "2026-12-09"
+			"tried": "2026-12-16"
 		},
 		"djangodjango-doveland": {
 			"status": "found",
@@ -1034,7 +1034,7 @@
 		},
 		"hurrayfortheriffraff-utopianimpulse": {
 			"status": "missing",
-			"tried": "2026-12-09"
+			"tried": "2026-12-16"
 		},
 		"hypno5e-tramenoire": {
 			"status": "found",
@@ -1132,7 +1132,7 @@
 		},
 		"jennytoomey-ghostwork": {
 			"status": "missing",
-			"tried": "2026-12-09"
+			"tried": "2026-12-16"
 		},
 		"jessejostark-muse": {
 			"status": "found",
@@ -1253,7 +1253,7 @@
 		},
 		"kennethjamesgibson-liturgiesoferosionandreturn": {
 			"status": "missing",
-			"tried": "2026-12-09"
+			"tried": "2026-12-16"
 		},
 		"kerryking-endofallgods": {
 			"status": "missing",
@@ -1326,8 +1326,9 @@
 			"tried": "2026-12-13"
 		},
 		"kyarypamyupamyu-harajukusmother": {
-			"status": "missing",
-			"tried": "2026-12-09"
+			"status": "found",
+			"source": "itunes",
+			"tried": "2026-12-16"
 		},
 		"laelneale-askillersdo": {
 			"status": "found",
@@ -2414,7 +2415,7 @@
 		},
 		"wargasm-righttoremainviolent": {
 			"status": "missing",
-			"tried": "2026-12-09"
+			"tried": "2026-12-16"
 		},
 		"warhaus-donkey": {
 			"status": "missing",
