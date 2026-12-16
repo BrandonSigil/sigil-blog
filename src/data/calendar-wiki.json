@@ -2102,6 +2102,16 @@
 			]
 		},
 		{
+			"artist": "Phoebe Bridgers",
+			"title": "Lost Demos",
+			"releaseDate": "2026-12-16",
+			"genre": "",
+			"label": "",
+			"outlets": [
+				"Pitchfork"
+			]
+		},
+		{
 			"artist": "Stray Kids",
 			"title": "SKZ-Replay 2026 Pt.2",
 			"releaseDate": "2026-12-17",
@@ -3210,6 +3220,16 @@
 			"label": "Mixta Music",
 			"outlets": [
 				"Dork"
+			]
+		},
+		{
+			"artist": "Mike Gordon",
+			"title": "I Don't Exist",
+			"releaseDate": "2027-02-05",
+			"genre": "",
+			"label": "Megaplum, ATO",
+			"outlets": [
+				"Glide Magazine"
 			]
 		},
 		{

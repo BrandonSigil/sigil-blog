@@ -1530,6 +1530,11 @@
 			"source": "deezer",
 			"tried": "2026-11-22"
 		},
+		"mikegordon-idontexist": {
+			"status": "found",
+			"source": "itunes",
+			"tried": "2026-12-16"
+		},
 		"mikiberenyitrio-spoilthebusyflames": {
 			"status": "missing",
 			"tried": "2026-12-13"
@@ -1788,6 +1793,11 @@
 			"status": "found",
 			"source": "itunes",
 			"tried": "2026-11-29"
+		},
+		"phoebebridgers-lostdemos": {
+			"status": "found",
+			"source": "deezer",
+			"tried": "2026-12-16"
 		},
 		"piersfaccini-faultlines": {
 			"status": "missing",

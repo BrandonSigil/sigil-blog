@@ -1,7 +1,107 @@
 {
 	"_note": "Written by scripts/fetch-releases.mjs. Headlines naming calendar artists, for buzz.",
 	"stories": {
+		"https://consequence.net/2026/12/deryck-whibley-sum-41-fat-lip-acoustic/": {
+			"date": "2026-12-16",
+			"source": "Consequence",
+			"artists": [
+				"Sum 41",
+				"Deryck Whibley"
+			]
+		},
+		"https://consequence.net/2026/12/hans-zimmer-desert-chant-dune-part-three-tonight-show-fallon/": {
+			"date": "2026-12-16",
+			"source": "Consequence",
+			"artists": [
+				"Hans Zimmer"
+			]
+		},
+		"https://consequence.net/2026/12/phoebe-bridgers-lost-demos-stream/": {
+			"date": "2026-12-16",
+			"source": "Consequence",
+			"artists": [
+				"Phoebe Bridgers"
+			]
+		},
+		"https://pitchfork.com/story/phoebe-bridgers-drops-dozens-of-lost-weekend-demos/": {
+			"date": "2026-12-16",
+			"source": "Pitchfork",
+			"artists": [
+				"Phoebe Bridgers"
+			]
+		},
+		"https://pitchfork.com/story/twisted-teens-plot-2027-european-tour/": {
+			"date": "2026-12-16",
+			"source": "Pitchfork",
+			"artists": [
+				"Twisted Teens"
+			]
+		},
+		"https://stereogum.com/2540902/helena-deland-great-dreams/music/": {
+			"date": "2026-12-16",
+			"source": "Stereogum",
+			"artists": [
+				"Helena Deland"
+			]
+		},
+		"https://stereogum.com/2541669/tindersticks-intimacy/music/": {
+			"date": "2026-12-16",
+			"source": "Stereogum",
+			"artists": [
+				"Tindersticks"
+			]
+		},
+		"https://stereogum.com/2542109/phoebe-bridgers-lost-demos-are-now-on-streaming/news/": {
+			"date": "2026-12-16",
+			"source": "Stereogum",
+			"artists": [
+				"Phoebe Bridgers"
+			]
+		},
+		"https://stereogum.com/2542119/fka-twigs-makes-hot-100-debut-with-don-toliver-tame-impala-collab/news/": {
+			"date": "2026-12-16",
+			"source": "Stereogum",
+			"artists": [
+				"Don Toliver"
+			]
+		},
+		"https://stereogum.com/2542439/2hollis-bounce/music/": {
+			"date": "2026-12-16",
+			"source": "Stereogum",
+			"artists": [
+				"2hollis"
+			]
+		},
+		"https://www.nme.com/news/music/phoebe-bridgers-officially-releases-lost-demos-3979051": {
+			"date": "2026-12-16",
+			"source": "NME",
+			"artists": [
+				"Phoebe Bridgers"
+			]
+		},
+		"https://www.rollingstone.com/music/music-news/phoebe-bridgers-releases-lost-demos-album-1235676880/": {
+			"date": "2026-12-16",
+			"source": "Rolling Stone",
+			"artists": [
+				"Phoebe Bridgers"
+			]
+		},
+		"https://consequence.net/2026/12/2027-oscars-shortlist-song-taylor-swift-damon-albarn/": {
+			"date": "2026-12-15",
+			"source": "Consequence",
+			"artists": [
+				"Noah Kahan",
+				"Damon Albarn"
+			]
+		},
 		"https://stereogum.com/2541648/cmat-makes-hot-100-debut-thanks-to-elton-johns-step-into-christmas-remake/music/": {
+			"date": "2026-12-15",
+			"source": "Stereogum",
+			"artists": [
+				"Elton John"
+			]
+		},
+		"https://stereogum.com/2541648/cmat-makes-hot-100-debut-thanks-to-elton-johns-step-into-christmas-remake/news/": {
 			"date": "2026-12-15",
 			"source": "Stereogum",
 			"artists": [
