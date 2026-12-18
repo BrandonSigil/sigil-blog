@@ -2,6 +2,26 @@
   "_note": "Written by scripts/fetch-news.mjs. Add a one-line \"take\" to any story by hand; it is kept on later runs. Set \"hidden\": true to hide a story that matched the wrong artist (deleting it would let it come back while it is still in its feed); add the artist to \"ignore\" in news-sources.json if it keeps happening.",
   "items": [
     {
+      "url": "https://stereogum.com/2571306/randy-newman-releases-his-song-about-taylor-swift-take-me-back-my-night-of-glory/music/",
+      "title": "Randy Newman Releases His Song About Taylor Swift, “Take Me Back (My Night Of Glory)”",
+      "source": "Stereogum",
+      "date": "2026-12-18T14:17:02.000Z",
+      "artists": [
+        "Taylor Swift"
+      ],
+      "take": ""
+    },
+    {
+      "url": "https://www.rollingstone.com/music/music-news/madonna-school-remix-kaytranada-1235678996/",
+      "title": "Madonna Releases ‘School’ Remix With a Little Help From Kaytranada",
+      "source": "Rolling Stone",
+      "date": "2026-12-18T05:31:52.000Z",
+      "artists": [
+        "Kaytranada"
+      ],
+      "take": ""
+    },
+    {
       "url": "https://www.nme.com/news/music/dua-lipa-allowed-to-sue-samsung-unauthorised-photo-millions-tv-boxes-3979215",
       "title": "Dua Lipa allowed to sue Samsung for putting her photo on millions of TV boxes",
       "source": "NME",
