@@ -1888,6 +1888,14 @@
 			]
 		},
 		{
+			"artist": "Lil Gotit",
+			"title": "EON",
+			"releaseDate": "2026-12-04",
+			"genre": "",
+			"label": "BROKE",
+			"outlets": []
+		},
+		{
 			"artist": "Morphine",
 			"title": "Cocoon",
 			"releaseDate": "2026-12-04",
@@ -2649,6 +2657,16 @@
 			"label": "",
 			"outlets": [
 				"Blabbermouth.net"
+			]
+		},
+		{
+			"artist": "Sinéad Harnett",
+			"title": "Turning",
+			"releaseDate": "2027-01-22",
+			"genre": "",
+			"label": "",
+			"outlets": [
+				"Clash"
 			]
 		},
 		{
@@ -4480,6 +4498,16 @@
 			"label": "",
 			"outlets": [
 				"Metal Injection"
+			]
+		},
+		{
+			"artist": "Zeke",
+			"title": "Thunder in the Ozarks",
+			"releaseDate": "2027-03-19",
+			"genre": "",
+			"label": "Hound Gawd! Records",
+			"outlets": [
+				"Tinnitist"
 			]
 		},
 		{

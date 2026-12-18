@@ -275,7 +275,7 @@
 		},
 		"bloomandruinefrimmanuelmenuckandtashidorji-twoliberations2": {
 			"status": "missing",
-			"tried": "2026-12-11"
+			"tried": "2026-12-18"
 		},
 		"bluandsinopsis-onemorestory": {
 			"status": "found",
@@ -1296,7 +1296,7 @@
 		},
 		"kojaque-roomintheelephant": {
 			"status": "missing",
-			"tried": "2026-12-11"
+			"tried": "2026-12-18"
 		},
 		"korpiklaani-kaarne": {
 			"status": "missing",
@@ -1402,6 +1402,11 @@
 			"status": "found",
 			"source": "deezer",
 			"tried": "2026-11-22"
+		},
+		"lilgotit-eon": {
+			"status": "found",
+			"source": "deezer",
+			"tried": "2026-12-18"
 		},
 		"lindaronstadtandannsavoy-adieufalseheart": {
 			"status": "found",
@@ -1675,7 +1680,7 @@
 		},
 		"obsessed-livefastloveharddiefree": {
 			"status": "missing",
-			"tried": "2026-12-11"
+			"tried": "2026-12-18"
 		},
 		"oceansatealaska-purge": {
 			"status": "missing",
@@ -1693,7 +1698,7 @@
 		},
 		"offspring-justthepunkstuffliveatthestonepony": {
 			"status": "missing",
-			"tried": "2026-12-11"
+			"tried": "2026-12-18"
 		},
 		"ohsleeper-backtothewild": {
 			"status": "found",
@@ -1820,7 +1825,7 @@
 		},
 		"pointnorth-monument": {
 			"status": "missing",
-			"tried": "2026-12-11"
+			"tried": "2026-12-18"
 		},
 		"pomme-laforteresse": {
 			"status": "found",
@@ -2046,7 +2051,7 @@
 		},
 		"shoutoutlouds-inheaven": {
 			"status": "missing",
-			"tried": "2026-12-11"
+			"tried": "2026-12-18"
 		},
 		"shuddertothink-yesmachine": {
 			"status": "missing",
@@ -2074,6 +2079,11 @@
 			"status": "found",
 			"source": "itunes",
 			"tried": "2026-11-22"
+		},
+		"sineadharnett-turning": {
+			"status": "found",
+			"source": "itunes",
+			"tried": "2026-12-18"
 		},
 		"sinkane-hesgone": {
 			"status": "found",
@@ -2514,6 +2524,10 @@
 			"status": "found",
 			"source": "deezer",
 			"tried": "2026-11-22"
+		},
+		"zeke-thunderintheozarks": {
+			"status": "missing",
+			"tried": "2026-12-18"
 		},
 		"zsela-party": {
 			"status": "found",

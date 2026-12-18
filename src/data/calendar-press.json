@@ -1,6 +1,20 @@
 {
 	"_note": "Written by scripts/fetch-releases.mjs. Headlines naming calendar artists, for buzz.",
 	"stories": {
+		"https://www.nme.com/news/music/watch-elton-john-bring-out-lola-young-intimate-spotify-billions-show-london-setlist-footage-3979256": {
+			"date": "2026-12-18",
+			"source": "NME",
+			"artists": [
+				"Elton John"
+			]
+		},
+		"https://consequence.net/2026/12/phoebe-bridgers-live-at-electric-lady-watch/": {
+			"date": "2026-12-17",
+			"source": "Consequence",
+			"artists": [
+				"Phoebe Bridgers"
+			]
+		},
 		"https://stereogum.com/2549815/disfear-to-return-at-roadburn-2027/news/": {
 			"date": "2026-12-17",
 			"source": "Stereogum",
@@ -13,6 +27,13 @@
 			"source": "NME",
 			"artists": [
 				"Hans Zimmer"
+			]
+		},
+		"https://www.rollingstone.com/music/music-news/elton-john-lola-young-perform-dont-go-breaking-my-heart-1235678715/": {
+			"date": "2026-12-17",
+			"source": "Rolling Stone",
+			"artists": [
+				"Elton John"
 			]
 		},
 		"https://www.rollingstone.com/music/music-news/phoebe-bridgers-electric-lady-1235678126/": {
