@@ -1992,6 +1992,16 @@
 			]
 		},
 		{
+			"artist": "Firewater",
+			"title": "Bad Jazz",
+			"releaseDate": "2026-12-11",
+			"genre": "",
+			"label": "Pravda Records",
+			"outlets": [
+				"bigtakeover.com/"
+			]
+		},
+		{
 			"artist": "Justice",
 			"title": "Grand Theft Auto VI: Original Score",
 			"releaseDate": "2026-12-11",
@@ -2167,6 +2177,16 @@
 			"label": "FLG",
 			"outlets": [
 				"The Music Universe"
+			]
+		},
+		{
+			"artist": "Mike",
+			"title": "Hang in There, It Gets Worse",
+			"releaseDate": "2026-12-21",
+			"genre": "",
+			"label": "10k Global",
+			"outlets": [
+				"The Line of Best Fit"
 			]
 		},
 		{

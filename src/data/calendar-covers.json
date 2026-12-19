@@ -144,7 +144,7 @@
 		},
 		"arxx-sossexyorsad": {
 			"status": "missing",
-			"tried": "2026-12-12"
+			"tried": "2026-12-19"
 		},
 		"asia-alphaliveinengland": {
 			"status": "found",
@@ -853,6 +853,11 @@
 			"source": "crate",
 			"tried": "2026-11-22"
 		},
+		"firewater-badjazz": {
+			"status": "found",
+			"source": "deezer",
+			"tried": "2026-12-19"
+		},
 		"firewind-godsmythsandtitans": {
 			"status": "found",
 			"source": "itunes",
@@ -1513,7 +1518,7 @@
 		},
 		"maxoandfeardorian-10years": {
 			"status": "missing",
-			"tried": "2026-12-12"
+			"tried": "2026-12-19"
 		},
 		"meisemones-howl": {
 			"status": "found",
@@ -1539,6 +1544,10 @@
 			"status": "found",
 			"source": "deezer",
 			"tried": "2026-11-22"
+		},
+		"mike-hanginthereitgetsworse": {
+			"status": "missing",
+			"tried": "2026-12-19"
 		},
 		"mikegordon-idontexist": {
 			"status": "found",
@@ -1684,7 +1693,7 @@
 		},
 		"oceansatealaska-purge": {
 			"status": "missing",
-			"tried": "2026-12-12"
+			"tried": "2026-12-19"
 		},
 		"odette-blink": {
 			"status": "found",
@@ -1847,7 +1856,7 @@
 		},
 		"project86-omniptiii": {
 			"status": "missing",
-			"tried": "2026-12-12"
+			"tried": "2026-12-19"
 		},
 		"prong-prong": {
 			"status": "found",
@@ -2141,8 +2150,9 @@
 			"tried": "2026-12-15"
 		},
 		"southarcade-welcome2therealworld": {
-			"status": "missing",
-			"tried": "2026-12-12"
+			"status": "found",
+			"source": "deezer",
+			"tried": "2026-12-19"
 		},
 		"spanishlovesongs-futurenausea": {
 			"status": "found",
@@ -2164,7 +2174,7 @@
 		},
 		"starset-revelations": {
 			"status": "missing",
-			"tried": "2026-12-12"
+			"tried": "2026-12-19"
 		},
 		"stephenwilsonjr-impressinofahumanchildrenofthecrnerman": {
 			"status": "found",
@@ -2244,8 +2254,9 @@
 			"tried": "2026-11-22"
 		},
 		"tangerinedream-level": {
-			"status": "missing",
-			"tried": "2026-12-12"
+			"status": "found",
+			"source": "itunes",
+			"tried": "2026-12-19"
 		},
 		"tashsultana-sonicalchemy": {
 			"status": "missing",
@@ -2376,7 +2387,7 @@
 		},
 		"twilightsad-inhospitablehospital": {
 			"status": "missing",
-			"tried": "2026-12-12"
+			"tried": "2026-12-19"
 		},
 		"twistedteens-holycrosstigers": {
 			"status": "found",
@@ -2427,7 +2438,7 @@
 		},
 		"vulvarine-cosmiccoven": {
 			"status": "missing",
-			"tried": "2026-12-12"
+			"tried": "2026-12-19"
 		},
 		"vybzkartel-sun": {
 			"status": "missing",
