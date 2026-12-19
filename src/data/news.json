@@ -2,6 +2,36 @@
   "_note": "Written by scripts/fetch-news.mjs. Add a one-line \"take\" to any story by hand; it is kept on later runs. Set \"hidden\": true to hide a story that matched the wrong artist (deleting it would let it come back while it is still in its feed); add the artist to \"ignore\" in news-sources.json if it keeps happening.",
   "items": [
     {
+      "url": "https://stereogum.com/2572792/beyonces-1000-collectors-box-wasnt-empty-after-all/news/",
+      "title": "Beyoncé’s $1,000 Collector’s Box Wasn’t Empty After All",
+      "source": "Stereogum",
+      "date": "2026-12-19T17:36:07.000Z",
+      "artists": [
+        "Beyoncé"
+      ],
+      "take": ""
+    },
+    {
+      "url": "https://www.rollingstone.com/music/music-news/beyonce-empty-wood-boxes-contain-exclusive-vinyl-1235679475/",
+      "title": "Remember Those Empty Boxes Beyoncé Sold for $948? They’re Full of Exclusive Vinyl Records",
+      "source": "Rolling Stone",
+      "date": "2026-12-18T20:12:34.000Z",
+      "artists": [
+        "Beyoncé"
+      ],
+      "take": ""
+    },
+    {
+      "url": "https://consequence.net/2026/12/randy-newman-take-me-back-my-night-of-glory-song-about-taylor-swift-stream/",
+      "title": "Randy Newman Releases New Song About Taylor Swift, “Take Me Back (My Night of Glory)”: Stream",
+      "source": "Consequence",
+      "date": "2026-12-18T16:00:58.000Z",
+      "artists": [
+        "Taylor Swift"
+      ],
+      "take": ""
+    },
+    {
       "url": "https://stereogum.com/2571306/randy-newman-releases-his-song-about-taylor-swift-take-me-back-my-night-of-glory/music/",
       "title": "Randy Newman Releases His Song About Taylor Swift, “Take Me Back (My Night Of Glory)”",
       "source": "Stereogum",
