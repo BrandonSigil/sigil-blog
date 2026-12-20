@@ -290,16 +290,6 @@
 			]
 		},
 		{
-			"artist": "Impending Doom",
-			"title": "At the Throne of God",
-			"releaseDate": "2026-11-06",
-			"genre": "",
-			"label": "",
-			"outlets": [
-				"Chaoszine"
-			]
-		},
-		{
 			"artist": "Jack Harlow",
 			"title": "Sweet Action II",
 			"releaseDate": "2026-11-06",
@@ -1353,11 +1343,9 @@
 			"artist": "Joshua Redman",
 			"title": "If Ever You Would Leave Us (We Play for Rollins)",
 			"releaseDate": "2026-11-20",
-			"genre": "",
+			"genre": "Jazz",
 			"label": "Blue Note",
-			"outlets": [
-				"Dork"
-			]
+			"outlets": []
 		},
 		{
 			"artist": "Julianna Barwick and Mary Lattimore",
@@ -1888,14 +1876,6 @@
 			]
 		},
 		{
-			"artist": "Lil Gotit",
-			"title": "EON",
-			"releaseDate": "2026-12-04",
-			"genre": "",
-			"label": "BROKE",
-			"outlets": []
-		},
-		{
 			"artist": "Morphine",
 			"title": "Cocoon",
 			"releaseDate": "2026-12-04",
@@ -1996,9 +1976,9 @@
 			"title": "Bad Jazz",
 			"releaseDate": "2026-12-11",
 			"genre": "",
-			"label": "Pravda Records",
+			"label": "Pravda",
 			"outlets": [
-				"bigtakeover.com/"
+				"The Big Take-Over"
 			]
 		},
 		{
@@ -3238,6 +3218,16 @@
 			"label": "Nettwerk",
 			"outlets": [
 				"The Line of Best Fit"
+			]
+		},
+		{
+			"artist": "Impending Doom",
+			"title": "At the Throne of God",
+			"releaseDate": "2027-02-05",
+			"genre": "",
+			"label": "",
+			"outlets": [
+				"Chaoszine"
 			]
 		},
 		{
