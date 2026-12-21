@@ -2,6 +2,16 @@
   "_note": "Written by scripts/fetch-news.mjs. Add a one-line \"take\" to any story by hand; it is kept on later runs. Set \"hidden\": true to hide a story that matched the wrong artist (deleting it would let it come back while it is still in its feed); add the artist to \"ignore\" in news-sources.json if it keeps happening.",
   "items": [
     {
+      "url": "https://www.nme.com/news/music/king-gizzard-lizard-wizard-on-surprise-gta-6-hit-not-sure-how-that-happened-3979471",
+      "title": "King Gizzard & The Lizard Wizard on their surprise ‘GTA 6’ hit: “Not sure how that happened!”",
+      "source": "NME",
+      "date": "2026-12-21T09:44:38.000Z",
+      "artists": [
+        "King Gizzard & The Lizard Wizard"
+      ],
+      "take": ""
+    },
+    {
       "url": "https://stereogum.com/2572792/beyonces-1000-collectors-box-wasnt-empty-after-all/news/",
       "title": "Beyoncé’s $1,000 Collector’s Box Wasn’t Empty After All",
       "source": "Stereogum",
