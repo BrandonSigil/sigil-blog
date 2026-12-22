@@ -2,6 +2,26 @@
   "_note": "Written by scripts/fetch-news.mjs. Add a one-line \"take\" to any story by hand; it is kept on later runs. Set \"hidden\": true to hide a story that matched the wrong artist (deleting it would let it come back while it is still in its feed); add the artist to \"ignore\" in news-sources.json if it keeps happening.",
   "items": [
     {
+      "url": "https://www.rollingstone.com/music/music-news/taylor-swift-travis-kelce-monday-night-chiefs-game-nfl-1235681544/",
+      "title": "Watch Taylor Swift Cheer on Travis Kelce at Monday Night Chiefs Game",
+      "source": "Rolling Stone",
+      "date": "2026-12-22T08:36:06.000Z",
+      "artists": [
+        "Taylor Swift"
+      ],
+      "take": ""
+    },
+    {
+      "url": "https://www.rollingstone.com/music/music-news/jay-z-beyonce-daughter-rumi-carter-super-bowl-trailer-1235681520/",
+      "title": "Jay-Z and Beyoncé’s Daughter Rumi Carter Narrates Trailer for Super Bowl LXI Halftime Show",
+      "source": "Rolling Stone",
+      "date": "2026-12-22T04:31:12.000Z",
+      "artists": [
+        "Beyoncé"
+      ],
+      "take": ""
+    },
+    {
       "url": "https://www.nme.com/news/music/king-gizzard-lizard-wizard-on-surprise-gta-6-hit-not-sure-how-that-happened-3979471",
       "title": "King Gizzard & The Lizard Wizard on their surprise ‘GTA 6’ hit: “Not sure how that happened!”",
       "source": "NME",
