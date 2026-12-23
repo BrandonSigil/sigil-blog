@@ -1653,11 +1653,9 @@
 			"artist": "Mystic Prophecy",
 			"title": "In Metal",
 			"releaseDate": "2026-11-27",
-			"genre": "",
+			"genre": "Heavy metal, power metal",
 			"label": "Perception Records, Reigning Phoenix Music",
-			"outlets": [
-				"Blabbermouth.net"
-			]
+			"outlets": []
 		},
 		{
 			"artist": "Neal Morse and the Resonance",
@@ -2467,6 +2465,16 @@
 			"label": "PIAS",
 			"outlets": [
 				"Dork"
+			]
+		},
+		{
+			"artist": "Lee Know",
+			"title": "Know",
+			"releaseDate": "2027-01-19",
+			"genre": "",
+			"label": "JYP, Republic",
+			"outlets": [
+				"The Korea Herald"
 			]
 		},
 		{
@@ -3568,6 +3576,16 @@
 			"label": "The Garrote",
 			"outlets": [
 				"Exclaim!"
+			]
+		},
+		{
+			"artist": "Ai",
+			"title": "Who's Ai",
+			"releaseDate": "2027-02-17",
+			"genre": "",
+			"label": "EMI, Def Jam",
+			"outlets": [
+				"Billboard Japan"
 			]
 		},
 		{

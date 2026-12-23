@@ -45,6 +45,10 @@
 			"source": "itunes",
 			"tried": "2026-11-22"
 		},
+		"ai-whosai": {
+			"status": "missing",
+			"tried": "2026-12-23"
+		},
 		"alanahenderson-fine": {
 			"status": "found",
 			"source": "deezer",
@@ -652,7 +656,7 @@
 		},
 		"divideanddissolve-forwheniforgettobreathe": {
 			"status": "missing",
-			"tried": "2026-12-16"
+			"tried": "2026-12-23"
 		},
 		"djangodjango-doveland": {
 			"status": "found",
@@ -1039,7 +1043,7 @@
 		},
 		"hurrayfortheriffraff-utopianimpulse": {
 			"status": "missing",
-			"tried": "2026-12-16"
+			"tried": "2026-12-23"
 		},
 		"hypno5e-tramenoire": {
 			"status": "found",
@@ -1137,7 +1141,7 @@
 		},
 		"jennytoomey-ghostwork": {
 			"status": "missing",
-			"tried": "2026-12-16"
+			"tried": "2026-12-23"
 		},
 		"jessejostark-muse": {
 			"status": "found",
@@ -1258,7 +1262,7 @@
 		},
 		"kennethjamesgibson-liturgiesoferosionandreturn": {
 			"status": "missing",
-			"tried": "2026-12-16"
+			"tried": "2026-12-23"
 		},
 		"kerryking-endofallgods": {
 			"status": "missing",
@@ -1377,6 +1381,10 @@
 		"leeaaron-revamp": {
 			"status": "missing",
 			"tried": "2026-12-20"
+		},
+		"leeknow-know": {
+			"status": "missing",
+			"tried": "2026-12-23"
 		},
 		"legionofthedamned-defiantresurrection": {
 			"status": "found",
@@ -2451,7 +2459,7 @@
 		},
 		"wargasm-righttoremainviolent": {
 			"status": "missing",
-			"tried": "2026-12-16"
+			"tried": "2026-12-23"
 		},
 		"warhaus-donkey": {
 			"status": "missing",
