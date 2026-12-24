@@ -125,9 +125,7 @@
 			"releaseDate": "2026-11-06",
 			"genre": "",
 			"label": "Bad Records",
-			"outlets": [
-				"Stereoboard"
-			]
+			"outlets": []
 		},
 		{
 			"artist": "Carnifex",
@@ -3229,16 +3227,6 @@
 			]
 		},
 		{
-			"artist": "Impending Doom",
-			"title": "At the Throne of God",
-			"releaseDate": "2027-02-05",
-			"genre": "",
-			"label": "",
-			"outlets": [
-				"Chaoszine"
-			]
-		},
-		{
 			"artist": "Kula Shaker",
 			"title": "K-Reinkarnate",
 			"releaseDate": "2027-02-05",
@@ -4626,6 +4614,16 @@
 			"label": "Nettwerk",
 			"outlets": [
 				"Dork"
+			]
+		},
+		{
+			"artist": "Jisoo",
+			"title": "Blur",
+			"releaseDate": "2027-04-02",
+			"genre": "",
+			"label": "",
+			"outlets": [
+				"Business Upturn"
 			]
 		},
 		{

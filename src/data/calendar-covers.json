@@ -71,7 +71,7 @@
 		},
 		"aliciakeysandswizzbeatz-loversrose": {
 			"status": "missing",
-			"tried": "2026-12-17"
+			"tried": "2026-12-24"
 		},
 		"amarofreitas-featfoonese": {
 			"status": "found",
@@ -231,7 +231,7 @@
 		},
 		"benjaminingrosso-babydontsaythatimsensitive": {
 			"status": "missing",
-			"tried": "2026-12-17"
+			"tried": "2026-12-24"
 		},
 		"bestex-goodgirl": {
 			"status": "found",
@@ -260,7 +260,7 @@
 		},
 		"blackcoast-invisiblescars": {
 			"status": "missing",
-			"tried": "2026-12-17"
+			"tried": "2026-12-24"
 		},
 		"blackhaine-saintsinthewethouse": {
 			"status": "found",
@@ -467,7 +467,7 @@
 		},
 		"cleopatrick-bigonee": {
 			"status": "missing",
-			"tried": "2026-12-17"
+			"tried": "2026-12-24"
 		},
 		"cliffrichard-onlynumberones": {
 			"status": "found",
@@ -551,7 +551,7 @@
 		},
 		"danforshaw-longwayhere": {
 			"status": "missing",
-			"tried": "2026-12-17"
+			"tried": "2026-12-24"
 		},
 		"danielalalita-tactac": {
 			"status": "found",
@@ -593,7 +593,7 @@
 		},
 		"delain-lyra": {
 			"status": "missing",
-			"tried": "2026-12-17"
+			"tried": "2026-12-24"
 		},
 		"delines-killingofamotelmaid": {
 			"status": "found",
@@ -956,7 +956,7 @@
 		},
 		"gratefuldead-davespicksvolume61": {
 			"status": "missing",
-			"tried": "2026-12-17"
+			"tried": "2026-12-24"
 		},
 		"gravedigger-facesofpain": {
 			"status": "found",
@@ -1069,10 +1069,6 @@
 			"source": "itunes",
 			"tried": "2026-11-28"
 		},
-		"impendingdoom-atthethroneofgod": {
-			"status": "missing",
-			"tried": "2026-12-20"
-		},
 		"indigosparke-thereisalightonthehorizonline": {
 			"status": "found",
 			"source": "crate",
@@ -1155,7 +1151,7 @@
 		},
 		"jfdr-lachrimae": {
 			"status": "missing",
-			"tried": "2026-12-17"
+			"tried": "2026-12-24"
 		},
 		"jimjarmuschandjozefvanwissem-boccadilupo": {
 			"status": "found",
@@ -1166,6 +1162,10 @@
 			"status": "found",
 			"source": "deezer",
 			"tried": "2026-11-22"
+		},
+		"jisoo-blur": {
+			"status": "missing",
+			"tried": "2026-12-24"
 		},
 		"joestrummer-joestrummer003the101ersyears19741976": {
 			"status": "found",
@@ -1309,7 +1309,7 @@
 		},
 		"korpiklaani-kaarne": {
 			"status": "missing",
-			"tried": "2026-12-17"
+			"tried": "2026-12-24"
 		},
 		"krill-secretlanguage": {
 			"status": "found",
@@ -1618,7 +1618,7 @@
 		},
 		"mylesoreilly-frolicsofparis": {
 			"status": "missing",
-			"tried": "2026-12-17"
+			"tried": "2026-12-24"
 		},
 		"mysticprophecy-inmetal": {
 			"status": "found",
@@ -1632,7 +1632,7 @@
 		},
 		"naomiscott-figlivefromtheboweryballroom": {
 			"status": "missing",
-			"tried": "2026-12-17"
+			"tried": "2026-12-24"
 		},
 		"nataliebergman-ikilledanorthamericansongbird": {
 			"status": "found",
@@ -1688,7 +1688,7 @@
 		},
 		"nowarning-soulwounds": {
 			"status": "missing",
-			"tried": "2026-12-17"
+			"tried": "2026-12-24"
 		},
 		"obsessed-livefastloveharddiefree": {
 			"status": "missing",
@@ -1827,7 +1827,7 @@
 		},
 		"piersfaccini-faultlines": {
 			"status": "missing",
-			"tried": "2026-12-17"
+			"tried": "2026-12-24"
 		},
 		"pins-ifimalivenowtheniwasdead": {
 			"status": "found",
