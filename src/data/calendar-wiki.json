@@ -2186,6 +2186,16 @@
 			]
 		},
 		{
+			"artist": "Doja Cat",
+			"title": "Girljunk Mixtape",
+			"releaseDate": "2026-12-26",
+			"genre": "",
+			"label": "",
+			"outlets": [
+				"Consequence"
+			]
+		},
+		{
 			"artist": "Ulver",
 			"title": "Neverland II",
 			"releaseDate": "2026-12-31",
@@ -2843,6 +2853,16 @@
 			"label": "",
 			"outlets": [
 				"Rolling Stone Canada"
+			]
+		},
+		{
+			"artist": "Chinchilla",
+			"title": "I Swear I Don't Want to Be Sad",
+			"releaseDate": "2027-01-29",
+			"genre": "",
+			"label": "",
+			"outlets": [
+				"The Line of Best Fit"
 			]
 		},
 		{
@@ -4467,16 +4487,6 @@
 			]
 		},
 		{
-			"artist": "Noahfinnce",
-			"title": "Wonky",
-			"releaseDate": "2027-03-19",
-			"genre": "",
-			"label": "Hopeless",
-			"outlets": [
-				"Dork"
-			]
-		},
-		{
 			"artist": "Orbital",
 			"title": "Other",
 			"releaseDate": "2027-03-19",
@@ -4743,7 +4753,7 @@
 			"genre": "",
 			"label": "G-Stone Records",
 			"outlets": [
-				"Treblezine"
+				"[[Treble (online magazine)"
 			]
 		},
 		{

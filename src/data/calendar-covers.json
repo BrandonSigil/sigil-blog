@@ -148,7 +148,7 @@
 		},
 		"arxx-sossexyorsad": {
 			"status": "missing",
-			"tried": "2026-12-19"
+			"tried": "2026-12-26"
 		},
 		"asia-alphaliveinengland": {
 			"status": "found",
@@ -442,6 +442,10 @@
 			"source": "deezer",
 			"tried": "2026-11-22"
 		},
+		"chinchilla-iswearidontwanttobesad": {
+			"status": "missing",
+			"tried": "2026-12-26"
+		},
 		"church-lacuna": {
 			"status": "found",
 			"source": "deezer",
@@ -671,6 +675,11 @@
 		"doireannnighlacain-antairseachthethreshold": {
 			"status": "missing",
 			"tried": "2026-12-20"
+		},
+		"dojacat-girljunkmixtape": {
+			"status": "found",
+			"source": "deezer",
+			"tried": "2026-12-26"
 		},
 		"domflemons-makingamericanmusicthesmithsoniansessions": {
 			"status": "found",
@@ -1521,7 +1530,7 @@
 		},
 		"maxoandfeardorian-10years": {
 			"status": "missing",
-			"tried": "2026-12-19"
+			"tried": "2026-12-26"
 		},
 		"meisemones-howl": {
 			"status": "found",
@@ -1549,8 +1558,9 @@
 			"tried": "2026-11-22"
 		},
 		"mike-hanginthereitgetsworse": {
-			"status": "missing",
-			"tried": "2026-12-19"
+			"status": "found",
+			"source": "deezer",
+			"tried": "2026-12-26"
 		},
 		"mikegordon-idontexist": {
 			"status": "found",
@@ -1696,7 +1706,7 @@
 		},
 		"oceansatealaska-purge": {
 			"status": "missing",
-			"tried": "2026-12-19"
+			"tried": "2026-12-26"
 		},
 		"odette-blink": {
 			"status": "found",
@@ -1863,7 +1873,7 @@
 		},
 		"project86-omniptiii": {
 			"status": "missing",
-			"tried": "2026-12-19"
+			"tried": "2026-12-26"
 		},
 		"prong-prong": {
 			"status": "found",
@@ -2181,7 +2191,7 @@
 		},
 		"starset-revelations": {
 			"status": "missing",
-			"tried": "2026-12-19"
+			"tried": "2026-12-26"
 		},
 		"stephenwilsonjr-impressinofahumanchildrenofthecrnerman": {
 			"status": "found",
@@ -2394,7 +2404,7 @@
 		},
 		"twilightsad-inhospitablehospital": {
 			"status": "missing",
-			"tried": "2026-12-19"
+			"tried": "2026-12-26"
 		},
 		"twistedteens-holycrosstigers": {
 			"status": "found",
@@ -2445,7 +2455,7 @@
 		},
 		"vulvarine-cosmiccoven": {
 			"status": "missing",
-			"tried": "2026-12-19"
+			"tried": "2026-12-26"
 		},
 		"vybzkartel-sun": {
 			"status": "found",
