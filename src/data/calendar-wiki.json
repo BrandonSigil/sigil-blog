@@ -146,6 +146,14 @@
 			]
 		},
 		{
+			"artist": "Ciarán",
+			"title": "Róisín",
+			"releaseDate": "2026-11-06",
+			"genre": "Pop, R&B",
+			"label": "Ninja Tune",
+			"outlets": []
+		},
+		{
 			"artist": "Comeback Kid",
 			"title": "Chosen Hell",
 			"releaseDate": "2026-11-06",
@@ -4753,7 +4761,7 @@
 			"genre": "",
 			"label": "G-Stone Records",
 			"outlets": [
-				"[[Treble (online magazine)"
+				"Treble"
 			]
 		},
 		{

@@ -1,6 +1,41 @@
 {
 	"_note": "Written by scripts/fetch-releases.mjs. Headlines naming calendar artists, for buzz.",
 	"stories": {
+		"https://pitchfork.com/story/doja-cat-releases-surprise-mixtape-girljunk/": {
+			"date": "2026-12-27",
+			"source": "Pitchfork",
+			"artists": [
+				"Doja Cat"
+			]
+		},
+		"https://stereogum.com/2648763/computerwife-strength-film-scan/music/": {
+			"date": "2026-12-27",
+			"source": "Stereogum",
+			"artists": [
+				"Computerwife"
+			]
+		},
+		"https://www.nme.com/news/music/doja-cat-surprise-releases-20-track-collection-unreleased-songs-girljunk-mixtape-3979925": {
+			"date": "2026-12-27",
+			"source": "NME",
+			"artists": [
+				"Doja Cat"
+			]
+		},
+		"https://stereogum.com/2646801/doja-cat-drops-surprise-mixtape-girljunk/music/": {
+			"date": "2026-12-26",
+			"source": "Stereogum",
+			"artists": [
+				"Doja Cat"
+			]
+		},
+		"https://www.rollingstone.com/music/music-news/doja-cat-surprise-releases-girljunk-mixtape-1235683558/": {
+			"date": "2026-12-26",
+			"source": "Rolling Stone",
+			"artists": [
+				"Doja Cat"
+			]
+		},
 		"https://stereogum.com/2644701/cloud-nothings-dylan-baldi-shares-demos-comp-what-can-i-even-do-with-these/music/": {
 			"date": "2026-12-25",
 			"source": "Stereogum",
