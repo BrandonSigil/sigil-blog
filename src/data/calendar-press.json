@@ -1,6 +1,13 @@
 {
 	"_note": "Written by scripts/fetch-releases.mjs. Headlines naming calendar artists, for buzz.",
 	"stories": {
+		"https://www.rollingstone.com/music/music-news/patti-smith-year-of-the-horses-documentary-theater-release-1235685173/": {
+			"date": "2026-12-30",
+			"source": "Rolling Stone",
+			"artists": [
+				"Patti Smith"
+			]
+		},
 		"https://www.rollingstone.com/music/music-news/slayyyter-crank-breakdown-interview-1235684492/": {
 			"date": "2026-12-29",
 			"source": "Rolling Stone",

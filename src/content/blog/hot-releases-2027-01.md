@@ -24,7 +24,7 @@ Write your take here.
 
 **Out Jan 8** · Bella Union
 
-_Why it's buzzing: covered by The Line of Best Fit; 4 headlines naming Soundwalk Collective and Patti Smith lately._
+_Why it's buzzing: covered by The Line of Best Fit; 5 headlines naming Soundwalk Collective and Patti Smith lately._
 
 Write your take here.
 
