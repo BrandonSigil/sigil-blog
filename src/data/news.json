@@ -2,6 +2,46 @@
   "_note": "Written by scripts/fetch-news.mjs. Add a one-line \"take\" to any story by hand; it is kept on later runs. Set \"hidden\": true to hide a story that matched the wrong artist (deleting it would let it come back while it is still in its feed); add the artist to \"ignore\" in news-sources.json if it keeps happening.",
   "items": [
     {
+      "url": "https://www.rollingstone.com/music/music-news/nirvana-bassist-krist-novoselic-socialism-hipster-thing-1235685870/",
+      "title": "Nirvana Bassist Krist Novoselic Calls Socialism a ‘Hipster Thing’",
+      "source": "Rolling Stone",
+      "date": "2026-12-31T19:11:30.000Z",
+      "artists": [
+        "Nirvana"
+      ],
+      "take": ""
+    },
+    {
+      "url": "https://www.rollingstone.com/music/music-news/adela-beyonce-nasty-dirty-gross-video-1235684617/",
+      "title": "Adéla Pays Homage to Beyoncé With ‘Nasty Dirty Gross’ Video",
+      "source": "Rolling Stone",
+      "date": "2026-12-31T17:01:47.000Z",
+      "artists": [
+        "Beyoncé"
+      ],
+      "take": ""
+    },
+    {
+      "url": "https://www.nme.com/news/music/nirvana-krist-novoselic-speaks-out-against-socialism-they-dont-remember-soviet-3980104",
+      "title": "Nirvana’s Krist Novoselic speaks out against socialism: “They just don’t remember the Soviet Union”",
+      "source": "NME",
+      "date": "2026-12-31T16:39:18.000Z",
+      "artists": [
+        "Nirvana"
+      ],
+      "take": ""
+    },
+    {
+      "url": "https://stereogum.com/2681289/nirvanas-krist-novoselic-knocks-socialism-its-a-hipster-thing/news/",
+      "title": "Nirvana’s Krist Novoselic Knocks Socialism: “It’s A Hipster Thing”",
+      "source": "Stereogum",
+      "date": "2026-12-31T15:35:13.000Z",
+      "artists": [
+        "Nirvana"
+      ],
+      "take": ""
+    },
+    {
       "url": "https://www.rollingstone.com/music/music-news/nugs-subscription-deal-offer-dec-2026-live-concert-streaming-1235683430/",
       "title": "From Pearl Jam to Phish, Nugs’ $100 Holiday Deal Gets You Unlimited Access to Stream Live Shows Online",
       "source": "Rolling Stone",
