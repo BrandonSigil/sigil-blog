@@ -1,6 +1,34 @@
 {
 	"_note": "Written by scripts/fetch-releases.mjs. Headlines naming calendar artists, for buzz.",
 	"stories": {
+		"https://pitchfork.com/story/lana-del-rey-announces-new-albums-stove-and-youve-got-a-friend/": {
+			"date": "2026-12-31",
+			"source": "Pitchfork",
+			"artists": [
+				"Lana Del Rey"
+			]
+		},
+		"https://stereogum.com/2682598/lana-del-rey-details-new-albums-stove-youve-got-a-friend/news/": {
+			"date": "2026-12-31",
+			"source": "Stereogum",
+			"artists": [
+				"Lana Del Rey"
+			]
+		},
+		"https://www.rollingstone.com/music/music-news/lana-del-rey-stove-youve-got-friend-album-track-list-1235685876/": {
+			"date": "2026-12-31",
+			"source": "Rolling Stone",
+			"artists": [
+				"Lana Del Rey"
+			]
+		},
+		"https://consequence.net/2026/12/patti-smith-year-of-horses-documentary-film/": {
+			"date": "2026-12-30",
+			"source": "Consequence",
+			"artists": [
+				"Patti Smith"
+			]
+		},
 		"https://www.rollingstone.com/music/music-news/patti-smith-year-of-the-horses-documentary-theater-release-1235685173/": {
 			"date": "2026-12-30",
 			"source": "Rolling Stone",
@@ -20,6 +48,13 @@
 			"source": "Consequence",
 			"artists": [
 				"Bob Dylan"
+			]
+		},
+		"https://stereogum.com/2655744/ethel-cain-responds-to-lana-del-reys-alleged-full-diss-track/news/": {
+			"date": "2026-12-28",
+			"source": "Stereogum",
+			"artists": [
+				"Lana Del Rey"
 			]
 		},
 		"https://www.nme.com/news/music/blackpinks-jisoo-announces-debut-solo-album-blur-3979962": {
@@ -76,6 +111,13 @@
 			"source": "Rolling Stone",
 			"artists": [
 				"Doja Cat"
+			]
+		},
+		"https://stereogum.com/2644697/lana-del-rey-previews-new-ballad-promises-more-on-new-years-eve/news/": {
+			"date": "2026-12-25",
+			"source": "Stereogum",
+			"artists": [
+				"Lana Del Rey"
 			]
 		},
 		"https://stereogum.com/2644701/cloud-nothings-dylan-baldi-shares-demos-comp-what-can-i-even-do-with-these/music/": {

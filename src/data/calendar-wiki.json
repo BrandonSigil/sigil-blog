@@ -2244,6 +2244,16 @@
 			]
 		},
 		{
+			"artist": "Kayan",
+			"title": "Babygurl Technology",
+			"releaseDate": "2027-01-08",
+			"genre": "",
+			"label": "",
+			"outlets": [
+				"The Line of Best Fit"
+			]
+		},
+		{
 			"artist": "Orden Ogan",
 			"title": "Lords of the Grave",
 			"releaseDate": "2027-01-08",
@@ -3895,16 +3905,6 @@
 			]
 		},
 		{
-			"artist": "Nameless",
-			"title": "Floor Noise",
-			"releaseDate": "2027-02-26",
-			"genre": "",
-			"label": "",
-			"outlets": [
-				"Distorted Sound"
-			]
-		},
-		{
 			"artist": "No Warning",
 			"title": "Soul Wounds",
 			"releaseDate": "2027-02-26",
@@ -4772,6 +4772,16 @@
 			"label": "G-Stone Records",
 			"outlets": [
 				"Treble"
+			]
+		},
+		{
+			"artist": "Lana Del Rey",
+			"title": "\"Stove\" \"You've Got A Friend\"",
+			"releaseDate": "2027-04-16",
+			"genre": "",
+			"label": "",
+			"outlets": [
+				"Variety"
 			]
 		},
 		{
