@@ -1,6 +1,34 @@
 {
 	"_note": "Written by scripts/fetch-releases.mjs. Headlines naming calendar artists, for buzz.",
 	"stories": {
+		"https://pitchfork.com/story/alicia-keys-to-host-2027-grammys/": {
+			"date": "2027-01-01",
+			"source": "Pitchfork",
+			"artists": [
+				"Alicia Keys"
+			]
+		},
+		"https://www.nme.com/news/music/lana-del-rey-announces-two-new-albums-stove-and-youve-got-a-friend-3980112": {
+			"date": "2027-01-01",
+			"source": "NME",
+			"artists": [
+				"Lana Del Rey"
+			]
+		},
+		"https://www.rollingstone.com/music/music-news/alicia-keys-2027-grammys-host-1235685964/": {
+			"date": "2027-01-01",
+			"source": "Rolling Stone",
+			"artists": [
+				"Alicia Keys"
+			]
+		},
+		"https://www.rollingstone.com/music/music-news/lainey-wilson-performs-new-years-eve-2027-1235685638/": {
+			"date": "2027-01-01",
+			"source": "Rolling Stone",
+			"artists": [
+				"Lainey Wilson"
+			]
+		},
 		"https://pitchfork.com/story/lana-del-rey-announces-new-albums-stove-and-youve-got-a-friend/": {
 			"date": "2026-12-31",
 			"source": "Pitchfork",
