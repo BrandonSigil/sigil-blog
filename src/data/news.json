@@ -2,6 +2,16 @@
   "_note": "Written by scripts/fetch-news.mjs. Add a one-line \"take\" to any story by hand; it is kept on later runs. Set \"hidden\": true to hide a story that matched the wrong artist (deleting it would let it come back while it is still in its feed); add the artist to \"ignore\" in news-sources.json if it keeps happening.",
   "items": [
     {
+      "url": "https://www.rollingstone.com/music/music-news/anne-hathaway-taylor-swift-collaboration-interview-1235687381/",
+      "title": "Anne Hathaway Says She’s ‘So Down’ to Collaborate With Taylor Swift",
+      "source": "Rolling Stone",
+      "date": "2027-01-01T18:51:19.000Z",
+      "artists": [
+        "Taylor Swift"
+      ],
+      "take": ""
+    },
+    {
       "url": "https://www.rollingstone.com/music/music-news/nirvana-bassist-krist-novoselic-socialism-hipster-thing-1235685870/",
       "title": "Nirvana Bassist Krist Novoselic Calls Socialism a ‘Hipster Thing’",
       "source": "Rolling Stone",
